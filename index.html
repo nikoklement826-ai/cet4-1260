@@ -136,7 +136,7 @@ html, body {
   color: var(--text-main);
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   line-height: 1.48;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-text-size-adjust: 100%;
   transition: background-color 0.24s ease, color 0.22s ease;
 }
@@ -810,10 +810,10 @@ button:disabled {
 .header-inner {
   max-width: 680px;
   margin: 0 auto;
-  padding: 8px 12px 8px;
+  padding: 7px 12px 8px;
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 6px;
 }
 
 .dash-top {
@@ -995,7 +995,7 @@ button:disabled {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 5px;
+  gap: 4px;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -1005,13 +1005,13 @@ button:disabled {
 .tool-cluster {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
   flex-shrink: 0;
 }
 
 .tool-btn {
-  height: 27px;
-  padding: 0 7px;
+  height: 26px;
+  padding: 0 5.5px;
   border-radius: var(--radius-sm);
   background-color: var(--bg-soft);
   border: 1px solid transparent;
@@ -1020,8 +1020,9 @@ button:disabled {
   font-weight: 700;
   display: inline-flex;
   align-items: center;
-  gap: 2.5px;
+  gap: 2px;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .tool-btn:hover {
@@ -1045,20 +1046,208 @@ button:disabled {
   color: var(--danger);
 }
 
-.liquid-progress-track {
-  width: 100%;
-  height: 3.5px;
-  background-color: var(--border-soft);
-  overflow: hidden;
+.tool-btn.top-btn {
+  background-color: var(--olive-soft);
+  border-color: var(--olive-border);
+  color: var(--olive-text);
+  font-weight: 800;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.16s ease, box-shadow 0.2s ease;
 }
 
-.liquid-progress-fill {
+.tool-btn.top-btn.has-scrolled {
+  background: linear-gradient(135deg, var(--olive), var(--olive-deep));
+  border-color: transparent;
+  color: #fffdf8;
+  box-shadow: 0 2px 8px var(--olive-glow);
+}
+
+.tool-btn.top-btn:active {
+  transform: translateY(-1px) scale(0.95);
+}
+
+/* 紧凑引导式防枯燥进度条 */
+.guide-progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 1px;
+}
+
+.guide-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  line-height: 1.25;
+}
+
+.guide-msg {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  transition: color 0.22s ease;
+}
+
+.guide-progress-wrap.is-sprint .guide-msg {
+  color: var(--apricot-text);
+}
+
+.guide-progress-wrap.is-celebrate .guide-msg {
+  color: var(--olive-text);
+}
+
+.guide-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.guide-stage {
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    90deg,
+    var(--apricot-border) 0%,
+    var(--apricot-border) var(--stage-pct, 0%),
+    var(--apricot-soft) var(--stage-pct, 0%),
+    var(--apricot-soft) 100%
+  );
+  color: var(--apricot-text);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.guide-progress-wrap.is-celebrate .guide-stage {
+  background: var(--olive-soft);
+  color: var(--olive-text);
+}
+
+.guide-pct {
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--olive-text);
+  min-width: 34px;
+  text-align: right;
+}
+
+.guide-track {
+  position: relative;
+  width: 100%;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-soft);
+  box-shadow: inset 0 1px 2px rgba(64, 46, 28, 0.10);
+  overflow: visible;
+}
+
+html.dark .guide-track {
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.42);
+}
+
+.guide-fill {
+  position: relative;
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, var(--olive), var(--apricot), var(--olive-bright));
+  min-width: 10px;
+  max-width: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--olive), var(--olive-bright) 48%, var(--apricot) 88%, #e39b5d);
   background-size: 200% 100%;
-  animation: liquidFlow 4s linear infinite;
-  transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: liquidFlow 4.2s linear infinite;
+  transition: width 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+  box-shadow: 0 1px 6px var(--olive-glow);
+}
+
+.guide-fill.is-zero {
+  min-width: 8px;
+  background: linear-gradient(90deg, var(--olive-border), var(--apricot-border));
+  box-shadow: none;
+}
+
+/* 进度条前端呼吸光点，形成向前推进的引导感 */
+.guide-fill::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  background: radial-gradient(circle at 38% 38%, #fffdf8 0%, #f3b57d 45%, var(--apricot) 100%);
+  border: 1.5px solid #fffdf8;
+  box-shadow: 0 0 0 2.5px var(--apricot-soft), 0 1px 5px rgba(169, 97, 45, 0.40);
+  animation: guideBeacon 2.2s ease-in-out infinite;
+  z-index: 3;
+}
+
+html.dark .guide-fill::after {
+  border-color: var(--bg-card);
+  box-shadow: 0 0 0 2.5px var(--apricot-soft), 0 0 8px rgba(220, 154, 95, 0.50);
+}
+
+.guide-fill.is-zero::after {
+  width: 9px;
+  height: 9px;
+  right: -1px;
+  opacity: 0.88;
+}
+
+.guide-node {
+  position: absolute;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--bg-card);
+  border: 1.5px solid var(--border-strong);
+  z-index: 2;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+  pointer-events: none;
+}
+
+.guide-node.is-end {
+  transform: translate(-90%, -50%);
+}
+
+.guide-node.reached {
+  background-color: var(--apricot);
+  border-color: #fffdf8;
+  box-shadow: 0 0 0 2px var(--apricot-soft);
+  transform: translate(-50%, -50%) scale(1.18);
+}
+
+.guide-node.is-end.reached {
+  transform: translate(-90%, -50%) scale(1.22);
+  background-color: var(--olive);
+  box-shadow: 0 0 0 2.5px var(--olive-soft);
+}
+
+.guide-progress-wrap.guide-pulse .guide-fill {
+  box-shadow: 0 0 12px var(--apricot-border), 0 1px 8px var(--olive-glow);
+}
+
+.guide-progress-wrap.guide-pulse .guide-stage {
+  animation: stagePop 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes guideBeacon {
+  0%, 100% { transform: translateY(-50%) scale(1); }
+  50% { transform: translateY(-50%) scale(1.18); }
+}
+
+@keyframes stagePop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.16); }
+  100% { transform: scale(1); }
 }
 
 @keyframes liquidFlow {
@@ -2378,6 +2567,17 @@ html.dark .study-dock {
 }
 
 @media (max-width: 395px) {
+  .dash-left { gap: 4px; }
+  .dash-right { gap: 4px; }
+  .back-btn { padding: 0 7.5px; font-size: 12px; height: 29px; }
+  .batch-select { min-width: 66px; height: 28px; padding: 0 18px 0 8px; font-size: 11.5px; line-height: 26px; }
+  .dash-stats-mini { gap: 4px; font-size: 11px; }
+  .stat-rem strong { font-size: 13px; }
+  .combo-pill { padding: 2.5px 6px; font-size: 10.5px; }
+  .round-badge { padding: 2.5px 6px; font-size: 10.5px; }
+  .tool-btn { padding: 0 4.5px; font-size: 10.5px; height: 25px; }
+  .tool-cluster { gap: 2.5px; }
+  .guide-msg { font-size: 10.5px; }
   .dock-big-main { font-size: 14.5px; }
   .dock-big-sub { font-size: 10.5px; }
   .word-en { font-size: 20px; }
@@ -2578,12 +2778,27 @@ html.dark .study-dock {
             <button id="btn-drawer" type="button" class="tool-btn trophy-btn" title="查看已斩词库">🏆<span id="drawer-cnt" class="num">0</span></button>
             <button id="btn-reset-open" type="button" class="tool-btn reset-btn">↺重置</button>
             <button id="btn-save-open" type="button" class="tool-btn" title="进度备份">💾</button>
+            <button id="btn-study-top" type="button" class="tool-btn top-btn" title="回到顶部" aria-label="回到顶部">↑顶</button>
           </div>
         </div>
-      </div>
 
-      <div class="liquid-progress-track" aria-hidden="true">
-        <div id="liquid-progress" class="liquid-progress-fill"></div>
+        <!-- 紧凑引导式防枯燥进度条 -->
+        <div id="guide-progress-wrap" class="guide-progress-wrap" role="progressbar" aria-label="当前刷词进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="guide-meta">
+            <span id="guide-msg" class="guide-msg">🌱 热身启程 · 先拿前 10 词，点亮第1个小关</span>
+            <span class="guide-right num">
+              <span id="guide-stage" class="guide-stage">小关 0/10</span>
+              <span id="guide-pct" class="guide-pct">0.0%</span>
+            </span>
+          </div>
+          <div class="guide-track" aria-hidden="true">
+            <div id="liquid-progress" class="guide-fill is-zero"></div>
+            <span class="guide-node" data-ms="25" style="left: 25%;" title="25% 里程碑"></span>
+            <span class="guide-node" data-ms="50" style="left: 50%;" title="50% 半程里程碑"></span>
+            <span class="guide-node" data-ms="75" style="left: 75%;" title="75% 冲刺里程碑"></span>
+            <span class="guide-node is-end" data-ms="100" style="left: 100%;" title="100% 通关"></span>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -3819,6 +4034,115 @@ html.dark .study-dock {
   /* =========================================================================
      八、刷词界面渲染与核心消词交互（#view-study）
      ========================================================================= */
+  let guidePulseTimer = null;
+
+  function updateStudyGuideProgress(cleared, remain, total, pct) {
+    const wrap = document.getElementById("guide-progress-wrap");
+    const fill = document.getElementById("liquid-progress");
+    const msgEl = document.getElementById("guide-msg");
+    const stageEl = document.getElementById("guide-stage");
+    const pctEl = document.getElementById("guide-pct");
+    if (!wrap || !fill || !msgEl || !stageEl || !pctEl) return;
+
+    const clampedPct = Math.max(0, Math.min(100, pct));
+    fill.style.width = `${clampedPct.toFixed(1)}%`;
+    fill.classList.toggle("is-zero", cleared === 0 && remain > 0);
+    wrap.setAttribute("aria-valuenow", String(Math.round(clampedPct)));
+    pctEl.textContent = clampedPct >= 100 ? "100%" : `${clampedPct.toFixed(1)}%`;
+
+    const step = total <= 30 ? 5 : 10;
+    let msg = "";
+    let stageTxt = "";
+    let stagePct = 0;
+    let isSprint = false;
+    let isCelebrate = false;
+
+    if (total === 0 || remain === 0) {
+      msg = total === 0 ? "🎯 暂无待攻克留词，去刷词表继续挑战吧" : `🏆 全清通关！本组 ${total} 词已全部拿下`;
+      stageTxt = total === 0 ? "已清空" : "全通关";
+      stagePct = 100;
+      isCelebrate = true;
+    } else if (cleared === 0) {
+      const firstGoal = Math.min(step, total);
+      msg = `🌱 热身启程 · 先拿前 ${firstGoal} 词，点亮第1个小关`;
+      stageTxt = `小关 0/${firstGoal}`;
+      stagePct = 0;
+    } else if (remain <= 5) {
+      msg = `🏁 终极冲刺！仅剩最后 ${remain} 词，一口气清台`;
+      stageTxt = `最后 ${remain} 词`;
+      stagePct = Math.round(((5 - remain) / 5) * 100);
+      isSprint = true;
+    } else {
+      const prevPct = total > 0 ? ((cleared - 1) / total) * 100 : 0;
+      const chunkStart = Math.floor(cleared / step) * step;
+      const nextGoal = Math.min(total, chunkStart + step);
+      const inChunk = cleared - chunkStart;
+      const chunkSize = Math.max(1, nextGoal - chunkStart);
+      const toNext = nextGoal - cleared;
+      stagePct = Math.round((inChunk / chunkSize) * 100);
+
+      if (cleared % step === 0) {
+        isCelebrate = true;
+        stageTxt = `✓ ${cleared}词达成`;
+        stagePct = 100;
+        if (clampedPct >= 75 && prevPct < 75) {
+          msg = `🔥 突破 75%！终点就在眼前，顺势冲 ${nextGoal}`;
+        } else if (clampedPct >= 50 && prevPct < 50) {
+          msg = `🎉 过半达成！势如破竹，继续冲 ${nextGoal} 词`;
+        } else if (clampedPct >= 25 && prevPct < 25) {
+          msg = `🌿 突破 1/4！手感已热，顺势冲 ${nextGoal} 词`;
+        } else {
+          msg = `✨ 拿下第 ${cleared} 词！小关达成，继续冲 ${nextGoal}`;
+        }
+      } else if (toNext === 1) {
+        isSprint = true;
+        stageTxt = `小关 ${inChunk}/${chunkSize}`;
+        msg = `⚡ 只差 1 词就满 ${nextGoal}！一举拿下本小关`;
+      } else if (toNext <= 3) {
+        isSprint = true;
+        stageTxt = `小关 ${inChunk}/${chunkSize}`;
+        msg = `🔥 距 ${nextGoal} 词小关仅差 ${toNext} 词，加把劲`;
+      } else if (state.combo >= 5) {
+        isSprint = true;
+        stageTxt = `小关 ${inChunk}/${chunkSize}`;
+        msg = `🚀 ${state.combo}连斩手感火热 · 再斩 ${toNext} 词过 ${nextGoal} 关`;
+      } else if (clampedPct >= 75) {
+        stageTxt = `小关 ${inChunk}/${chunkSize}`;
+        msg = `🌅 已过 3/4 · 再斩 ${toNext} 词拿下 ${nextGoal} 小关`;
+      } else if (clampedPct >= 50) {
+        stageTxt = `小关 ${inChunk}/${chunkSize}`;
+        msg = `⚡ 已过半程 · 再斩 ${toNext} 词拿下 ${nextGoal} 小关`;
+      } else if (clampedPct >= 25) {
+        stageTxt = `小关 ${inChunk}/${chunkSize}`;
+        msg = `🌿 稳步推进 · 再斩 ${toNext} 词拿下 ${nextGoal} 小关`;
+      } else {
+        stageTxt = `小关 ${inChunk}/${chunkSize}`;
+        msg = `🚶 轻快节奏 · 再斩 ${toNext} 词达成 ${nextGoal} 小关`;
+      }
+    }
+
+    msgEl.textContent = msg;
+    stageEl.textContent = stageTxt;
+    stageEl.style.setProperty("--stage-pct", `${stagePct}%`);
+    wrap.classList.toggle("is-sprint", isSprint);
+    wrap.classList.toggle("is-celebrate", isCelebrate);
+
+    wrap.querySelectorAll(".guide-node").forEach(node => {
+      const ms = Number(node.dataset.ms || 0);
+      node.classList.toggle("reached", clampedPct >= ms && total > 0 && cleared > 0);
+    });
+  }
+
+  function pulseStudyGuideProgress() {
+    const wrap = document.getElementById("guide-progress-wrap");
+    if (!wrap) return;
+    wrap.classList.remove("guide-pulse");
+    void wrap.offsetWidth;
+    wrap.classList.add("guide-pulse");
+    if (guidePulseTimer) clearTimeout(guidePulseTimer);
+    guidePulseTimer = setTimeout(() => wrap.classList.remove("guide-pulse"), 420);
+  }
+
   function renderStudyDashboard() {
     applyTheme();
     const sel = document.getElementById("study-batch-select");
@@ -3834,7 +4158,7 @@ html.dark .study-dock {
     document.getElementById("remain-num").textContent = remain;
     document.getElementById("cleared-num").textContent = cleared;
     document.getElementById("scope-total-num").textContent = total;
-    document.getElementById("liquid-progress").style.width = `${pct.toFixed(1)}%`;
+    updateStudyGuideProgress(cleared, remain, total, pct);
     document.getElementById("drawer-cnt").textContent = state.eliminated.length;
 
     const roundEl = document.getElementById("round-label");
@@ -4254,6 +4578,7 @@ html.dark .study-dock {
         setCurrentActiveId(afterRem[0].id);
         saveState(true);
         renderStudyDashboard();
+        pulseStudyGuideProgress();
         updateStudyDock();
         if (state.studyMode === "missed") {
           setActiveFocus(afterRem[0].id, { scroll: true, speak: false });
@@ -4265,6 +4590,7 @@ html.dark .study-dock {
         setCurrentActiveId(nextWord.id);
         saveState(true);
         renderStudyDashboard();
+        pulseStudyGuideProgress();
         setActiveFocus(nextWord.id, { scroll: true, speak: false });
       }
     }, 300);
@@ -5289,6 +5615,23 @@ html.dark .study-dock {
     document.getElementById("btn-drawer").addEventListener("click", openClearedDrawer);
     document.getElementById("btn-reset-open").addEventListener("click", openResetModal);
     document.getElementById("btn-save-open").addEventListener("click", openSaveModal);
+    const studyTopBtn = document.getElementById("btn-study-top");
+    const getScrollY = () => window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+    const syncTopBtnState = () => {
+      if (state.view === "study") {
+        studyTopBtn.classList.toggle("has-scrolled", getScrollY() > 160);
+      }
+    };
+    studyTopBtn.addEventListener("click", () => {
+      triggerNativeHaptic("light");
+      if (getScrollY() <= 10) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        showInfoToast("已在列表顶部", "ok", 1100);
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+    window.addEventListener("scroll", syncTopBtnState, { passive: true });
 
     // 通关页按钮
     document.getElementById("btn-victory-all").addEventListener("click", () => switchSubScope("all"));

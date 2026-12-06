@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cet4-1260-pwa-v2';
+const CACHE_NAME = 'cet4-1260-pwa-v3';
 const ASSETS = [
   './',
   './index.html',
