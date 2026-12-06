@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cet4-1260-pwa-v3';
+const CACHE_NAME = 'ruiji-vocab-pwa-v4';
 const ASSETS = [
   './',
   './index.html',
