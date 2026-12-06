@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ruiji-vocab-pwa-v4';
+const CACHE_NAME = 'core-1172-pwa-v5';
 const ASSETS = [
   './',
   './index.html',

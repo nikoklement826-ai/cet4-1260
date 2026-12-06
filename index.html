@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="锐记词汇" />
+  <meta name="apple-mobile-web-app-title" content="英语核心词" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="theme-color" content="#f6efe4" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
-  <title>锐记词汇 · 考研英语核心词汇（橄榄杏棕刷词台）</title>
+  <title>英语核心词</title>
   <style>
 /* =========================================================================
    橄榄杏棕色（Olive Apricot Brown）护眼纸感设计系统
@@ -2567,7 +2567,7 @@ html.dark .study-dock {
 }
 
 /* =========================================================================
-   《锐记词汇 · 30单元词根联记》专属组件样式（橄榄杏棕丝滑融合）
+   英语核心词 · 30 单元词根联记专属组件样式（橄榄杏棕丝滑融合）
    ========================================================================= */
 
 /* 主页：3 阶段切换 + 2 列紧凑 10 单元网格 */
@@ -2789,7 +2789,7 @@ html.dark .study-dock {
   margin-bottom: 5px;
 }
 
-/* 【记】锐记助记块（词根拆解 / 趣味联想） */
+/* 【记】助记块（词根拆解 / 趣味联想） */
 .ruiji-mem-box {
   margin-top: 9px;
   padding: 8px 10px;
@@ -2864,7 +2864,7 @@ html.dark .study-dock {
   gap: 6px;
 }
 
-/* 【例】Monkey 招牌部分翻译法例句块 */
+/* 【例】部分翻译法例句块 */
 .ruiji-ex-box {
   margin-top: 7px;
   padding: 8px 10px;
@@ -3260,16 +3260,16 @@ html.dark .study-dock {
   <div id="info-toast" class="info-toast" role="status" aria-live="polite"></div>
 
   <!-- =========================================================================
-       视图一：主页（#view-home）— 《锐记词汇 · 考研英语核心词汇》30 单元词根联记
+       视图一：主页（#view-home）— 英语核心词 · 30 单元词根联记
        ========================================================================= -->
   <section id="view-home" class="view">
     <div class="page-shell">
       <header class="home-topbar">
         <div class="brand-block">
-          <div class="brand-mark" aria-hidden="true">锐</div>
+          <div class="brand-mark" aria-hidden="true">词</div>
           <div>
-            <h1 class="brand-title">锐记词汇 · 考研</h1>
-            <div class="brand-sub">边明锐 30 单元词根联记 · 橄榄杏棕版</div>
+            <h1 class="brand-title">英语核心词</h1>
+            <div class="brand-sub">30 单元词根联记 · 橄榄杏棕版</div>
           </div>
         </div>
         <div class="home-top-actions">
@@ -3340,7 +3340,7 @@ html.dark .study-dock {
       <!-- 30 单元按阶段直达卡片 -->
       <div class="sec-heading">
         <h2>📚 30 单元词根直达</h2>
-        <span class="sec-heading-sub">完全按《锐记词汇》原书编排</span>
+        <span class="sec-heading-sub">按 30 单元词根词族编排</span>
       </div>
       <div id="home-stage-tabs" class="stage-tabs" role="tablist" aria-label="单元阶段切换">
         <button type="button" class="stage-tab active" data-hstage="0">Unit 1–10</button>
@@ -3351,7 +3351,7 @@ html.dark .study-dock {
 
       <!-- 高效辅助提分工具箱 -->
       <div class="sec-heading">
-        <h2>🛠️ 锐记辅助工具箱</h2>
+        <h2>🛠️ 核心词辅助工具箱</h2>
         <span class="sec-heading-sub">词根速查 · 星标特训 · 多维巩固</span>
       </div>
       <div class="tools-grid">
@@ -3376,10 +3376,10 @@ html.dark .study-dock {
         <button id="tool-affix" type="button" class="tool-card">
           <div class="tool-card-head">
             <span class="tool-card-ico">🧩</span>
-            <span class="tool-card-badge olive">原书 P3-4</span>
+            <span class="tool-card-badge olive">速查表</span>
           </div>
           <div class="tool-card-name">词根词缀速查</div>
-          <div class="tool-card-desc">Monkey 常用前缀、后缀快速入门表，随时查阅拆词规律</div>
+          <div class="tool-card-desc">常用前缀、后缀快速入门表，随时查阅拆词规律</div>
         </button>
 
         <button id="tool-quiz" type="button" class="tool-card">
@@ -3462,21 +3462,21 @@ html.dark .study-dock {
           </div>
         </div>
 
-        <!-- 紧凑引导式防枯燥进度条 -->
-        <div id="guide-progress-wrap" class="guide-progress-wrap" role="progressbar" aria-label="当前刷词进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <!-- 紧凑引导式防枯燥总进度条（1172 词全局进度） -->
+        <div id="guide-progress-wrap" class="guide-progress-wrap" role="progressbar" aria-label="全库 1172 词总进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
           <div class="guide-meta">
-            <span id="guide-msg" class="guide-msg">🌱 热身启程 · 先拿前 10 词，点亮第1个小关</span>
+            <span id="guide-msg" class="guide-msg">🌱 全库启程 · 先拿前 10 词，点亮第1关</span>
             <span class="guide-right num">
               <span id="guide-stage" class="guide-stage">小关 0/10</span>
-              <span id="guide-pct" class="guide-pct">0.0%</span>
+              <span id="guide-pct" class="guide-pct">0/1172</span>
             </span>
           </div>
           <div class="guide-track" aria-hidden="true">
             <div id="liquid-progress" class="guide-fill is-zero"></div>
-            <span class="guide-node" data-ms="25" style="left: 25%;" title="25% 里程碑"></span>
-            <span class="guide-node" data-ms="50" style="left: 50%;" title="50% 半程里程碑"></span>
-            <span class="guide-node" data-ms="75" style="left: 75%;" title="75% 冲刺里程碑"></span>
-            <span class="guide-node is-end" data-ms="100" style="left: 100%;" title="100% 通关"></span>
+            <span class="guide-node" data-ms="25" style="left: 25%;" title="25% · 293词"></span>
+            <span class="guide-node" data-ms="50" style="left: 50%;" title="50% · 586词"></span>
+            <span class="guide-node" data-ms="75" style="left: 75%;" title="75% · 879词"></span>
+            <span class="guide-node is-end" data-ms="100" style="left: 100%;" title="100% · 1172词通关"></span>
           </div>
         </div>
       </div>
@@ -3730,9 +3730,9 @@ html.dark .study-dock {
         <button id="btn-reset-batch" type="button" class="btn-danger-outline">↺ 重置当前单元进度</button>
       </div>
       <div class="save-section">
-        <div class="save-sec-title"><span>仅恢复本单元原书顺序</span></div>
-        <div class="save-sec-sub">保留所有已斩单词，仅把打乱过的词序恢复为《锐记词汇》原书词根顺序。</div>
-        <button id="btn-reset-order" type="button" class="btn-soft">📋 恢复本单元原书顺序</button>
+        <div class="save-sec-title"><span>仅恢复本单元原始词序</span></div>
+        <div class="save-sec-sub">保留所有已斩单词，仅把打乱过的词序恢复为原本的词根顺序。</div>
+        <button id="btn-reset-order" type="button" class="btn-soft">📋 恢复本单元原始词序</button>
       </div>
       <div class="save-section">
         <div class="save-sec-title"><span>重置全书 30 单元</span></div>
@@ -3760,13 +3760,13 @@ html.dark .study-dock {
         <div class="save-sec-sub">
           已默认开启自动保存。更换设备或担心清缓存时，复制下方进度码存微信/备忘录即可随时 1 秒恢复。
         </div>
-        <div id="save-code-box" class="code-display">RJ27-...</div>
+        <div id="save-code-box" class="code-display">EC1172-...</div>
         <button id="btn-copy-code" type="button" class="btn-primary-olive">📋 一键复制全书进度码</button>
       </div>
 
       <div class="save-section">
         <div class="save-sec-title"><span>2. 粘贴进度码恢复</span></div>
-        <input id="restore-code-input" type="text" class="code-input" placeholder="粘贴 RJ27-... 进度码" autocomplete="off" />
+        <input id="restore-code-input" type="text" class="code-input" placeholder="粘贴 EC1172-... 进度码" autocomplete="off" />
         <button id="btn-restore-code" type="button" class="btn-primary-apricot">✨ 1 秒恢复进度</button>
       </div>
 
@@ -3817,7 +3817,7 @@ html.dark .study-dock {
         <button id="btn-affix-close" type="button" class="tool-btn">✕ 关闭</button>
       </div>
       <div class="affix-intro">
-        <strong>词根</strong>决定基础词义范畴，<strong>前缀</strong>改变词义方向/否定，<strong>后缀</strong>调整词性。配合《锐记词汇》每单元【记】拆解，记忆效率倍增！
+        <strong>词根</strong>决定基础词义范畴，<strong>前缀</strong>改变词义方向/否定，<strong>后缀</strong>调整词性。配合每单元【记】拆解，记忆效率倍增！
       </div>
       <div class="affix-scroll" id="affix-content"></div>
     </div>
@@ -3867,8 +3867,8 @@ html.dark .study-dock {
   "use strict";
 
   /* =========================================================================
-     一、《锐记词汇：考研英语核心词汇》（Monkey 边明锐）30 单元词根词库
-     结构：{ id, u(1..30), r(词根组), p(原书页码), s(1=★重点/0), w, ipa, m, mem, col, ex, ext }
+     一、英语核心词 · 30 单元词根联记词库（共 1172 核心主词）
+     结构：{ id, u(1..30), r(词根组), p(页码), s(1=★重点/0), w, ipa, m, mem, col, ex, ext }
      重要约定：【拓】拓展词(ext)仅在「看词总表」(#view-browse) 与全库快查出现，
               「刷词表」(#view-study) 严格不显示拓展词！
      ========================================================================= */
@@ -3986,7 +3986,7 @@ html.dark .study-dock {
     return escapeHtml(memStr || "").replace(/\s*→\s*/g, ' <span class="mem-arrow">→</span> ');
   }
 
-  /** 在例句（英文或 Monkey 部分翻译法中文）中高亮目标词及其常见词形变化 */
+  /** 在例句（英文或部分翻译法中文）中高亮目标词及其常见词形变化 */
   function highlightTargetInSentence(sentence, targetWord) {
     const safe = escapeHtml(sentence || "");
     if (!targetWord) return safe;
@@ -4284,7 +4284,7 @@ html.dark .study-dock {
   }
 
   /* =========================================================================
-     三、全书超短位图进度码（RJ27-<lastUnit>-<maxCombo>-<b64>）
+     三、全库超短位图进度码（EC1172-<lastUnit>-<maxCombo>-<b64>，兼容旧 RJ27- 码）
      ========================================================================= */
   const BITMAP_BYTES = Math.ceil(TOTAL_WORDS / 8);
 
@@ -4299,12 +4299,12 @@ html.dark .study-dock {
     let bin = "";
     for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
     const b64 = btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-    return `RJ27-${state.lastUnit}-${state.maxCombo}-${b64}`;
+    return `EC1172-${state.lastUnit}-${state.maxCombo}-${b64}`;
   }
 
   function decodeProgressCode(rawText) {
     const cleaned = String(rawText || "").trim();
-    const m = cleaned.match(/RJ27-(\d+)-(\d+)-([A-Za-z0-9+/_=-]+)/);
+    const m = cleaned.match(/(?:EC1172|RJ27)-(\d+)-(\d+)-([A-Za-z0-9+/_=-]+)/);
     if (!m) return null;
     const lastUnit = Math.min(30, Math.max(1, parseInt(m[1], 10) || 1));
     const maxCombo = Math.max(0, parseInt(m[2], 10) || 0);
@@ -4870,7 +4870,7 @@ html.dark .study-dock {
      ========================================================================= */
   let guidePulseTimer = null;
 
-  function updateStudyGuideProgress(cleared, remain, total, pct) {
+  function updateStudyGuideProgress(globalCleared, globalRemain, globalTotal, pct) {
     const wrap = document.getElementById("guide-progress-wrap");
     const fill = document.getElementById("liquid-progress");
     const msgEl = document.getElementById("guide-msg");
@@ -4879,59 +4879,59 @@ html.dark .study-dock {
     if (!wrap || !fill || !msgEl || !stageEl || !pctEl) return;
 
     const clampedPct = Math.max(0, Math.min(100, pct));
-    fill.style.width = `${clampedPct.toFixed(1)}%`;
-    fill.classList.toggle("is-zero", cleared === 0 && remain > 0);
+    fill.style.width = `${clampedPct.toFixed(2)}%`;
+    fill.classList.toggle("is-zero", globalCleared === 0 && globalRemain > 0);
     wrap.setAttribute("aria-valuenow", String(Math.round(clampedPct)));
-    pctEl.textContent = clampedPct >= 100 ? "100%" : `${clampedPct.toFixed(1)}%`;
+    const pctStr = clampedPct >= 100 ? "100%" : `${clampedPct.toFixed(1)}%`;
+    pctEl.textContent = `${globalCleared}/${globalTotal} (${pctStr})`;
 
-    const step = total <= 30 ? 5 : 10;
+    const step = 10;
     let msg = "";
     let stageTxt = "";
     let stagePct = 0;
     let isSprint = false;
     let isCelebrate = false;
 
-    if (total === 0 || remain === 0) {
-      msg = total === 0 ? "🎯 暂无待攻克留词，去刷单元词根继续挑战吧" : `🏆 全清通关！本组 ${total} 词已全部拿下`;
-      stageTxt = total === 0 ? "已清空" : "全通关";
+    if (globalTotal === 0 || globalRemain === 0) {
+      msg = `🏆 全库 ${globalTotal} 词全部通关！太强了`;
+      stageTxt = "全通关";
       stagePct = 100;
       isCelebrate = true;
-    } else if (cleared === 0) {
-      const firstGoal = Math.min(step, total);
-      msg = `🌱 热身启程 · 先拿前 ${firstGoal} 词，点亮第1个小关`;
-      stageTxt = `小关 0/${firstGoal}`;
+    } else if (globalCleared === 0) {
+      msg = `🌱 全库启程 · 先拿前 10 词，点亮第1关`;
+      stageTxt = `小关 0/${step}`;
       stagePct = 0;
-    } else if (remain <= 5) {
-      msg = `🏁 终极冲刺！仅剩最后 ${remain} 词，一口气清台`;
-      stageTxt = `最后 ${remain} 词`;
-      stagePct = Math.round(((5 - remain) / 5) * 100);
+    } else if (globalRemain <= 10) {
+      msg = `🏁 终极冲刺！全库仅剩最后 ${globalRemain} 词`;
+      stageTxt = `最后 ${globalRemain} 词`;
+      stagePct = Math.round(((10 - globalRemain) / 10) * 100);
       isSprint = true;
     } else {
-      const prevPct = total > 0 ? ((cleared - 1) / total) * 100 : 0;
-      const chunkStart = Math.floor(cleared / step) * step;
-      const nextGoal = Math.min(total, chunkStart + step);
-      const inChunk = cleared - chunkStart;
+      const prevPct = globalTotal > 0 ? ((globalCleared - 1) / globalTotal) * 100 : 0;
+      const chunkStart = Math.floor(globalCleared / step) * step;
+      const nextGoal = Math.min(globalTotal, chunkStart + step);
+      const inChunk = globalCleared - chunkStart;
       const chunkSize = Math.max(1, nextGoal - chunkStart);
-      const toNext = nextGoal - cleared;
+      const toNext = nextGoal - globalCleared;
       stagePct = Math.round((inChunk / chunkSize) * 100);
 
-      if (cleared % step === 0) {
+      if (globalCleared % step === 0) {
         isCelebrate = true;
-        stageTxt = `✓ ${cleared}词达成`;
+        stageTxt = `✓ ${globalCleared}词达成`;
         stagePct = 100;
         if (clampedPct >= 75 && prevPct < 75) {
-          msg = `🔥 突破 75%！终点就在眼前，顺势冲 ${nextGoal}`;
+          msg = `🔥 全库突破 75%！终点在望，顺势冲 ${nextGoal}`;
         } else if (clampedPct >= 50 && prevPct < 50) {
-          msg = `🎉 过半达成！势如破竹，继续冲 ${nextGoal} 词`;
+          msg = `🎉 全库过半达成！继续冲 ${nextGoal} 词`;
         } else if (clampedPct >= 25 && prevPct < 25) {
-          msg = `🌿 突破 1/4！手感已热，顺势冲 ${nextGoal} 词`;
+          msg = `🌿 全库突破 1/4！手感已热，冲 ${nextGoal} 词`;
         } else {
-          msg = `✨ 拿下第 ${cleared} 词！小关达成，继续冲 ${nextGoal}`;
+          msg = `✨ 拿下第 ${globalCleared} 词！小关达成，冲 ${nextGoal}`;
         }
       } else if (toNext === 1) {
         isSprint = true;
         stageTxt = `小关 ${inChunk}/${chunkSize}`;
-        msg = `⚡ 只差 1 词就满 ${nextGoal}！一举拿下本小关`;
+        msg = `⚡ 只差 1 词满 ${nextGoal}！拿下这一小关`;
       } else if (toNext <= 3) {
         isSprint = true;
         stageTxt = `小关 ${inChunk}/${chunkSize}`;
@@ -4939,19 +4939,19 @@ html.dark .study-dock {
       } else if (state.combo >= 5) {
         isSprint = true;
         stageTxt = `小关 ${inChunk}/${chunkSize}`;
-        msg = `🚀 ${state.combo}连斩手感火热 · 再斩 ${toNext} 词过 ${nextGoal} 关`;
+        msg = `🚀 ${state.combo}连斩火热 · 再斩 ${toNext} 词过 ${nextGoal} 关`;
       } else if (clampedPct >= 75) {
         stageTxt = `小关 ${inChunk}/${chunkSize}`;
-        msg = `🌅 已过 3/4 · 再斩 ${toNext} 词拿下 ${nextGoal} 小关`;
+        msg = `🌅 全库过 3/4 · 再斩 ${toNext} 词过 ${nextGoal} 关`;
       } else if (clampedPct >= 50) {
         stageTxt = `小关 ${inChunk}/${chunkSize}`;
-        msg = `⚡ 已过半程 · 再斩 ${toNext} 词拿下 ${nextGoal} 小关`;
+        msg = `⚡ 全库过半 · 再斩 ${toNext} 词过 ${nextGoal} 关`;
       } else if (clampedPct >= 25) {
         stageTxt = `小关 ${inChunk}/${chunkSize}`;
-        msg = `🌿 稳步推进 · 再斩 ${toNext} 词拿下 ${nextGoal} 小关`;
+        msg = `🌿 稳步推进 · 再斩 ${toNext} 词过 ${nextGoal} 关`;
       } else {
         stageTxt = `小关 ${inChunk}/${chunkSize}`;
-        msg = `🚶 轻快节奏 · 再斩 ${toNext} 词达成 ${nextGoal} 小关`;
+        msg = `🚶 轻快节奏 · 再斩 ${toNext} 词过 ${nextGoal} 关`;
       }
     }
 
@@ -4963,7 +4963,7 @@ html.dark .study-dock {
 
     wrap.querySelectorAll(".guide-node").forEach(node => {
       const ms = Number(node.dataset.ms || 0);
-      node.classList.toggle("reached", clampedPct >= ms && total > 0 && cleared > 0);
+      node.classList.toggle("reached", clampedPct >= ms && globalTotal > 0 && globalCleared > 0);
     });
   }
 
@@ -4987,13 +4987,17 @@ html.dark .study-dock {
     const total = allInScope.length;
     const remain = remInScope.length;
     const cleared = total - remain;
-    const pct = total > 0 ? (cleared / total) * 100 : 100;
 
     document.getElementById("remain-num").textContent = remain;
     document.getElementById("cleared-num").textContent = cleared;
     document.getElementById("scope-total-num").textContent = total;
-    updateStudyGuideProgress(cleared, remain, total, pct);
-    document.getElementById("drawer-cnt").textContent = state.eliminated.length;
+
+    // 进度条固定展现全库 1172 个单词的全局总进度
+    const globalCleared = state.eliminated.length;
+    const globalRemain = Math.max(0, TOTAL_WORDS - globalCleared);
+    const globalPct = TOTAL_WORDS > 0 ? (globalCleared / TOTAL_WORDS) * 100 : 100;
+    updateStudyGuideProgress(globalCleared, globalRemain, TOTAL_WORDS, globalPct);
+    document.getElementById("drawer-cnt").textContent = globalCleared;
 
     const roundEl = document.getElementById("round-label");
     if (state.studyMode === "missed") {
@@ -5083,7 +5087,7 @@ html.dark .study-dock {
         ? `<div class="ruiji-col-box">${w.col.map(c => `<div class="ruiji-col-item"><span class="ruiji-tag t-col">搭</span><span>${escapeHtml(c)}</span></div>`).join("")}</div>`
         : "";
 
-      // 【例】Monkey 部分翻译法例句块（最多展示前 2 条保持手机一屏舒适，附带朗读例句小喇叭）
+      // 【例】部分翻译法例句块（最多展示前 2 条保持手机一屏舒适，附带朗读例句小喇叭）
       const exList = (w.ex || []).slice(0, 2);
       const exHtml = exList.length
         ? `<div class="ruiji-ex-box">${exList.map((ex, ei) => `
@@ -6959,7 +6963,7 @@ html.dark .study-dock {
       const val = document.getElementById("restore-code-input").value;
       const decoded = decodeProgressCode(val);
       if (!decoded) {
-        showInfoToast("⚠️ 进度码格式不正确，请粘贴完整的 RJ27-... 码", "warn", 2600);
+        showInfoToast("⚠️ 进度码格式不正确，请粘贴完整的 EC1172-... 码", "warn", 2600);
         return;
       }
       applyDecodedProgress(decoded);
@@ -6970,7 +6974,7 @@ html.dark .study-dock {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `锐记词汇27考研_进度备份_${todayStr()}.json`;
+      a.download = `英语核心词_进度备份_${todayStr()}.json`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -7000,7 +7004,7 @@ html.dark .study-dock {
             else if (state.view === "browse") renderBrowseView(false);
             showInfoToast(`🎉 存档导入成功！已恢复 ${state.eliminated.length} 个已斩词`, "celebrate", 2600);
           } else {
-            showInfoToast("⚠️ 该文件不是《锐记词汇》进度存档", "warn", 2400);
+            showInfoToast("⚠️ 该文件不是「英语核心词」进度存档", "warn", 2400);
           }
         } catch (err) {
           showInfoToast("⚠️ 存档文件读取失败，请检查文件格式", "warn", 2400);

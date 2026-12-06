@@ -1,7 +1,7 @@
 {
-  "name": "锐记词汇 · 考研英语核心词汇",
-  "short_name": "锐记词汇",
-  "description": "27考研英语锐记词汇（边明锐）30单元词根联记刷词台与看词总表，离线可用",
+  "name": "英语核心词",
+  "short_name": "英语核心词",
+  "description": "英语核心词 30 单元词根联记刷词台与看词总表，离线可用",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
