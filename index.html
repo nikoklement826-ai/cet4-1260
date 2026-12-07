@@ -560,6 +560,39 @@ button:disabled {
   box-shadow: 0 12px 24px -10px rgba(165, 94, 42, 0.48);
 }
 
+.entry-card.scan-entry {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, #6e5842 0%, #556738 100%);
+  color: #fffdf8;
+  box-shadow: 0 12px 24px -10px rgba(85, 103, 56, 0.46);
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+.scan-entry-main {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  flex: 1;
+}
+
+.scan-entry-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.entry-card.scan-entry .entry-tag {
+  margin-top: 0;
+  align-self: center;
+  flex-shrink: 0;
+}
+
 .entry-icon {
   font-size: 26px;
   line-height: 1;
@@ -2680,27 +2713,35 @@ html.dark .study-dock {
 
 .unit-card-btns {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 5px;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 4px;
   margin-top: 1px;
 }
 
 .unit-btn-study,
+.unit-btn-scan,
 .unit-btn-browse {
   height: 28px;
   border-radius: 8px;
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 800;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 3px;
+  gap: 2px;
+  white-space: nowrap;
 }
 
 .unit-btn-study {
   background-color: var(--olive-soft);
   color: var(--olive-text);
   border: 1px solid var(--olive-border);
+}
+
+.unit-btn-scan {
+  background-color: var(--apricot-soft);
+  color: var(--apricot-text);
+  border: 1px solid var(--apricot-border);
 }
 
 .unit-btn-browse {
@@ -3225,6 +3266,438 @@ html.dark .study-dock {
   white-space: nowrap;
 }
 
+/* =========================================================================
+   三B、高效扫描（#view-scan）— 单词速览整页速刷 + 底部一体化操作栏
+   ========================================================================= */
+.scan-header {
+  position: sticky;
+  top: 0;
+  z-index: 42;
+  background-color: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-glass);
+  padding-top: var(--safe-top);
+}
+
+.scan-header-inner {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 8px 12px 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.scan-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.scan-top-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.scan-top-tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.scan-progress-track {
+  width: 100%;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-soft);
+  overflow: hidden;
+}
+
+.scan-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--olive), var(--apricot));
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scan-body {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 10px 12px calc(176px + var(--safe-bottom));
+}
+
+.scan-overview-box {
+  background-color: var(--bg-card);
+  border: 1.5px solid var(--olive-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.scan-ov-head {
+  padding: 9px 12px;
+  background: linear-gradient(90deg, var(--olive-soft), var(--apricot-soft));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 900;
+  color: var(--olive-text);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.scan-ov-head-meta {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.scan-ov-body {
+  padding: 6px 10px 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.scan-row {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 8px;
+  align-items: start;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--border-soft);
+}
+
+.scan-row:last-child {
+  border-bottom: none;
+}
+
+.scan-root {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--cocoa);
+  line-height: 1.38;
+  word-break: break-word;
+  padding-top: 5px;
+}
+
+.scan-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.scan-chip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 6px;
+  max-width: 100%;
+  padding: 5px 9px;
+  border-radius: 9px;
+  background-color: var(--bg-soft);
+  border: 1.5px solid transparent;
+  color: var(--text-main);
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.32;
+  text-align: left;
+  user-select: none;
+}
+
+.scan-chip:hover {
+  background-color: var(--bg-soft-hover);
+}
+
+.scan-chip.is-star {
+  background-color: var(--apricot-soft);
+  border-color: rgba(198, 123, 66, 0.24);
+  color: var(--apricot-text);
+  font-weight: 800;
+}
+
+.scan-chip.is-cleared {
+  opacity: 0.46;
+}
+
+.scan-chip.is-cleared .scan-chip-word {
+  text-decoration: line-through;
+}
+
+.scan-chip.show-meaning:not(.is-selected) {
+  background-color: var(--bg-card-alt);
+  border-color: var(--border-strong);
+}
+
+.scan-chip.is-star.show-meaning:not(.is-selected) {
+  background-color: var(--apricot-soft);
+  border-color: var(--apricot-border);
+}
+
+.scan-chip.is-selected {
+  background: linear-gradient(135deg, var(--olive), var(--olive-deep));
+  border-color: var(--olive-deep);
+  color: #fffdf8;
+  box-shadow: 0 5px 15px -4px var(--olive-glow), 0 0 0 2.5px var(--olive-border);
+  transform: translateY(-1px);
+  opacity: 1;
+}
+
+html.dark .scan-chip.is-selected {
+  background: linear-gradient(135deg, #6e8346, #526431);
+  border-color: var(--olive);
+}
+
+.scan-chip.is-selected.is-cleared {
+  background: linear-gradient(135deg, var(--cocoa), #5c432d);
+  border-color: var(--cocoa);
+  box-shadow: 0 4px 12px -4px rgba(125, 91, 62, 0.45), 0 0 0 2px var(--apricot-border);
+}
+
+.scan-chip-top {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.scan-star {
+  color: var(--apricot);
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.scan-chip.is-selected .scan-star {
+  color: #ffe2b3;
+}
+
+.scan-chip-ok {
+  font-size: 10px;
+  font-weight: 900;
+  color: var(--olive-text);
+  margin-left: 2px;
+}
+
+.scan-chip.is-selected .scan-chip-ok {
+  color: #e4f3c8;
+}
+
+.scan-chip-zh {
+  display: none;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  line-height: 1.38;
+  padding-left: 6px;
+  border-left: 1.5px solid var(--border-strong);
+  word-break: break-word;
+}
+
+.scan-chip.show-meaning .scan-chip-zh {
+  display: inline-block;
+}
+
+.scan-chip-zh .pos-tag {
+  font-size: 10px;
+  padding: 0 3px;
+  margin-right: 2px;
+}
+
+.scan-chip.is-selected .scan-chip-zh {
+  color: rgba(255, 253, 248, 0.96);
+  border-left-color: rgba(255, 253, 248, 0.38);
+}
+
+.scan-chip.is-selected .scan-chip-zh .pos-tag {
+  background-color: rgba(255, 253, 248, 0.22);
+  color: #fffdf8;
+}
+
+.scan-empty-card {
+  padding: 34px 18px 28px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+}
+
+.scan-empty-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 280px;
+  margin-top: 4px;
+}
+
+/* 高效扫描底部固定工具舱 */
+.scan-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 48;
+  background-color: var(--bg-dock);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-dock);
+  padding: 8px 12px calc(10px + var(--safe-bottom));
+}
+
+.scan-dock-inner {
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.scan-dock-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 24px;
+}
+
+.scan-word-pill {
+  height: 25px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  color: var(--text-main);
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.scan-word-pill strong {
+  color: var(--olive-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scan-word-pill .scan-cur-pos {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.scan-kb-hint {
+  display: none;
+  font-size: 10.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.scan-kb-hint kbd {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background-color: var(--bg-soft);
+  border: 1px solid var(--border-soft);
+  font-size: 9.5px;
+  font-weight: 700;
+}
+
+@media (min-width: 640px) {
+  .scan-kb-hint { display: inline-block; }
+}
+
+.scan-dock-row-sub {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.scan-sub-btn {
+  height: 36px;
+  padding: 0 6px;
+  border-radius: 11px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  color: var(--text-main);
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  white-space: nowrap;
+  box-shadow: var(--shadow-card);
+}
+
+.scan-sub-btn:hover:not(:disabled) {
+  background-color: var(--bg-soft);
+}
+
+.scan-sub-btn.is-on {
+  background-color: var(--apricot-soft);
+  border-color: var(--apricot-border);
+  color: var(--apricot-text);
+}
+
+.scan-dock-row-main {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1fr;
+  gap: 8px;
+}
+
+.scan-main-btn {
+  height: 48px;
+  padding: 0 10px;
+  border-radius: 15px;
+  font-size: 14.5px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.scan-nav-btn {
+  background-color: var(--bg-card);
+  border: 1.5px solid var(--border-strong);
+  color: var(--text-main);
+  box-shadow: var(--shadow-card);
+}
+
+.scan-nav-btn:hover:not(:disabled) {
+  background-color: var(--bg-soft);
+}
+
+.scan-next-btn {
+  border-color: var(--apricot-border);
+  color: var(--apricot-text);
+}
+
+.scan-elim-btn {
+  background: linear-gradient(135deg, var(--olive-bright) 0%, var(--olive-deep) 100%);
+  color: #fffdf8;
+  box-shadow: 0 8px 20px -6px rgba(74, 90, 48, 0.56);
+}
+
+.scan-elim-btn.is-restore {
+  background: linear-gradient(135deg, var(--apricot) 0%, var(--apricot-deep) 100%);
+  box-shadow: 0 8px 20px -6px rgba(169, 97, 45, 0.46);
+}
+
 @media (max-width: 395px) {
   .brand-title { font-size: 16.5px; white-space: nowrap; }
   .dash-left { gap: 4px; }
@@ -3239,6 +3712,10 @@ html.dark .study-dock {
   .tool-cluster { gap: 2.5px; }
   .guide-msg { font-size: 10.5px; }
   .ov-row { grid-template-columns: 78px 1fr; }
+  .scan-row { grid-template-columns: 78px 1fr; gap: 6px; }
+  .scan-chip { font-size: 12.5px; padding: 4.5px 7.5px; }
+  .scan-sub-btn { font-size: 11px; height: 34px; padding: 0 4px; }
+  .scan-main-btn { font-size: 13.5px; height: 45px; }
   .dock-big-main { font-size: 14.5px; }
   .dock-big-sub { font-size: 10.5px; }
   .word-en { font-size: 20px; }
@@ -3320,7 +3797,7 @@ html.dark .study-dock {
         </div>
       </div>
 
-      <!-- 两大核心主入口：刷词 / 看词 -->
+      <!-- 核心主入口：刷词 / 看词 / 高效扫描 -->
       <div class="primary-entry-grid">
         <button id="entry-study" type="button" class="entry-card study-entry">
           <span class="entry-icon">🌿</span>
@@ -3334,6 +3811,17 @@ html.dark .study-dock {
           <span class="entry-title">看词总表</span>
           <span class="entry-desc">单词速览 + 词根大表 · 融入【记】助记与【拓】拓展词，同步消词</span>
           <span id="entry-browse-tag" class="entry-tag num">消掉后剩 1172</span>
+        </button>
+
+        <button id="entry-scan" type="button" class="entry-card scan-entry">
+          <span class="scan-entry-main">
+            <span class="entry-icon">🚀</span>
+            <span class="scan-entry-copy">
+              <span class="entry-title">高效扫描</span>
+              <span class="entry-desc">整页单词速览 · 方向键切词、秒消单词、显隐简义，一单元一单元极速过词</span>
+            </span>
+          </span>
+          <span id="entry-scan-tag" class="entry-tag num">U1 · 剩 41</span>
         </button>
       </div>
 
@@ -3592,6 +4080,71 @@ html.dark .study-dock {
     <div class="browse-fab">
       <button id="browse-fab-top" type="button" class="fab-pill" title="回到顶部">↑ 顶</button>
       <button id="browse-fab-next" type="button" class="fab-pill olive">下单元 →</button>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       视图三B：高效扫描（#view-scan）— 单词速览整页速刷 + 底部工具按钮组
+       ========================================================================= -->
+  <section id="view-scan" class="view hidden">
+    <header id="scan-header" class="scan-header">
+      <div class="scan-header-inner">
+        <div class="scan-top-row">
+          <div class="scan-top-left">
+            <button id="scan-btn-home" type="button" class="back-btn">← 主页</button>
+            <div class="batch-select-wrap">
+              <select id="scan-unit-select" class="batch-select" aria-label="选择扫描单元"></select>
+              <span class="batch-select-arrow" aria-hidden="true">▾</span>
+            </div>
+          </div>
+          <div class="scan-top-tools">
+            <button id="scan-btn-filter" type="button" class="tool-btn active" title="切换仅看未消 / 显示全部">仅未消</button>
+            <button id="scan-btn-autospeak" type="button" class="tool-btn" title="切词自动发音">🔊自动</button>
+            <button id="scan-btn-undo" type="button" class="tool-btn" title="撤回刚消掉的词 (Z)">↩撤回</button>
+            <button id="scan-btn-theme" type="button" class="tool-btn" title="护眼日/夜切换">🌙</button>
+          </div>
+        </div>
+        <div class="scan-progress-track" aria-hidden="true">
+          <div id="scan-progress-fill" class="scan-progress-fill"></div>
+        </div>
+      </div>
+    </header>
+
+    <main id="scan-body" class="scan-body"></main>
+
+    <!-- 页面下方固定工具按钮组 -->
+    <div id="scan-dock" class="scan-dock">
+      <div class="scan-dock-inner">
+        <div class="scan-dock-meta">
+          <button id="scan-dock-word-pill" type="button" class="scan-word-pill" title="点击朗读当前选中词">
+            <span>🔊</span>
+            <strong id="scan-cur-word">succeed</strong>
+            <span id="scan-cur-pos" class="scan-cur-pos num">1/41</span>
+          </button>
+          <span class="scan-kb-hint">
+            <kbd>←</kbd><kbd>→</kbd> 切词 · <kbd>Enter</kbd> 消掉 · <kbd>Space</kbd> 词义 · <kbd>A</kbd> 全义 · <kbd>[</kbd><kbd>]</kbd> 单元
+          </span>
+        </div>
+
+        <div class="scan-dock-row-sub">
+          <button id="scan-btn-prev-unit" type="button" class="scan-sub-btn" title="上一单元 ([)">‹ 上单元</button>
+          <button id="scan-btn-toggle-one" type="button" class="scan-sub-btn" title="显示或隐藏选中词的简单释义 (Space)">👁️ 显词义</button>
+          <button id="scan-btn-toggle-all" type="button" class="scan-sub-btn" title="显示或隐藏本单元全部词的简单释义 (A)">📖 显全义</button>
+          <button id="scan-btn-next-unit" type="button" class="scan-sub-btn" title="下一单元 (])">下单元 ›</button>
+        </div>
+
+        <div class="scan-dock-row-main">
+          <button id="scan-btn-prev-word" type="button" class="scan-main-btn scan-nav-btn" aria-label="上一词" title="上一词 (←)">
+            <span>←</span><span>上一词</span>
+          </button>
+          <button id="scan-btn-elim" type="button" class="scan-main-btn scan-elim-btn" aria-label="消掉选中词" title="消掉选中词 (Enter)">
+            <span id="scan-elim-icon">✓</span><span id="scan-elim-label">消掉</span>
+          </button>
+          <button id="scan-btn-next-word" type="button" class="scan-main-btn scan-nav-btn scan-next-btn" aria-label="下一词" title="下一词 (→)">
+            <span>下一词</span><span>→</span>
+          </button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -3981,6 +4534,15 @@ html.dark .study-dock {
     return safe.replace(/\b(n|v|vt|vi|adj|adv|prep|conj|pron|num|art|int)\./g, '<span class="pos-tag">$1.</span>');
   }
 
+  /** 高效扫描专用：提取干净的简单释义（剔除极少数粘连句号例句，只保留简明词义） */
+  function formatScanSimpleMeaning(meaningStr) {
+    const cleaned = String(meaningStr || "")
+      .replace(/\s{2,}[^。]*。$/, "")
+      .replace(/\s{2,}/g, " ")
+      .trim();
+    return formatMeaningHtml(cleaned);
+  }
+
   /** 高亮【记】助记中的推理箭头 → */
   function formatMnemonicHtml(memStr) {
     return escapeHtml(memStr || "").replace(/\s*→\s*/g, ' <span class="mem-arrow">→</span> ');
@@ -4107,6 +4669,13 @@ html.dark .study-dock {
     browseSearch: "",
     browseScrollMap: {},
 
+    // 高效扫描状态
+    scanUnit: 1,            // 1..30
+    scanFilter: "remaining",// "remaining"(仅未消) | "all"(含已消)
+    scanShowAll: false,     // 是否显示全部词简单释义
+    scanSelectedId: null,   // 当前选中单词 id
+    scanToggledIds: new Set(), // 与 scanShowAll 相反的单点显/隐集合
+
     // 偏好设置
     dark: false,
     slowSpeed: false,
@@ -4131,6 +4700,8 @@ html.dark .study-dock {
       browseFilter: state.browseFilter,
       browseShowMem: state.browseShowMem,
       browseOvOpen: state.browseOvOpen,
+      scanUnit: state.scanUnit,
+      scanFilter: state.scanFilter,
       dark: state.dark,
       slowSpeed: state.slowSpeed,
       autoSpeak: state.autoSpeak,
@@ -4192,6 +4763,10 @@ html.dark .study-dock {
     }
     state.browseShowMem = s.browseShowMem !== false;
     state.browseOvOpen = s.browseOvOpen !== false;
+    const scu = Number(s.scanUnit);
+    if (scu >= 1 && scu <= 30) state.scanUnit = scu;
+    else state.scanUnit = state.lastUnit;
+    if (s.scanFilter === "remaining" || s.scanFilter === "all") state.scanFilter = s.scanFilter;
     state.dark = !!s.dark;
     state.slowSpeed = !!s.slowSpeed;
     state.autoSpeak = !!s.autoSpeak;
@@ -4240,6 +4815,7 @@ html.dark .study-dock {
         if (state.view === "home") renderHome();
         else if (state.view === "study") renderStudyFull(false, false);
         else if (state.view === "browse") renderBrowseView(false);
+        else if (state.view === "scan") renderScanView({ keepSelection: true });
       }
     } catch (e) {}
   };
@@ -4279,8 +4855,10 @@ html.dark .study-dock {
     const icon = state.dark ? "☀️" : "🌙";
     const hBtn = document.getElementById("home-btn-theme");
     const sBtn = document.getElementById("btn-theme");
+    const scBtn = document.getElementById("scan-btn-theme");
     if (hBtn) hBtn.textContent = icon;
     if (sBtn) sBtn.textContent = icon;
+    if (scBtn) scBtn.textContent = icon;
   }
 
   /* =========================================================================
@@ -4718,6 +5296,17 @@ html.dark .study-dock {
     optAll.value = "all";
     optAll.textContent = "全书 30 单元";
     bSel.appendChild(optAll);
+
+    const scSel = document.getElementById("scan-unit-select");
+    if (scSel) {
+      scSel.innerHTML = "";
+      for (let u = 1; u <= 30; u++) {
+        const opt = document.createElement("option");
+        opt.value = String(u);
+        opt.textContent = `Unit ${u}`;
+        scSel.appendChild(opt);
+      }
+    }
   }
 
   function renderAffixModalContent() {
@@ -4759,7 +5348,7 @@ html.dark .study-dock {
     }
 
     state.view = viewName;
-    ["home", "study", "browse", "quiz", "audio"].forEach(v => {
+    ["home", "study", "browse", "scan", "quiz", "audio"].forEach(v => {
       document.getElementById(`view-${v}`).classList.toggle("hidden", v !== viewName);
     });
 
@@ -4781,6 +5370,17 @@ html.dark .study-dock {
       if (opts.unit !== undefined) state.browseUnit = String(opts.unit);
       saveState(false);
       renderBrowseView(opts.resetScroll !== false);
+    } else if (viewName === "scan") {
+      if (opts.unit !== undefined) {
+        const uNum = Math.min(30, Math.max(1, Number(opts.unit) || 1));
+        state.scanUnit = uNum;
+        state.lastUnit = uNum;
+        state.homeStage = Math.floor((uNum - 1) / 10);
+      }
+      state.scanSelectedId = null;
+      state.scanToggledIds.clear();
+      saveState(false);
+      renderScanView({ scrollToTop: true });
     } else if (viewName === "quiz") {
       openQuizSetup();
       window.scrollTo({ top: 0, behavior: "instant" });
@@ -4826,6 +5426,11 @@ html.dark .study-dock {
     document.getElementById("home-continue-text").textContent = contText;
     document.getElementById("entry-study-tag").textContent = totalRemain > 0 ? `剩 ${totalRemain} 词` : "全书已通关 🏆";
     document.getElementById("entry-browse-tag").textContent = totalRemain > 0 ? `消掉后剩 ${totalRemain}` : "已全部消完 🏆";
+    const scanSt = getUnitStats(state.scanUnit);
+    const scanTagEl = document.getElementById("entry-scan-tag");
+    if (scanTagEl) {
+      scanTagEl.textContent = scanSt.remain > 0 ? `U${state.scanUnit} · 剩 ${scanSt.remain}` : `U${state.scanUnit} 已清空 🏆`;
+    }
     document.getElementById("tool-starred-badge").textContent = `剩 ${TOTAL_STARRED - starredCleared} 词`;
     document.getElementById("tool-missed-badge").textContent = `${missedList.length} 词`;
     document.getElementById("tool-lookup-badge").textContent = `${TOTAL_WORDS} 词`;
@@ -4856,8 +5461,9 @@ html.dark .study-dock {
         <div class="unit-roots-preview">${escapeHtml(meta.previewRoots)} · ★${meta.starCount}</div>
         <div class="unit-bar-track"><div class="unit-bar-fill" style="width:${uPct}%;"></div></div>
         <div class="unit-card-btns">
-          <button type="button" class="unit-btn-study" data-h-study="${u}">🌿 刷词</button>
-          <button type="button" class="unit-btn-browse" data-h-browse="${u}">📖 总表</button>
+          <button type="button" class="unit-btn-study" data-h-study="${u}">刷词</button>
+          <button type="button" class="unit-btn-scan" data-h-scan="${u}">扫描</button>
+          <button type="button" class="unit-btn-browse" data-h-browse="${u}">总表</button>
         </div>
       `;
       frag.appendChild(card);
@@ -5895,6 +6501,427 @@ html.dark .study-dock {
   }
 
   /* =========================================================================
+     九B、高效扫描（#view-scan）— 单词速览整页速刷 + 底部方向键/切单元/消词/显隐简义
+     ========================================================================= */
+  function getScanVisibleWords(u = state.scanUnit) {
+    const meta = UNIT_META[u];
+    if (!meta) return [];
+    if (state.scanFilter === "all") return meta.words.slice();
+    const elimSet = getElimSet();
+    return meta.words.filter(w => !elimSet.has(w.id));
+  }
+
+  function isScanMeaningShown(wid) {
+    return state.scanShowAll ? !state.scanToggledIds.has(wid) : state.scanToggledIds.has(wid);
+  }
+
+  function getLastScanUndoableElim() {
+    for (let i = state.undoStack.length - 1; i >= 0; i--) {
+      const item = state.undoStack[i];
+      if (!state.eliminated.includes(item.id)) continue;
+      const w = WORD_MAP.get(item.id);
+      if (w && w.u === state.scanUnit) {
+        return { source: "stack", stackIndex: i, id: item.id, prevCombo: item.prevCombo };
+      }
+    }
+    for (let i = state.eliminated.length - 1; i >= 0; i--) {
+      const id = state.eliminated[i];
+      const w = WORD_MAP.get(id);
+      if (w && w.u === state.scanUnit) {
+        return { source: "persisted", id, prevCombo: 0 };
+      }
+    }
+    return null;
+  }
+
+  function scrollScanChipIntoView(wid, smooth = true) {
+    const chip = document.querySelector(`#scan-body .scan-chip[data-scan-id="${wid}"]`);
+    if (!chip) return;
+    const hdr = document.getElementById("scan-header");
+    const dock = document.getElementById("scan-dock");
+    const safeTop = (hdr ? hdr.getBoundingClientRect().bottom : 64) + 10;
+    const safeBottom = (dock ? dock.getBoundingClientRect().top : window.innerHeight - 140) - 12;
+    const rect = chip.getBoundingClientRect();
+    if (rect.top >= safeTop && rect.bottom <= safeBottom) return;
+    const visibleH = Math.max(120, safeBottom - safeTop);
+    const chipAbsTop = rect.top + window.scrollY;
+    const targetY = Math.max(0, chipAbsTop - safeTop - Math.max(12, (visibleH - rect.height) * 0.34));
+    window.scrollTo({ top: targetY, behavior: smooth ? "smooth" : "instant" });
+  }
+
+  function updateScanControls() {
+    const u = state.scanUnit;
+    const meta = UNIT_META[u];
+    const st = getUnitStats(u);
+    const visible = getScanVisibleWords(u);
+    const elimSet = getElimSet();
+
+    applyTheme();
+    const sel = document.getElementById("scan-unit-select");
+    if (sel) sel.value = String(u);
+
+    const remEl = document.getElementById("scan-remain-num");
+    const totEl = document.getElementById("scan-total-num");
+    if (remEl) remEl.textContent = st.remain;
+    if (totEl) totEl.textContent = st.total;
+    const pct = meta.total > 0 ? (st.cleared / meta.total) * 100 : 100;
+    document.getElementById("scan-progress-fill").style.width = `${pct.toFixed(1)}%`;
+
+    const filterBtn = document.getElementById("scan-btn-filter");
+    filterBtn.textContent = state.scanFilter === "remaining" ? "仅未消" : "含已消";
+    filterBtn.classList.toggle("active", state.scanFilter === "remaining");
+
+    const asBtn = document.getElementById("scan-btn-autospeak");
+    asBtn.classList.toggle("active", state.autoSpeak);
+
+    const undoInfo = getLastScanUndoableElim();
+    const undoBtn = document.getElementById("scan-btn-undo");
+    undoBtn.disabled = !undoInfo;
+
+    const curIdx = visible.findIndex(w => w.id === state.scanSelectedId);
+    const curWord = curIdx >= 0 ? visible[curIdx] : null;
+
+    const wordEl = document.getElementById("scan-cur-word");
+    const posEl = document.getElementById("scan-cur-pos");
+    const wordPill = document.getElementById("scan-dock-word-pill");
+
+    if (curWord) {
+      wordEl.textContent = `${curWord.s ? "★" : ""}${curWord.w}`;
+      posEl.textContent = `${curIdx + 1}/${visible.length}`;
+      wordPill.disabled = false;
+    } else {
+      wordEl.textContent = `Unit ${u} 已扫清 🏆`;
+      posEl.textContent = `0/${meta.total}`;
+      wordPill.disabled = true;
+    }
+
+    // 单元切换按钮
+    document.getElementById("scan-btn-prev-unit").disabled = u <= 1;
+    document.getElementById("scan-btn-next-unit").disabled = u >= 30;
+
+    // 单词操作按钮
+    const hasWord = !!curWord;
+    document.getElementById("scan-btn-prev-word").disabled = visible.length <= 1;
+    document.getElementById("scan-btn-next-word").disabled = visible.length <= 1;
+
+    const elimBtn = document.getElementById("scan-btn-elim");
+    const elimIcon = document.getElementById("scan-elim-icon");
+    const elimLabel = document.getElementById("scan-elim-label");
+    elimBtn.disabled = !hasWord;
+    if (hasWord && elimSet.has(curWord.id)) {
+      elimBtn.classList.add("is-restore");
+      elimIcon.textContent = "↩";
+      elimLabel.textContent = "恢复";
+    } else {
+      elimBtn.classList.remove("is-restore");
+      elimIcon.textContent = "✓";
+      elimLabel.textContent = "消掉";
+    }
+
+    // 单个词义显隐按钮
+    const oneBtn = document.getElementById("scan-btn-toggle-one");
+    oneBtn.disabled = !hasWord;
+    const oneShown = hasWord && isScanMeaningShown(curWord.id);
+    oneBtn.classList.toggle("is-on", oneShown);
+    oneBtn.textContent = oneShown ? "🙈 隐词义" : "👁️ 显词义";
+
+    // 全部词义显隐按钮
+    const allBtn = document.getElementById("scan-btn-toggle-all");
+    allBtn.disabled = visible.length === 0;
+    const allShown = visible.length > 0 && visible.every(w => isScanMeaningShown(w.id));
+    allBtn.classList.toggle("is-on", allShown);
+    allBtn.textContent = allShown ? "🙈 隐全义" : "📖 显全义";
+  }
+
+  function renderScanView({ scrollToTop = false, keepSelection = false, speakSelected = false } = {}) {
+    const u = state.scanUnit;
+    const meta = UNIT_META[u];
+    const st = getUnitStats(u);
+    const elimSet = getElimSet();
+    const visible = getScanVisibleWords(u);
+
+    if (visible.length === 0) {
+      state.scanSelectedId = null;
+    } else if (!keepSelection || !visible.some(w => w.id === state.scanSelectedId)) {
+      state.scanSelectedId = visible[0].id;
+    }
+
+    const body = document.getElementById("scan-body");
+    let innerHtml = "";
+
+    if (visible.length === 0) {
+      const nextU = u < 30 ? u + 1 : null;
+      innerHtml = `
+        <div class="scan-empty-card">
+          <div style="font-size:44px; line-height:1;">🏆</div>
+          <div style="font-size:18px; font-weight:900;">Unit ${u} 全部 ${meta.total} 词已扫清！</div>
+          <div style="font-size:13px; color:var(--text-secondary);">本单元词汇已全部消掉，进度已同步至刷词消词与看词总表</div>
+          <div class="scan-empty-actions">
+            ${nextU ? `<button type="button" class="btn-primary-olive" data-scan-act="next-unit">🚀 进入 Unit ${nextU} 继续扫描</button>` : ""}
+            <button type="button" class="btn-soft" data-scan-act="show-all-filter">📖 显示本单元全部词回顾</button>
+            <button type="button" class="btn-soft" data-scan-act="reset-unit">↺ 重置 Unit ${u} 重新扫描</button>
+          </div>
+        </div>
+      `;
+    } else {
+      const byRoot = {};
+      meta.roots.forEach(r => { byRoot[r] = []; });
+      visible.forEach(w => {
+        if (!byRoot[w.r]) byRoot[w.r] = [];
+        byRoot[w.r].push(w);
+      });
+
+      const rowsHtml = meta.roots.map(r => {
+        const list = byRoot[r] || [];
+        if (!list.length) return "";
+        const chipsHtml = list.map(w => {
+          const isSel = w.id === state.scanSelectedId;
+          const isClr = elimSet.has(w.id);
+          const showM = isScanMeaningShown(w.id);
+          const cls = `scan-chip${w.s ? " is-star" : ""}${isClr ? " is-cleared" : ""}${showM ? " show-meaning" : ""}${isSel ? " is-selected" : ""}`;
+          return `
+            <button type="button" class="${cls}" data-scan-id="${w.id}" aria-pressed="${isSel ? "true" : "false"}">
+              <span class="scan-chip-top">${w.s ? '<span class="scan-star">★</span>' : ""}<span class="scan-chip-word">${escapeHtml(w.w)}</span>${isClr ? '<span class="scan-chip-ok">✓</span>' : ""}</span>
+              <span class="scan-chip-zh">${formatScanSimpleMeaning(w.m)}</span>
+            </button>
+          `;
+        }).join("");
+        return `<div class="scan-row"><div class="scan-root">${escapeHtml(r)}</div><div class="scan-chips">${chipsHtml}</div></div>`;
+      }).join("");
+
+      innerHtml = `<div class="scan-ov-body">${rowsHtml}</div>`;
+    }
+
+    body.innerHTML = `
+      <div class="scan-overview-box">
+        <div class="scan-ov-head">
+          <span>🚀 Unit ${u} 单词速览 · 高效扫描</span>
+          <span class="scan-ov-head-meta num">剩 <strong id="scan-remain-num" style="color:var(--apricot-text);">${st.remain}</strong>/<span id="scan-total-num">${st.total}</span> · ★${meta.starCount}</span>
+        </div>
+        ${innerHtml}
+      </div>
+    `;
+
+    updateScanControls();
+
+    if (scrollToTop) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    } else if (state.scanSelectedId != null) {
+      requestAnimationFrame(() => scrollScanChipIntoView(state.scanSelectedId, false));
+    }
+
+    if (speakSelected && state.scanSelectedId != null) {
+      const w = WORD_MAP.get(state.scanSelectedId);
+      if (w) speakWord(w.w);
+    }
+  }
+
+  function selectScanWord(nextId, { scroll = true, speak = false } = {}) {
+    if (nextId == null) return;
+    const prevId = state.scanSelectedId;
+    state.scanSelectedId = nextId;
+
+    if (prevId != null && prevId !== nextId) {
+      const prevEl = document.querySelector(`#scan-body .scan-chip[data-scan-id="${prevId}"]`);
+      if (prevEl) {
+        prevEl.classList.remove("is-selected");
+        prevEl.setAttribute("aria-pressed", "false");
+      }
+    }
+    const nextEl = document.querySelector(`#scan-body .scan-chip[data-scan-id="${nextId}"]`);
+    if (nextEl) {
+      nextEl.classList.add("is-selected");
+      nextEl.setAttribute("aria-pressed", "true");
+    }
+
+    updateScanControls();
+    if (scroll) requestAnimationFrame(() => scrollScanChipIntoView(nextId, true));
+    if (speak || state.autoSpeak) {
+      const w = WORD_MAP.get(nextId);
+      if (w) speakWord(w.w);
+    }
+  }
+
+  function moveScanWord(delta) {
+    const visible = getScanVisibleWords();
+    if (visible.length <= 1) return;
+    const curIdx = visible.findIndex(w => w.id === state.scanSelectedId);
+    let nextIdx;
+    if (curIdx === -1) {
+      nextIdx = 0;
+    } else {
+      nextIdx = curIdx + delta;
+      if (nextIdx >= visible.length) {
+        nextIdx = 0;
+        showInfoToast("↺ 已循环回到本单元第 1 词", "ok", 1200);
+      } else if (nextIdx < 0) {
+        nextIdx = visible.length - 1;
+        showInfoToast("↺ 已跳转至本单元最后 1 词", "ok", 1200);
+      }
+    }
+    triggerNativeHaptic("light");
+    selectScanWord(visible[nextIdx].id, { scroll: true, speak: false });
+  }
+
+  function switchScanUnit(targetU) {
+    const nextU = Math.min(30, Math.max(1, Number(targetU) || 1));
+    if (nextU === state.scanUnit) return;
+    state.scanUnit = nextU;
+    state.lastUnit = nextU;
+    state.homeStage = Math.floor((nextU - 1) / 10);
+    state.scanSelectedId = null;
+    state.scanToggledIds.clear();
+    triggerNativeHaptic("light");
+    saveState(false);
+    renderScanView({ scrollToTop: true, speakSelected: state.autoSpeak });
+    showInfoToast(`已切换至 Unit ${nextU}`, "ok", 1100);
+  }
+
+  function toggleScanSelectedMeaning() {
+    const wid = state.scanSelectedId;
+    if (wid == null) return;
+    if (state.scanToggledIds.has(wid)) state.scanToggledIds.delete(wid);
+    else state.scanToggledIds.add(wid);
+
+    const shown = isScanMeaningShown(wid);
+    const chip = document.querySelector(`#scan-body .scan-chip[data-scan-id="${wid}"]`);
+    if (chip) chip.classList.toggle("show-meaning", shown);
+    if (shown) Sound.peek();
+    triggerNativeHaptic("light");
+    updateScanControls();
+    if (shown) requestAnimationFrame(() => scrollScanChipIntoView(wid, true));
+  }
+
+  function toggleScanAllMeanings() {
+    const visible = getScanVisibleWords();
+    if (!visible.length) return;
+    const currentlyAllShown = visible.every(w => isScanMeaningShown(w.id));
+    state.scanShowAll = !currentlyAllShown;
+    state.scanToggledIds.clear();
+
+    document.querySelectorAll("#scan-body .scan-chip[data-scan-id]").forEach(chip => {
+      chip.classList.toggle("show-meaning", state.scanShowAll);
+    });
+    if (state.scanShowAll) Sound.peek();
+    triggerNativeHaptic("light");
+    updateScanControls();
+    if (state.scanSelectedId != null) {
+      requestAnimationFrame(() => scrollScanChipIntoView(state.scanSelectedId, true));
+    }
+    showInfoToast(state.scanShowAll ? "已显示本单元全部简单释义" : "已隐藏全部释义", "ok", 1300);
+  }
+
+  function eliminateOrRestoreScanWord() {
+    const wid = state.scanSelectedId;
+    if (wid == null) return;
+    const visible = getScanVisibleWords();
+    const curIdx = visible.findIndex(w => w.id === wid);
+    if (curIdx === -1) return;
+    const w = visible[curIdx];
+    const elimPos = state.eliminated.indexOf(wid);
+
+    // 若在「含已消」视图中选中已消词，则执行恢复
+    if (elimPos !== -1) {
+      state.eliminated.splice(elimPos, 1);
+      Sound.undo();
+      triggerNativeHaptic("light");
+      saveState(true);
+      renderScanView({ keepSelection: true });
+      showInfoToast(`↩ 已恢复 "${w.w}" 为未消状态`, "ok", 1400);
+      return;
+    }
+
+    // 粒子在当前芯片位置瞬间绽放（零阻塞极速连消）
+    const chip = document.querySelector(`#scan-body .scan-chip[data-scan-id="${wid}"]`);
+    if (chip) {
+      const rect = chip.getBoundingClientRect();
+      FX.burstAt(rect.left + rect.width * 0.5, rect.top + rect.height * 0.5, 14 + Math.min(state.combo, 8));
+    }
+
+    state.combo += 1;
+    if (state.combo > state.maxCombo) state.maxCombo = state.combo;
+    Sound.eliminate(state.combo);
+    triggerNativeHaptic("medium");
+    state.undoStack.push({ id: wid, prevCombo: state.combo - 1, unit: w.u });
+
+    state.eliminated.push(wid);
+    if (state.daily.date !== todayStr()) state.daily = { date: todayStr(), count: 0 };
+    state.daily.count += 1;
+    if (state.units[w.u]) state.units[w.u].roundElimCount += 1;
+    state.scanToggledIds.delete(wid);
+
+    const totalElim = state.eliminated.length;
+    const afterVisible = getScanVisibleWords();
+    const afterUnitRemain = getUnitStats(state.scanUnit).remain;
+
+    if (afterVisible.length === 0) {
+      state.scanSelectedId = null;
+      saveState(true);
+      renderScanView({ scrollToTop: true });
+      Sound.victory();
+      FX.confetti(64);
+      showInfoToast(`🏆 Unit ${state.scanUnit} 全部扫清！`, "celebrate", 2400);
+      return;
+    }
+
+    if (state.scanFilter === "remaining") {
+      const nextIdx = curIdx >= afterVisible.length ? 0 : curIdx;
+      state.scanSelectedId = afterVisible[nextIdx].id;
+      if (curIdx >= afterVisible.length && afterVisible.length > 0) {
+        showInfoToast("↺ 已扫至末尾，回到本单元第 1 词", "ok", 1300);
+      }
+    } else {
+      // 含已消模式：自动跳到下一个未消词，若全消则停在下一词
+      const elimSet = getElimSet();
+      let nextWord = null;
+      for (let step = 1; step <= afterVisible.length; step++) {
+        const cand = afterVisible[(curIdx + step) % afterVisible.length];
+        if (!elimSet.has(cand.id)) { nextWord = cand; break; }
+      }
+      state.scanSelectedId = nextWord ? nextWord.id : afterVisible[(curIdx + 1) % afterVisible.length].id;
+    }
+
+    saveState(true);
+    renderScanView({ keepSelection: true, speakSelected: state.autoSpeak });
+
+    if (afterUnitRemain === 0) {
+      Sound.victory();
+      FX.confetti(60);
+      showInfoToast(`🏆 Unit ${state.scanUnit} 全部词已消完！`, "celebrate", 2400);
+    } else if (totalElim > 0 && totalElim % 20 === 0) {
+      Sound.milestone();
+      FX.confetti(32);
+      showInfoToast(`🌿 已累计斩掉 ${totalElim} / ${TOTAL_WORDS} 词！状态火热！`, "celebrate", 2200);
+    }
+  }
+
+  function undoLastScanElimination() {
+    const target = getLastScanUndoableElim();
+    if (!target) {
+      showInfoToast("本单元当前没有可撤回的已消单词", "warn", 1600);
+      return;
+    }
+    if (target.source === "stack") {
+      state.undoStack.splice(target.stackIndex, 1);
+    }
+    const pos = state.eliminated.indexOf(target.id);
+    if (pos !== -1) state.eliminated.splice(pos, 1);
+    state.combo = target.prevCombo || 0;
+    if (state.units[state.scanUnit] && state.units[state.scanUnit].roundElimCount > 0) {
+      state.units[state.scanUnit].roundElimCount -= 1;
+    }
+    if (state.daily.date === todayStr() && state.daily.count > 0) state.daily.count -= 1;
+
+    state.scanSelectedId = target.id;
+    Sound.undo();
+    triggerNativeHaptic("light");
+    saveState(true);
+    renderScanView({ keepSelection: true });
+    const w = WORD_MAP.get(target.id);
+    if (w) showInfoToast(`↩ 已撤回 "${w.w}"`, "ok", 1600);
+  }
+
+  /* =========================================================================
      十、⚡ 闪电自测（四选一，反馈融入【记】助记）
      ========================================================================= */
   const quiz = {
@@ -6198,7 +7225,7 @@ html.dark .study-dock {
 
   function openResetModal() {
     resetModalArmState();
-    const u = isUnitMode() ? state.studyMode : state.lastUnit;
+    const u = state.view === "scan" ? state.scanUnit : (isUnitMode() ? state.studyMode : state.lastUnit);
     document.getElementById("reset-cur-name").textContent = `Unit ${u}`;
     document.getElementById("reset-modal").classList.remove("hidden");
   }
@@ -6219,6 +7246,7 @@ html.dark .study-dock {
     saveState(true);
     closeResetModal();
     if (state.view === "study") renderStudyFull(true, false);
+    else if (state.view === "scan") { state.scanSelectedId = null; state.scanToggledIds.clear(); renderScanView({ scrollToTop: true }); }
     else if (state.view === "home") renderHome();
     showInfoToast(`↺ 已重置 Unit ${u} 全部 ${UNIT_META[u].total} 词`, "ok", 2200);
   }
@@ -6237,6 +7265,10 @@ html.dark .study-dock {
     if (state.view === "study") {
       if (!isUnitMode()) state.studyMode = state.lastUnit;
       renderStudyFull(true, false);
+    } else if (state.view === "scan") {
+      state.scanSelectedId = null;
+      state.scanToggledIds.clear();
+      renderScanView({ scrollToTop: true });
     } else if (state.view === "home") {
       renderHome();
     }
@@ -6284,6 +7316,7 @@ html.dark .study-dock {
     if (state.view === "home") renderHome();
     else if (state.view === "study") renderStudyFull(true, false);
     else if (state.view === "browse") renderBrowseView(false);
+    else if (state.view === "scan") renderScanView({ keepSelection: true });
     Sound.milestone();
     FX.confetti(35);
     showInfoToast(`🎉 进度恢复成功！当前总计已斩 ${state.eliminated.length} / ${TOTAL_WORDS} 词`, "celebrate", 3000);
@@ -6497,6 +7530,9 @@ html.dark .study-dock {
     document.getElementById("entry-browse").addEventListener("click", () => {
       navigateTo("browse", { unit: String(state.lastUnit), resetScroll: false });
     });
+    document.getElementById("entry-scan").addEventListener("click", () => {
+      navigateTo("scan", { unit: state.scanUnit });
+    });
 
     document.getElementById("home-stage-tabs").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-hstage]");
@@ -6509,6 +7545,8 @@ html.dark .study-dock {
     document.getElementById("home-unit-grid").addEventListener("click", (e) => {
       const sBtn = e.target.closest("[data-h-study]");
       if (sBtn) { navigateTo("study", { mode: Number(sBtn.dataset.hStudy) }); return; }
+      const scBtn = e.target.closest("[data-h-scan]");
+      if (scBtn) { navigateTo("scan", { unit: Number(scBtn.dataset.hScan) }); return; }
       const bBtn = e.target.closest("[data-h-browse]");
       if (bBtn) { navigateTo("browse", { unit: bBtn.dataset.hBrowse, resetScroll: true }); }
     });
@@ -6807,6 +7845,69 @@ html.dark .study-dock {
       renderBrowseView(true);
     });
 
+    // --- 高效扫描事件 ---
+    document.getElementById("scan-btn-home").addEventListener("click", () => navigateTo("home"));
+    document.getElementById("scan-unit-select").addEventListener("change", (e) => {
+      switchScanUnit(Number(e.target.value));
+    });
+    document.getElementById("scan-btn-filter").addEventListener("click", () => {
+      state.scanFilter = state.scanFilter === "remaining" ? "all" : "remaining";
+      saveState(false);
+      renderScanView({ keepSelection: true });
+      showInfoToast(state.scanFilter === "remaining" ? "已切换：仅显示未消单词" : "已切换：显示全部单词（含已消）", "ok", 1400);
+    });
+    document.getElementById("scan-btn-autospeak").addEventListener("click", () => {
+      state.autoSpeak = !state.autoSpeak;
+      saveState(false);
+      updateScanControls();
+      showInfoToast(state.autoSpeak ? "已开启：切词自动发音" : "已关闭自动发音", "ok", 1400);
+    });
+    document.getElementById("scan-btn-undo").addEventListener("click", undoLastScanElimination);
+    document.getElementById("scan-btn-theme").addEventListener("click", () => {
+      state.dark = !state.dark;
+      saveState(false);
+      applyTheme();
+    });
+    document.getElementById("scan-dock-word-pill").addEventListener("click", () => {
+      if (state.scanSelectedId != null) {
+        const w = WORD_MAP.get(state.scanSelectedId);
+        if (w) speakWord(w.w);
+      }
+    });
+
+    document.getElementById("scan-body").addEventListener("click", (e) => {
+      const actBtn = e.target.closest("[data-scan-act]");
+      if (actBtn) {
+        const act = actBtn.dataset.scanAct;
+        if (act === "next-unit") switchScanUnit(state.scanUnit + 1);
+        else if (act === "show-all-filter") {
+          state.scanFilter = "all";
+          saveState(false);
+          renderScanView({ scrollToTop: true });
+        } else if (act === "reset-unit") {
+          openResetModal();
+        }
+        return;
+      }
+      const chip = e.target.closest(".scan-chip[data-scan-id]");
+      if (!chip) return;
+      const wid = Number(chip.dataset.scanId);
+      if (wid === state.scanSelectedId) {
+        const w = WORD_MAP.get(wid);
+        if (w) speakWord(w.w);
+      } else {
+        selectScanWord(wid, { scroll: true, speak: false });
+      }
+    });
+
+    document.getElementById("scan-btn-prev-word").addEventListener("click", () => moveScanWord(-1));
+    document.getElementById("scan-btn-next-word").addEventListener("click", () => moveScanWord(1));
+    document.getElementById("scan-btn-prev-unit").addEventListener("click", () => switchScanUnit(state.scanUnit - 1));
+    document.getElementById("scan-btn-next-unit").addEventListener("click", () => switchScanUnit(state.scanUnit + 1));
+    document.getElementById("scan-btn-elim").addEventListener("click", eliminateOrRestoreScanWord);
+    document.getElementById("scan-btn-toggle-one").addEventListener("click", toggleScanSelectedMeaning);
+    document.getElementById("scan-btn-toggle-all").addEventListener("click", toggleScanAllMeanings);
+
     // --- 闪电自测事件 ---
     document.getElementById("quiz-btn-home").addEventListener("click", () => navigateTo("home"));
     document.getElementById("quiz-scope-chips").addEventListener("click", (e) => {
@@ -6905,7 +8006,7 @@ html.dark .study-dock {
       if (e.target.id === "reset-modal") closeResetModal();
     });
     document.getElementById("btn-reset-batch").addEventListener("click", (e) => {
-      const targetU = isUnitMode() ? state.studyMode : state.lastUnit;
+      const targetU = state.view === "scan" ? state.scanUnit : (isUnitMode() ? state.studyMode : state.lastUnit);
       if (!resetBatchArm) {
         resetBatchArm = true;
         e.currentTarget.classList.add("confirming");
@@ -6917,7 +8018,7 @@ html.dark .study-dock {
       resetSingleUnit(targetU);
     });
     document.getElementById("btn-reset-order").addEventListener("click", () => {
-      const targetU = isUnitMode() ? state.studyMode : state.lastUnit;
+      const targetU = state.view === "scan" ? state.scanUnit : (isUnitMode() ? state.studyMode : state.lastUnit);
       state.units[targetU].order = UNIT_META[targetU].ids.slice();
       state.units[targetU].shuffled = false;
       const rem = getStudyRemaining();
@@ -7002,6 +8103,7 @@ html.dark .study-dock {
             if (state.view === "home") renderHome();
             else if (state.view === "study") renderStudyFull(true, false);
             else if (state.view === "browse") renderBrowseView(false);
+            else if (state.view === "scan") renderScanView({ keepSelection: true });
             showInfoToast(`🎉 存档导入成功！已恢复 ${state.eliminated.length} 个已斩词`, "celebrate", 2600);
           } else {
             showInfoToast("⚠️ 该文件不是「英语核心词」进度存档", "warn", 2400);
@@ -7050,6 +8152,7 @@ html.dark .study-dock {
         if (state.view === "study") renderStudyFull(false, false);
         else if (state.view === "home") renderHome();
         else if (state.view === "browse") renderBrowseView(false);
+        else if (state.view === "scan") renderScanView({ keepSelection: true });
         showInfoToast(`已将 "${w.w}" 放回重背`, "ok", 1600);
       }
     });
@@ -7080,12 +8183,13 @@ html.dark .study-dock {
         if (state.view === "home") renderHome();
         else if (state.view === "study") renderStudyFull(false, false);
         else if (state.view === "browse") renderBrowseView(false);
+        else if (state.view === "scan") renderScanView({ keepSelection: true });
       }
     });
 
     // --- 桌面端键盘快捷键 ---
     document.addEventListener("keydown", (e) => {
-      if (state.view !== "study") return;
+      if (state.view !== "study" && state.view !== "scan") return;
       if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT")) return;
       if (!document.getElementById("reset-modal").classList.contains("hidden")) return;
       if (!document.getElementById("save-modal").classList.contains("hidden")) return;
@@ -7093,6 +8197,41 @@ html.dark .study-dock {
       if (!document.getElementById("affix-modal").classList.contains("hidden")) return;
 
       const k = e.key.toLowerCase();
+      if (state.view === "scan") {
+        if (k === "arrowright" || k === "arrowdown") {
+          e.preventDefault();
+          moveScanWord(1);
+        } else if (k === "arrowleft" || k === "arrowup") {
+          e.preventDefault();
+          moveScanWord(-1);
+        } else if (k === "enter" || k === "delete" || k === "backspace") {
+          e.preventDefault();
+          eliminateOrRestoreScanWord();
+        } else if (k === " ") {
+          e.preventDefault();
+          toggleScanSelectedMeaning();
+        } else if (k === "a") {
+          e.preventDefault();
+          toggleScanAllMeanings();
+        } else if (k === "[" || k === "pageup") {
+          e.preventDefault();
+          switchScanUnit(state.scanUnit - 1);
+        } else if (k === "]" || k === "pagedown") {
+          e.preventDefault();
+          switchScanUnit(state.scanUnit + 1);
+        } else if (k === "z") {
+          e.preventDefault();
+          undoLastScanElimination();
+        } else if (k === "r") {
+          e.preventDefault();
+          if (state.scanSelectedId != null) {
+            const w = WORD_MAP.get(state.scanSelectedId);
+            if (w) speakWord(w.w);
+          }
+        }
+        return;
+      }
+
       if (k === " " || k === "enter") {
         e.preventDefault();
         revealCurrentMeaning(true);
