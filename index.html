@@ -4762,6 +4762,389 @@ html.dark .tpl-zh-line {
   border: 1px dashed var(--border-strong);
 }
 
+/* 三分归元法升级：双模式切换 / 3秒套路快选 / 正反翻转 / 题干抄写框 */
+.tpl-mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  padding: 5px;
+  border-radius: 15px;
+  background-color: var(--bg-soft);
+  border: 1px solid var(--border-soft);
+}
+
+.tpl-mode-btn {
+  padding: 9px 10px;
+  border-radius: 11px;
+  background-color: transparent;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 800;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+}
+
+.tpl-mode-btn span.mode-sub {
+  font-size: 10.5px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.tpl-mode-btn.active {
+  background: linear-gradient(135deg, var(--olive), var(--olive-deep));
+  color: #fffdf8;
+  box-shadow: 0 4px 12px -3px rgba(74, 90, 48, 0.48);
+}
+
+.tpl-preset-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.tpl-preset-btn {
+  padding: 8px 7px;
+  border-radius: 11px;
+  background-color: var(--bg-card-alt);
+  border: 1.5px solid var(--border-soft);
+  color: var(--text-main);
+  font-size: 11.5px;
+  font-weight: 800;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.tpl-preset-btn:hover {
+  border-color: var(--apricot-border);
+  background-color: var(--apricot-soft);
+}
+
+.tpl-preset-btn.active {
+  background-color: var(--apricot-soft);
+  border-color: var(--apricot);
+  color: var(--apricot-text);
+  box-shadow: 0 3px 10px -4px rgba(169, 97, 45, 0.42);
+}
+
+.tpl-preset-sub {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.tpl-preset-btn.active .tpl-preset-sub {
+  color: var(--apricot-text);
+}
+
+.tpl-polarity-btn {
+  height: 26px;
+  padding: 0 8px;
+  border-radius: var(--radius-pill);
+  background-color: var(--olive-soft);
+  border: 1px solid var(--olive-border);
+  color: var(--olive-text);
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+.tpl-polarity-btn.is-neg {
+  background-color: var(--danger-soft);
+  border-color: rgba(184, 74, 57, 0.36);
+  color: var(--danger);
+}
+
+.tpl-point-card.is-neg {
+  border-color: rgba(184, 74, 57, 0.35);
+}
+
+.tpl-copy-formula {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-card-alt);
+  border: 1.5px solid var(--olive-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tpl-topic-input {
+  width: 100%;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 10px;
+  background-color: var(--bg-card);
+  border: 1.5px solid var(--border-strong);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-main);
+  outline: none;
+}
+
+.tpl-topic-input:focus {
+  border-color: var(--olive);
+  box-shadow: 0 0 0 2.5px var(--olive-soft);
+}
+
+.tpl-sample-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.tpl-sample-chip {
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-soft);
+  border: 1px solid var(--border-soft);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.tpl-sample-chip:hover {
+  background-color: var(--apricot-soft);
+  border-color: var(--apricot-border);
+  color: var(--apricot-text);
+}
+
+.tpl-flex-box {
+  padding: 11px 12px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--bg-card-alt) 0%, var(--olive-soft) 100%);
+  border: 1px solid var(--olive-border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tpl-flex-item {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-main);
+}
+
+.tpl-flex-item strong {
+  color: var(--olive-text);
+}
+
+/* 真题手把手套用教程抽屉样式 */
+.essay-pattern-tag {
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background-color: var(--cocoa-soft);
+  color: var(--cocoa);
+  font-size: 10.5px;
+  font-weight: 800;
+}
+
+.essay-card-btn.guide-btn {
+  background-color: var(--olive-soft);
+  border-color: var(--olive-border);
+  color: var(--olive-text);
+}
+
+.essay-card-btn.guide-btn.is-on {
+  background: linear-gradient(135deg, var(--olive), var(--olive-deep));
+  border-color: transparent;
+  color: #fffdf8;
+}
+
+.essay-guide-expander {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+
+.essay-card.show-guide .essay-guide-expander {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.essay-guide-inner {
+  overflow: hidden;
+}
+
+.essay-guide-box {
+  margin-top: 2px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-card-alt);
+  border: 1.5px solid var(--olive-border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.guide-step {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-bottom: 9px;
+  border-bottom: 1px dashed var(--border-soft);
+}
+
+.guide-step:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.guide-step-title {
+  font-size: 12.5px;
+  font-weight: 900;
+  color: var(--olive-text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.guide-plain-ask {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.48;
+}
+
+.guide-lego-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.guide-lego-pill {
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background-color: var(--olive-soft);
+  border: 1px solid var(--olive-border);
+  color: var(--olive-text);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.guide-lego-pill.is-flip {
+  background-color: var(--danger-soft);
+  border-color: rgba(184, 74, 57, 0.36);
+  color: var(--danger);
+}
+
+.guide-mantra {
+  padding: 6px 10px;
+  border-radius: 9px;
+  background-color: var(--apricot-soft);
+  color: var(--apricot-text);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.guide-copy-chunk {
+  padding: 8px 10px;
+  border-radius: 9px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  font-size: 12.5px;
+  line-height: 1.56;
+  color: var(--text-main);
+}
+
+.guide-copy-hl {
+  background-color: var(--apricot-soft);
+  color: var(--apricot-text);
+  font-weight: 800;
+  padding: 0 4px;
+  border-radius: 4px;
+}
+
+.guide-body-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.guide-body-item {
+  padding: 7px 9px;
+  border-radius: 9px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  font-size: 12px;
+  line-height: 1.52;
+  color: var(--text-main);
+}
+
+.guide-body-badge {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background-color: var(--olive-soft);
+  color: var(--olive-text);
+  font-size: 10.5px;
+  font-weight: 900;
+  margin-right: 5px;
+}
+
+.guide-body-badge.is-flip {
+  background-color: var(--danger-soft);
+  color: var(--danger);
+}
+
+.guide-sample-paper {
+  padding: 11px 12px;
+  border-radius: 11px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--olive-border);
+  font-family: Georgia, "Times New Roman", "PingFang SC", serif;
+  font-size: 13.5px;
+  line-height: 1.72;
+  color: var(--text-main);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.guide-sample-paper p {
+  margin: 0;
+  text-indent: 1.5em;
+}
+
+.guide-sample-paper p.no-indent {
+  text-indent: 0;
+}
+
+.guide-sample-paper .tpl-hl {
+  color: var(--olive-text);
+  font-weight: 700;
+  background-color: var(--olive-soft);
+  padding: 0 2px;
+  border-radius: 3px;
+}
+
+.guide-sample-paper .topic-hl {
+  color: var(--apricot-text);
+  font-weight: 700;
+  background-color: var(--apricot-soft);
+  padding: 0 2px;
+  border-radius: 3px;
+}
+
+.guide-sample-actions {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 7px;
+  margin-top: 4px;
+}
+
 @media (max-width: 395px) {
   .brand-title { font-size: 16.5px; white-space: nowrap; }
   .dash-left { gap: 4px; }
@@ -4791,8 +5174,13 @@ html.dark .tpl-zh-line {
   .writing-pill { padding: 0 8.5px; font-size: 11.5px; height: 27px; }
   .tpl-hero-title { font-size: 14.5px; }
   .tpl-option-grid-2 { grid-template-columns: 1fr; }
+  .tpl-preset-grid { gap: 4px; }
+  .tpl-preset-btn { font-size: 10.5px; padding: 7px 4px; }
+  .tpl-preset-sub { font-size: 9.5px; }
+  .tpl-mode-btn { font-size: 11.5px; padding: 8px 6px; }
   .tpl-paper-actions { grid-template-columns: 1fr 1fr; }
   .tpl-paper-actions > :first-child { grid-column: 1 / -1; }
+  .guide-sample-actions { grid-template-columns: 1fr 1fr; }
 }
 
   </style>
@@ -4896,24 +5284,24 @@ html.dark .tpl-zh-line {
         </button>
       </div>
 
-      <!-- 作文提分双入口：三分归元法模板 + 近五年四级作文真题 -->
+      <!-- 作文提分双入口：三分归元法模板 + 近四年四级作文手把手套用 -->
       <div class="writing-entry-grid">
         <button id="entry-template" type="button" class="writing-entry-card tpl-entry">
           <div class="writing-entry-head">
             <span class="writing-entry-ico">✍️</span>
-            <span class="writing-entry-badge">What·Why·How</span>
+            <span class="writing-entry-badge">双模式·正反通杀</span>
           </div>
           <div class="writing-entry-title">三分归元法模板</div>
-          <div class="writing-entry-desc">Monkey 小作文丝滑框架 · 首段/三元/尾段点选拼装与中译背诵</div>
+          <div class="writing-entry-desc">四级万能首尾 + 书信原版双切 · 9积木正反翻转与默背</div>
         </button>
 
         <button id="entry-essays" type="button" class="writing-entry-card essays-entry">
           <div class="writing-entry-head">
             <span class="writing-entry-ico">📝</span>
-            <span class="writing-entry-badge num">30 套真题</span>
+            <span class="writing-entry-badge num">近四年 21 套教程</span>
           </div>
-          <div class="writing-entry-title">近五年四级作文</div>
-          <div class="writing-entry-desc">2022–2026 四级作文原题汇总 · 支持一键开关中文翻译</div>
+          <div class="writing-entry-title">真题手把手套用</div>
+          <div class="writing-entry-desc">2023–2026 四级作文逐篇拆解套用 · 含范文复制与译文开关</div>
         </button>
       </div>
 
@@ -5393,7 +5781,7 @@ html.dark .tpl-zh-line {
   </section>
 
   <!-- =========================================================================
-       视图七：📝 近五年四级作文真题（#view-essays）
+       视图七：📝 真题手把手套用教程（#view-essays）
        ========================================================================= -->
   <section id="view-essays" class="view hidden">
     <header class="writing-header">
@@ -5401,9 +5789,10 @@ html.dark .tpl-zh-line {
         <div class="writing-top-row">
           <div class="writing-top-left">
             <button id="essays-btn-home" type="button" class="back-btn">← 主页</button>
-            <h2 class="writing-page-title">📝 近五年四级作文</h2>
+            <h2 class="writing-page-title">📝 真题套用</h2>
           </div>
           <div class="writing-top-right">
+            <button id="essays-guide-all" type="button" class="tool-btn" title="一键展开或收起全部手把手教程">📖全开</button>
             <button id="essays-trans-switch" type="button" class="switch-toggle-btn" role="switch" aria-checked="false" title="一键显示或隐藏全部题目的中文翻译">
               <span id="essays-trans-label">翻译 关</span>
               <span class="switch-track"><span class="switch-knob"></span></span>
@@ -5415,8 +5804,8 @@ html.dark .tpl-zh-line {
         <div id="essays-year-tabs" class="writing-nav-strip" role="tablist" aria-label="按年份筛选四级作文"></div>
 
         <div class="essays-search-row">
-          <input id="essays-search-input" class="essays-search-input" type="search" placeholder="🔍 搜索年份、关键词（如 AI / library / proposal / 绿色校园）..." autocomplete="off" />
-          <span id="essays-count-pill" class="essays-count-pill num">30 套</span>
+          <input id="essays-search-input" class="essays-search-input" type="search" placeholder="🔍 搜索年份、话题或关键词（如 AI / 图书馆 / 机器人 / 绿色）..." autocomplete="off" />
+          <span id="essays-count-pill" class="essays-count-pill num">21 套</span>
         </div>
       </div>
     </header>
@@ -5832,14 +6221,16 @@ html.dark .tpl-zh-line {
     scanSelectedId: null,   // 当前选中单词 id
     scanToggledIds: new Set(), // 与 scanShowAll 相反的单点显/隐集合
 
-    // 三分归元法模板 & 近五年四级作文状态
+    // 三分归元法模板 & 真题套用教程状态
     tplShowZh: true,        // 模板页默认显示中文批注与翻译
     tplRecite: false,       // 模板页默背挖空开关
     tplPillarTab: "all",    // "all" | "what" | "why" | "how"
     essaysShowZh: false,    // 作文真题页全局翻译开关（默认关闭，一键开启）
-    essaysYear: "all",      // "all" | "2026" | "2025" | "2024" | "2023" | "2022"
+    essaysYear: "recent4",  // "recent4"(近四年2023-2026) | "2026" | "2025" | "2024" | "2023" | "2022" | "all"
     essaysSearch: "",
-    essaysPeekIds: new Set(), // 单题临时查看译文集合
+    essaysPeekIds: new Set(),  // 单题临时查看译文集合
+    essaysGuideIds: new Set(), // 展开手把手套用教程的题目集合
+    essaysGuideAll: false,     // 是否一键展开全部教程
 
     // 偏好设置
     dark: false,
@@ -8644,39 +9035,119 @@ html.dark .tpl-zh-line {
   }
 
   /* =========================================================================
-     十二-B、✍️ Monkey小作文模板 — 三分归元法（#view-template）
+     十二-B、✍️ 三分归元法作文模板（四级万能首尾 + 书信原版双模式，#view-template）
      ========================================================================= */
+  const TPL_TOPIC_SAMPLES = [
+    { label: "强制做科研", topic: "the proposal that university students should be required to participate in at least one research project", word: "thoughts", preset: "debate" },
+    { label: "校园机器人", topic: "future applications of robots on campus", word: "thoughts", preset: "future" },
+    { label: "便利校园生活", topic: "how to make students' campus life easier", word: "suggestions", preset: "action" },
+    { label: "AI辅助学习", topic: "the appropriate use of AI technology in assisting learning", word: "thoughts", preset: "action" },
+    { label: "图书馆开放", topic: "whether university libraries should be open to the public", word: "thoughts", preset: "debate" }
+  ];
+
+  const TPL_PRESETS = {
+    action: {
+      label: "提建议 / 怎么干",
+      sub: "How① + How② + How③",
+      points: ["how1", "how2", "how3"],
+      neg: { why1: false, why2: false, why3: false },
+      cet4Word: "suggestions",
+      cet4End: "action",
+      vars: {
+        how2Platform: "on online platforms like Zhihu Community"
+      }
+    },
+    debate: {
+      label: "应不应该 / 利弊",
+      sub: "Why③正 + Why②反 + How③",
+      points: ["why3", "why2", "how3"],
+      neg: { why1: false, why2: true, why3: false },
+      cet4Word: "thoughts",
+      cet4End: "standard",
+      vars: {
+        why3Adj: "beneficial",
+        why2NegVerb: "it arouses",
+        why2NegNoun: "concern",
+        why2Scope: "among students and on multiple social platforms"
+      }
+    },
+    future: {
+      label: "未来应用 / 介绍",
+      sub: "What② + Why② + How③",
+      points: ["what2", "why2", "how3"],
+      neg: { why1: false, why2: false, why3: false },
+      cet4Word: "thoughts",
+      cet4End: "standard",
+      vars: {
+        what2Subject: "university staff",
+        what2Noun: "orientation and guidance",
+        why2Verb: "it enjoys",
+        why2Noun: "popularity",
+        why2Scope: "among students and on multiple social platforms"
+      }
+    }
+  };
+
   function createDefaultTplState() {
     return {
-      opener: "letter",           // "letter" | "notice"
-      secondary: "thank",         // "thank" | "congratulate" | "apologize" | "none"
-      primary: "offer",           // "offer" | "invite" | "recommend" | "do"
-      offerNoun: "suggestions",   // "suggestions" | "information"
-      offerAbout: "how to do sth",// "sth" | "how to do sth"
-      useAttachment: true,
-      pickedPoints: ["what1", "why3", "how1"],
+      mode: "cet4",                 // "cet4"（四级万能首尾）| "letter"（Monkey书信原版）
+      activePreset: "debate",       // "action" | "debate" | "future" | ""
+      cet4Topic: "the proposal that university students should be required to participate in at least one research project",
+      cet4Word: "thoughts",         // "thoughts" | "suggestions"
+      cet4End: "standard",          // "standard" | "action"
+      regardingTarget: "this matter", // "this matter" | "sth"
+      opener: "letter",             // "letter" | "notice"
+      secondary: "thank",           // "thank" | "congratulate" | "apologize" | "none"
+      primary: "offer",             // "offer" | "invite" | "recommend" | "do"
+      offerNoun: "suggestions",     // "suggestions" | "information"
+      offerAbout: "how to do sth",  // "sth" | "how to do sth"
+      useAttachment: false,         // 四级议论文默认关闭附件句，切书信模式自动开启
+      pickedPoints: ["why3", "why2", "how3"],
+      neg: {
+        why1: false,
+        why2: true,
+        why3: false
+      },
       vars: {
-        what1Variant: "a",        // "a" | "b"
+        what1Variant: "a",
         what1Verb: "it will be held",
         what1Prep: "in",
-        what2Noun: "orientation",
+        what2Subject: "university staff",
+        what2Noun: "orientation and guidance",
         what3Adv: "properly",
         why1Verb: "it has",
         why1Noun: "award",
+        why1NegVerb: "it lacks",
+        why1NegNoun: "official regulation",
         why2Verb: "it enjoys",
         why2Noun: "popularity",
-        why2Scope: "on multiple social platforms",
+        why2NegVerb: "it arouses",
+        why2NegNoun: "concern",
+        why2Scope: "among students and on multiple social platforms",
         why3Adj: "beneficial",
-        how2Adj: "relevant",
+        why3NegAdj: "impractical",
+        how2Adj: "relevant and advanced",
+        how2Platform: "on online platforms like Zhihu Community",
         endNoVerb: "found",
         endNoNoun: "suggestions",
         endYesNoun: "recommendation"
       },
-      endingType: "yes"           // "no" | "yes"
+      endingType: "yes"             // "no" | "yes"
     };
   }
 
   let tplState = createDefaultTplState();
+
+  function applyTplPreset(presetKey) {
+    const p = TPL_PRESETS[presetKey];
+    if (!p) return;
+    tplState.activePreset = presetKey;
+    tplState.pickedPoints = p.points.slice();
+    tplState.neg = Object.assign({ why1: false, why2: false, why3: false }, p.neg);
+    tplState.cet4Word = p.cet4Word;
+    tplState.cet4End = p.cet4End;
+    if (p.vars) Object.assign(tplState.vars, p.vars);
+  }
 
   function mkBlank(text) {
     return `<span class="tpl-blankable" data-tpl-blank="1">${escapeHtml(text)}</span>`;
@@ -8693,54 +9164,80 @@ html.dark .tpl-zh-line {
 
   function getPointAssembledEnglish(key) {
     const v = tplState.vars;
+    const isNeg = !!(tplState.neg && tplState.neg[key]);
     switch (key) {
       case "what1":
         return v.what1Variant === "a"
           ? `${v.what1Verb} ${v.what1Prep} the Main Building next Sunday.`
           : `we will gather in the Main Building next Sunday and set off to the spot (and please make sure you are available then).`;
       case "what2":
-        return `our staff will be there to provide you with necessary ${v.what2Noun}.`;
+        return `${v.what2Subject} will be there to provide students with necessary ${v.what2Noun}.`;
       case "what3":
         return `it is highly recommended to be ${v.what3Adv} dressed for the occasion.`;
       case "why1":
-        return `${v.why1Verb} an official ${v.why1Noun} from the authority.`;
+        return isNeg
+          ? `${v.why1NegVerb} ${v.why1NegNoun} from the authority.`
+          : `${v.why1Verb} an official ${v.why1Noun} from the authority.`;
       case "why2":
-        return `${v.why2Verb} a widespread ${v.why2Noun} ${v.why2Scope}.`;
+        return isNeg
+          ? `${v.why2NegVerb} widespread ${v.why2NegNoun} ${v.why2Scope}.`
+          : `${v.why2Verb} a widespread ${v.why2Noun} ${v.why2Scope}.`;
       case "why3":
-        return `I personally find it ${v.why3Adj} to do sth.`;
+        return isNeg
+          ? `I personally find it ${v.why3NegAdj} to do sth.`
+          : `I personally find it ${v.why3Adj} to do sth.`;
       case "how1":
-        return `it's advisable to put things into perspective and establish correct values about sth primarily.`;
+        return `it's advisable to put things into perspective and establish correct values about this issue primarily.`;
       case "how2":
-        return `you could look for ${v.how2Adj} experience in this aspect on Zhihu Community.`;
+        return `we could look for ${v.how2Adj} experience in this aspect ${v.how2Platform}.`;
       case "how3":
-        return `a practical and reasonable plan should be promptly carried out and remain high on your agenda.`;
+        return `a practical and reasonable plan should be promptly carried out and remain high on the agenda.`;
       default:
         return "";
     }
   }
 
+  function getCet4EndingText(kind) {
+    return kind === "action"
+      ? "In conclusion, taking all the suggestions mentioned above into account, we should take practical steps without delay. I firmly believe that with the joint efforts of both the university and students, our campus life will become much better."
+      : "In conclusion, taking all the points mentioned above into account, we should view this matter in a rational and positive way. I firmly believe that with our joint efforts and practical actions, we can make our campus and daily life much better.";
+  }
+
   function buildAssembledEssay() {
-    const salutation = "Dear Xx,";
-    const openerStr = tplState.opener === "letter" ? "I am writing this letter to" : "This notice is to";
-    const secMap = {
-      thank: "thank you for doing sth, and to",
-      congratulate: "congratulate you for doing sth, and to",
-      apologize: "apologize for doing sth, and to",
-      none: ""
-    };
-    const priMap = {
-      offer: `offer you some ${tplState.offerNoun} about ${tplState.offerAbout}.`,
-      invite: "extend you an invitation to do sth.",
-      recommend: "recommend you sth.",
-      do: "do sth."
-    };
-    const secStr = secMap[tplState.secondary];
-    const para1 = secStr ? `${openerStr} ${secStr} ${priMap[tplState.primary]}` : `${openerStr} ${priMap[tplState.primary]}`;
+    const isCet4 = tplState.mode === "cet4";
+    const topicClean = (tplState.cet4Topic || "").trim() || "[copy topic from prompt]";
+
+    let salutation = "";
+    let para1 = "";
+    let para1Html = "";
+    if (isCet4) {
+      para1 = `Nowadays, there is a growing discussion on ${topicClean}. From my perspective, this matter deserves our serious attention, and I would like to share my ${tplState.cet4Word} on it.`;
+      para1Html = `Nowadays, there is a growing discussion on <span class="topic-hl">${escapeHtml(topicClean)}</span>. From my perspective, this matter deserves our serious attention, and I would like to share my ${escapeHtml(tplState.cet4Word)} on it.`;
+    } else {
+      salutation = "Dear Xx,";
+      const openerStr = tplState.opener === "letter" ? "I am writing this letter to" : "This notice is to";
+      const secMap = {
+        thank: "thank you for doing sth, and to",
+        congratulate: "congratulate you for doing sth, and to",
+        apologize: "apologize for doing sth, and to",
+        none: ""
+      };
+      const priMap = {
+        offer: `offer you some ${tplState.offerNoun} about ${tplState.offerAbout}.`,
+        invite: "extend you an invitation to do sth.",
+        recommend: "recommend you sth.",
+        do: "do sth."
+      };
+      const secStr = secMap[tplState.secondary];
+      para1 = secStr ? `${openerStr} ${secStr} ${priMap[tplState.primary]}` : `${openerStr} ${priMap[tplState.primary]}`;
+      para1Html = escapeHtml(para1);
+    }
 
     const connectors = ["First of all,", "What's more,", "In addition,", "Furthermore,", "Besides,", "Moreover,"];
-    const picked = tplState.pickedPoints.length ? tplState.pickedPoints : ["what1", "why3", "how1"];
+    const picked = tplState.pickedPoints.length ? tplState.pickedPoints : ["why3", "why2", "how3"];
+    const regTarget = isCet4 ? tplState.regardingTarget : "sth";
     const bodySentences = [
-      "Regarding sth, there are several points I would like to mention."
+      `Regarding ${regTarget}, there are several points I would like to mention.`
     ];
     picked.forEach((pk, idx) => {
       const conn = connectors[Math.min(idx, connectors.length - 1)];
@@ -8752,13 +9249,37 @@ html.dark .tpl-zh-line {
     const para2 = bodySentences.join(" ");
 
     const v = tplState.vars;
-    const para3 = tplState.endingType === "no"
-      ? `I would be glad if you ${v.endNoVerb} the ${v.endNoNoun} mentioned above helpful. Should you have any further questions, please feel free to contact me.`
-      : `I would appreciate it if you could take my ${v.endYesNoun} into consideration. And I would be much obliged to you for an early and positive reply.`;
+    const para3 = isCet4
+      ? getCet4EndingText(tplState.cet4End)
+      : (tplState.endingType === "no"
+        ? `I would be glad if you ${v.endNoVerb} the ${v.endNoNoun} mentioned above helpful. Should you have any further questions, please feel free to contact me.`
+        : `I would appreciate it if you could take my ${v.endYesNoun} into consideration. And I would be much obliged to you for an early and positive reply.`);
 
-    const plainText = `${salutation}\n    ${para1}\n    ${para2}\n    ${para3}\nYours truly,\nLi Ming`;
+    const plainText = isCet4
+      ? `    ${para1}\n\n    ${para2}\n\n    ${para3}`
+      : `${salutation}\n    ${para1}\n    ${para2}\n    ${para3}\nYours truly,\nLi Ming`;
     const wordCount = plainText.trim().split(/\s+/).filter(Boolean).length;
-    return { salutation, para1, para2, para3, plainText, wordCount };
+    return { isCet4, salutation, para1, para1Html, para2, para3, plainText, wordCount };
+  }
+
+  function renderTplPaperHtml(essay) {
+    return `
+      ${essay.isCet4 ? "" : `<p class="tpl-paper-para no-indent"><strong>${escapeHtml(essay.salutation)}</strong></p>`}
+      <p class="tpl-paper-para">${essay.para1Html}</p>
+      <p class="tpl-paper-para">${escapeHtml(essay.para2)}</p>
+      <p class="tpl-paper-para">${escapeHtml(essay.para3)}</p>
+      ${essay.isCet4 ? "" : `<div class="tpl-paper-sign"><div>Yours truly,</div><div>Li Ming</div></div>`}
+    `;
+  }
+
+  function updateTplPreviewInPlace() {
+    const essay = buildAssembledEssay();
+    const echoEl = document.getElementById("tpl-live-topic-echo");
+    if (echoEl) echoEl.textContent = (tplState.cet4Topic || "").trim() || "[抄题干里的英文主题]";
+    const bodyEl = document.getElementById("tpl-paper-body-wrap");
+    if (bodyEl) bodyEl.innerHTML = renderTplPaperHtml(essay);
+    const wcEl = document.getElementById("tpl-paper-wc");
+    if (wcEl) wcEl.textContent = `约 ${essay.wordCount} 词${essay.isCet4 && essay.wordCount >= 120 && essay.wordCount <= 185 ? " · 黄金区间" : ""}`;
   }
 
   function renderTemplateView(preserveScroll = false) {
@@ -8778,11 +9299,13 @@ html.dark .tpl-zh-line {
       reciteBtn.textContent = state.tplRecite ? "🧠默背中" : "🧠默背";
     }
 
+    const isCet4 = tplState.mode === "cet4";
     const v = tplState.vars;
     const isPicked = (k) => tplState.pickedPoints.includes(k);
+    const isNeg = (k) => !!(tplState.neg && tplState.neg[k]);
     const pickIdxLabel = (k) => {
       const i = tplState.pickedPoints.indexOf(k);
-      return i === -1 ? "+ 选入拼装" : `✓ 论点${i + 1}`;
+      return i === -1 ? "+ 选入" : `✓ 论点${i + 1}`;
     };
 
     const showWhat = state.tplPillarTab === "all" || state.tplPillarTab === "what";
@@ -8795,181 +9318,237 @@ html.dark .tpl-zh-line {
     mainEl.innerHTML = `
       <div class="tpl-hero-banner">
         <div class="tpl-hero-title">
-          <span>Monkey 小作文 · 三分归元法</span>
-          <span class="writing-entry-badge" style="background:var(--bg-card); color:var(--olive-text); border:1px solid var(--olive-border);">信件 · 公告 · 建议通用</span>
+          <span>✍️ 三分归元法 · 考场升级版</span>
+          <span class="writing-entry-badge" style="background:var(--bg-card); color:var(--olive-text); border:1px solid var(--olive-border);">${isCet4 ? "四级万能首尾" : "Monkey 书信原版"}</span>
         </div>
         <div class="tpl-hero-sub">
-          点选各段句式与杏色词组即可实时拼装范文；右上角可一键<strong>开关中译</strong>或开启<strong>🧠默背</strong>挖空自测。
+          <strong>考前只背 4 句万能首尾 + 9 块乐高积木</strong>，支持一键<strong>正反翻转</strong>（夸好处 ⇄ 写弊端）；切到「书信原版」保留全部小作文结构。
+        </div>
+
+        <div class="tpl-mode-switch" role="tablist" aria-label="切换模板模式">
+          <button type="button" class="tpl-mode-btn${isCet4 ? " active" : ""}" data-tpl-mode="cet4">
+            <span>🎯 四级万能首尾（推荐）</span>
+            <span class="mode-sub">抄题干零语法错 · 通杀近 5 年</span>
+          </button>
+          <button type="button" class="tpl-mode-btn${!isCet4 ? " active" : ""}" data-tpl-mode="letter">
+            <span>✉️ 书信/通知原版</span>
+            <span class="mode-sub">Dear Xx, · 书信/公告/申请</span>
+          </button>
+        </div>
+
+        <div class="tpl-sub-label" style="margin-top:2px;">
+          <span>⚡ 3 秒定套路（点一下自动配好中段积木）</span>
+          <span class="tpl-sub-hint">可自由增删</span>
+        </div>
+        <div class="tpl-preset-grid">
+          ${Object.entries(TPL_PRESETS).map(([pk, pr]) => `
+            <button type="button" class="tpl-preset-btn${tplState.activePreset === pk ? " active" : ""}" data-tpl-preset="${pk}">
+              <span>${escapeHtml(pr.label)}</span>
+              <span class="tpl-preset-sub">${escapeHtml(pr.sub)}</span>
+            </button>
+          `).join("")}
         </div>
       </div>
 
       <!-- 一、首段 -->
       <section id="tpl-sec-1" class="tpl-card">
         <div class="tpl-card-head">
-          <div class="tpl-sec-title"><span class="tpl-sec-num">一</span><span>首段 · 亮明目的</span></div>
-          <span class="tpl-sub-hint">点选自动拼入成文</span>
+          <div class="tpl-sec-title"><span class="tpl-sec-num">一</span><span>${isCet4 ? "首段 · 零基础抄题干（仅背 2 句）" : "首段 · 亮明写信/公告目的"}</span></div>
+          <span class="tpl-sub-hint">${isCet4 ? "实时填入下方成文" : "点选自动拼入成文"}</span>
         </div>
 
-        <div class="tpl-goal-note tpl-zh-only">
-          要实现的目的：次要目的（客套礼节）+ 主要目的（题目重点描写要求的部分）。
-        </div>
-
-        <div class="tpl-salutation-box">
-          <span class="tpl-en-code">Dear Xx,</span>
-          <span class="tpl-zh-line">称呼：首字母都要大写，结尾是逗号</span>
-        </div>
-
-        <div class="tpl-sub-label">
-          <span>1. 开篇引出（二选一）</span>
-          <span class="tpl-sub-hint">书信 / 公告</span>
-        </div>
-        <div class="tpl-option-grid-2">
-          <button type="button" class="tpl-opt-btn${tplState.opener === "letter" ? " selected" : ""}" data-tpl-opener="letter">
-            <div class="tpl-opt-top">
-              <div class="tpl-opt-en">${mkBlank("I am writing this letter to")}... (do)</div>
-              <span class="tpl-opt-check">✓</span>
+        ${isCet4 ? `
+          <div class="tpl-copy-formula">
+            <div class="tpl-opt-en" style="font-size:13.8px;">
+              ${mkBlank("Nowadays, there is a growing discussion on")}
+              <span id="tpl-live-topic-echo" class="guide-copy-hl">${escapeHtml((tplState.cet4Topic || "").trim() || "[抄题干里的英文主题]")}</span>.
+              ${mkBlank("From my perspective, this matter deserves our serious attention, and I would like to share my")}
+              <span class="tpl-var-group">
+                <button type="button" class="tpl-var-chip${tplState.cet4Word === "thoughts" ? " active" : ""}" data-tpl-cet4word="thoughts">thoughts(看法·万能)</button>
+                <button type="button" class="tpl-var-chip${tplState.cet4Word === "suggestions" ? " active" : ""}" data-tpl-cet4word="suggestions">suggestions(建议题)</button>
+              </span>
+              ${mkBlank("on it.")}
             </div>
-            <div class="tpl-zh-line">我写这封信是为了...</div>
-          </button>
-          <button type="button" class="tpl-opt-btn${tplState.opener === "notice" ? " selected" : ""}" data-tpl-opener="notice">
-            <div class="tpl-opt-top">
-              <div class="tpl-opt-en">${mkBlank("This notice is to")}... (do)</div>
-              <span class="tpl-opt-check">✓</span>
+            <div class="tpl-zh-line">如今，关于 [抄题干主题] 的讨论越来越多。在我看来，这件事值得我们认真关注，我想分享一下我的想法/建议。</div>
+            <input id="tpl-topic-input" type="text" class="tpl-topic-input" value="${escapeHtml(tplState.cet4Topic)}" placeholder="把试卷题干 on / about 后面的英文直接粘贴到这里试试..." autocomplete="off" />
+            <div class="tpl-sample-chips">
+              <span class="tpl-sub-hint" style="align-self:center;">真题快试：</span>
+              ${TPL_TOPIC_SAMPLES.map((s, idx) => `<button type="button" class="tpl-sample-chip" data-tpl-sample="${idx}">${escapeHtml(s.label)}</button>`).join("")}
             </div>
-            <div class="tpl-zh-line">本公告是为了...</div>
-          </button>
-        </div>
-
-        <div class="tpl-sub-label">
-          <span>2. 次要目的（客套礼节，三选一或跳过）</span>
-          <span class="tpl-sub-hint tpl-zh-only">感谢/道歉/悼念等情感性目的</span>
-        </div>
-        <div class="tpl-option-grid-2">
-          <button type="button" class="tpl-opt-btn${tplState.secondary === "thank" ? " selected" : ""}" data-tpl-sec="thank">
-            <div class="tpl-opt-top">
-              <div class="tpl-opt-en">${mkBlank("thank you for")}...</div>
-              <span class="tpl-opt-check">✓</span>
-            </div>
-            <div class="tpl-zh-line">为...而感谢你</div>
-          </button>
-          <button type="button" class="tpl-opt-btn${tplState.secondary === "congratulate" ? " selected" : ""}" data-tpl-sec="congratulate">
-            <div class="tpl-opt-top">
-              <div class="tpl-opt-en">${mkBlank("congratulate you for")}...</div>
-              <span class="tpl-opt-check">✓</span>
-            </div>
-            <div class="tpl-zh-line">为...而祝贺你</div>
-          </button>
-          <button type="button" class="tpl-opt-btn${tplState.secondary === "apologize" ? " selected" : ""}" data-tpl-sec="apologize">
-            <div class="tpl-opt-top">
-              <div class="tpl-opt-en">${mkBlank("apologize for")}...</div>
-              <span class="tpl-opt-check">✓</span>
-            </div>
-            <div class="tpl-zh-line">为...而道歉</div>
-          </button>
-          <button type="button" class="tpl-opt-btn${tplState.secondary === "none" ? " selected" : ""}" data-tpl-sec="none">
-            <div class="tpl-opt-top">
-              <div class="tpl-opt-en">直接进入主要目的</div>
-              <span class="tpl-opt-check">✓</span>
-            </div>
-            <div class="tpl-zh-line">无客套礼节（如公告/直接回复）</div>
-          </button>
-        </div>
-
-        <div class="tpl-connector-bar">
-          <span>衔接：<strong>do sth, and to</strong></span>
-          <span class="tpl-zh-line">做某事（题目给出），并且</span>
-        </div>
-
-        <div class="tpl-sub-label">
-          <span>3. 主要目的（四选一 · 第二段核心主旨）</span>
-          <span class="tpl-sub-hint tpl-zh-only">提建议意见 / 做信息推荐</span>
-        </div>
-        <div class="tpl-tip-note tpl-zh-only">
-          💡 语法提醒：多个建议 + s（<strong>suggestions</strong>）；信息不可数（<strong>information</strong>）。
-        </div>
-        <div class="tpl-option-list">
-          <div class="tpl-opt-btn${tplState.primary === "offer" ? " selected" : ""}" data-tpl-pri="offer" role="button" tabindex="0">
-            <div class="tpl-opt-top">
-              <div class="tpl-opt-en">
-                ① ${mkBlank("offer you some")}
-                <span class="tpl-var-group">
-                  <button type="button" class="tpl-var-chip${tplState.offerNoun === "suggestions" ? " active" : ""}" data-tpl-offernoun="suggestions">suggestions</button>
-                  <button type="button" class="tpl-var-chip${tplState.offerNoun === "information" ? " active" : ""}" data-tpl-offernoun="information">information</button>
-                </span>
-                about
-                <span class="tpl-var-group">
-                  <button type="button" class="tpl-var-chip${tplState.offerAbout === "sth" ? " active" : ""}" data-tpl-offerabout="sth">sth</button>
-                  <button type="button" class="tpl-var-chip${tplState.offerAbout === "how to do sth" ? " active" : ""}" data-tpl-offerabout="how to do sth">how to do sth</button>
-                </span>.
-              </div>
-              <span class="tpl-opt-check">✓</span>
-            </div>
-            <div class="tpl-zh-line">给出 建议/信息 关于 某事/如何做某事</div>
           </div>
 
-          <button type="button" class="tpl-opt-btn${tplState.primary === "invite" ? " selected" : ""}" data-tpl-pri="invite">
-            <div class="tpl-opt-top">
-              <div class="tpl-opt-en">② ${mkBlank("extend you an invitation to")} do sth.</div>
-              <span class="tpl-opt-check">✓</span>
-            </div>
-            <div class="tpl-zh-line">邀请你做某事</div>
-          </button>
+          <div class="tpl-tip-note tpl-zh-only">
+            💡 <strong>抄题干 2 条铁口诀（100% 不犯语法错）</strong>：<br/>
+            ① <strong>情况 A（90% 真题）</strong>：找到题干里的 <strong>on ...</strong> 或 <strong>about ...</strong>，把后面整段原样抄进方框（名词 / how to... / whether... 全对）。<br/>
+            ② <strong>情况 B（提案题）</strong>：看到 <strong>proposed that ...</strong>，先写 <strong>the proposal that</strong>，再照抄后面整句；题干里的 <strong>its / it / their / them</strong> 顺手换回指代名词或 <strong>students' / me</strong>。
+          </div>
+        ` : `
+          <div class="tpl-goal-note tpl-zh-only">
+            要实现的目的：次要目的（客套礼节）+ 主要目的（题目重点描写要求的部分）。
+          </div>
 
-          <button type="button" class="tpl-opt-btn${tplState.primary === "recommend" ? " selected" : ""}" data-tpl-pri="recommend">
-            <div class="tpl-opt-top">
-              <div class="tpl-opt-en">③ ${mkBlank("recommend you")} sth.</div>
-              <span class="tpl-opt-check">✓</span>
-            </div>
-            <div class="tpl-zh-line">推荐你某个东西</div>
-          </button>
+          <div class="tpl-salutation-box">
+            <span class="tpl-en-code">Dear Xx,</span>
+            <span class="tpl-zh-line">称呼：首字母都要大写，结尾是逗号</span>
+          </div>
 
-          <button type="button" class="tpl-opt-btn${tplState.primary === "do" ? " selected" : ""}" data-tpl-pri="do">
-            <div class="tpl-opt-top">
-              <div class="tpl-opt-en">④ do sth.</div>
-              <span class="tpl-opt-check">✓</span>
+          <div class="tpl-sub-label">
+            <span>1. 开篇引出（二选一）</span>
+            <span class="tpl-sub-hint">书信 / 公告</span>
+          </div>
+          <div class="tpl-option-grid-2">
+            <button type="button" class="tpl-opt-btn${tplState.opener === "letter" ? " selected" : ""}" data-tpl-opener="letter">
+              <div class="tpl-opt-top">
+                <div class="tpl-opt-en">${mkBlank("I am writing this letter to")}... (do)</div>
+                <span class="tpl-opt-check">✓</span>
+              </div>
+              <div class="tpl-zh-line">我写这封信是为了...</div>
+            </button>
+            <button type="button" class="tpl-opt-btn${tplState.opener === "notice" ? " selected" : ""}" data-tpl-opener="notice">
+              <div class="tpl-opt-top">
+                <div class="tpl-opt-en">${mkBlank("This notice is to")}... (do)</div>
+                <span class="tpl-opt-check">✓</span>
+              </div>
+              <div class="tpl-zh-line">本公告是为了...</div>
+            </button>
+          </div>
+
+          <div class="tpl-sub-label">
+            <span>2. 次要目的（客套礼节，三选一或跳过）</span>
+            <span class="tpl-sub-hint tpl-zh-only">感谢/道歉/悼念等情感性目的</span>
+          </div>
+          <div class="tpl-option-grid-2">
+            <button type="button" class="tpl-opt-btn${tplState.secondary === "thank" ? " selected" : ""}" data-tpl-sec="thank">
+              <div class="tpl-opt-top">
+                <div class="tpl-opt-en">${mkBlank("thank you for")}...</div>
+                <span class="tpl-opt-check">✓</span>
+              </div>
+              <div class="tpl-zh-line">为...而感谢你</div>
+            </button>
+            <button type="button" class="tpl-opt-btn${tplState.secondary === "congratulate" ? " selected" : ""}" data-tpl-sec="congratulate">
+              <div class="tpl-opt-top">
+                <div class="tpl-opt-en">${mkBlank("congratulate you for")}...</div>
+                <span class="tpl-opt-check">✓</span>
+              </div>
+              <div class="tpl-zh-line">为...而祝贺你</div>
+            </button>
+            <button type="button" class="tpl-opt-btn${tplState.secondary === "apologize" ? " selected" : ""}" data-tpl-sec="apologize">
+              <div class="tpl-opt-top">
+                <div class="tpl-opt-en">${mkBlank("apologize for")}...</div>
+                <span class="tpl-opt-check">✓</span>
+              </div>
+              <div class="tpl-zh-line">为...而道歉</div>
+            </button>
+            <button type="button" class="tpl-opt-btn${tplState.secondary === "none" ? " selected" : ""}" data-tpl-sec="none">
+              <div class="tpl-opt-top">
+                <div class="tpl-opt-en">直接进入主要目的</div>
+                <span class="tpl-opt-check">✓</span>
+              </div>
+              <div class="tpl-zh-line">无客套礼节（如公告/直接回复）</div>
+            </button>
+          </div>
+
+          <div class="tpl-connector-bar">
+            <span>衔接：<strong>do sth, and to</strong></span>
+            <span class="tpl-zh-line">做某事（题目给出），并且</span>
+          </div>
+
+          <div class="tpl-sub-label">
+            <span>3. 主要目的（四选一 · 第二段核心主旨）</span>
+            <span class="tpl-sub-hint tpl-zh-only">提建议意见 / 做信息推荐</span>
+          </div>
+          <div class="tpl-tip-note tpl-zh-only">
+            💡 语法提醒：多个建议 + s（<strong>suggestions</strong>）；信息不可数（<strong>information</strong>）。
+          </div>
+          <div class="tpl-option-list">
+            <div class="tpl-opt-btn${tplState.primary === "offer" ? " selected" : ""}" data-tpl-pri="offer" role="button" tabindex="0">
+              <div class="tpl-opt-top">
+                <div class="tpl-opt-en">
+                  ① ${mkBlank("offer you some")}
+                  <span class="tpl-var-group">
+                    <button type="button" class="tpl-var-chip${tplState.offerNoun === "suggestions" ? " active" : ""}" data-tpl-offernoun="suggestions">suggestions</button>
+                    <button type="button" class="tpl-var-chip${tplState.offerNoun === "information" ? " active" : ""}" data-tpl-offernoun="information">information</button>
+                  </span>
+                  about
+                  <span class="tpl-var-group">
+                    <button type="button" class="tpl-var-chip${tplState.offerAbout === "sth" ? " active" : ""}" data-tpl-offerabout="sth">sth</button>
+                    <button type="button" class="tpl-var-chip${tplState.offerAbout === "how to do sth" ? " active" : ""}" data-tpl-offerabout="how to do sth">how to do sth</button>
+                  </span>.
+                </div>
+                <span class="tpl-opt-check">✓</span>
+              </div>
+              <div class="tpl-zh-line">给出 建议/信息 关于 某事/如何做某事</div>
             </div>
-            <div class="tpl-zh-line">做某事（题目给出）</div>
-          </button>
-        </div>
+
+            <button type="button" class="tpl-opt-btn${tplState.primary === "invite" ? " selected" : ""}" data-tpl-pri="invite">
+              <div class="tpl-opt-top">
+                <div class="tpl-opt-en">② ${mkBlank("extend you an invitation to")} do sth.</div>
+                <span class="tpl-opt-check">✓</span>
+              </div>
+              <div class="tpl-zh-line">邀请你做某事</div>
+            </button>
+
+            <button type="button" class="tpl-opt-btn${tplState.primary === "recommend" ? " selected" : ""}" data-tpl-pri="recommend">
+              <div class="tpl-opt-top">
+                <div class="tpl-opt-en">③ ${mkBlank("recommend you")} sth.</div>
+                <span class="tpl-opt-check">✓</span>
+              </div>
+              <div class="tpl-zh-line">推荐你某个东西</div>
+            </button>
+
+            <button type="button" class="tpl-opt-btn${tplState.primary === "do" ? " selected" : ""}" data-tpl-pri="do">
+              <div class="tpl-opt-top">
+                <div class="tpl-opt-en">④ do sth.</div>
+                <span class="tpl-opt-check">✓</span>
+              </div>
+              <div class="tpl-zh-line">做某事（题目给出）</div>
+            </button>
+          </div>
+        `}
       </section>
 
-      <!-- 二、主体段（三元） -->
+      <!-- 二、主体段（三元 9 积木 + 正反翻转） -->
       <section id="tpl-sec-2" class="tpl-card">
         <div class="tpl-card-head">
-          <div class="tpl-sec-title"><span class="tpl-sec-num apricot">二</span><span>主体段 · 三分归元（What / Why / How）</span></div>
-          <span class="tpl-sub-hint num">已选 ${tplState.pickedPoints.length} 论点</span>
+          <div class="tpl-sec-title"><span class="tpl-sec-num apricot">二</span><span>主体段 · 9 块乐高积木（可正反翻转）</span></div>
+          <span class="tpl-sub-hint num">已选 ${tplState.pickedPoints.length} 块</span>
         </div>
 
         <div class="tpl-frame-box">
           <div class="tpl-frame-text">
-            ${mkBlank("Regarding")}... (sth), ${mkBlank("there are several points I would like to mention.")}
-            <span class="tpl-frame-hl">First of all,</span> 论点1.
-            <span class="tpl-frame-hl">What's more,</span> 论点2.
-            <span class="tpl-frame-hl">In addition,</span> 论点3.
+            ${mkBlank("Regarding")}
+            ${isCet4 ? `<span class="tpl-var-group">
+              <button type="button" class="tpl-var-chip${tplState.regardingTarget === "this matter" ? " active" : ""}" data-tpl-reg="this matter">this matter(免重复)</button>
+              <button type="button" class="tpl-var-chip${tplState.regardingTarget === "sth" ? " active" : ""}" data-tpl-reg="sth">sth</button>
+            </span>` : "... (sth)"},
+            ${mkBlank("there are several points I would like to mention.")}
+            <span class="tpl-frame-hl">First of all,</span> 积木1.
+            <span class="tpl-frame-hl">What's more,</span> 积木2.
+            <span class="tpl-frame-hl">In addition,</span> 积木3.
           </div>
           <div class="tpl-attach-row">
             <div style="flex:1; min-width:0;">
-              <div class="tpl-opt-en" style="font-size:13px;">${mkBlank("For more details, you could refer to the attachment below.")}</div>
-              <div class="tpl-zh-line" style="margin-top:2px;">关于更多的细节，你可以参考下方附件。</div>
+              <div class="tpl-opt-en" style="font-size:12.5px;">${mkBlank("For more details, you could refer to the attachment below.")}</div>
+              <div class="tpl-zh-line" style="margin-top:2px;">附件句：四级议论文建议关闭，书信/通知类可开启。</div>
             </div>
             <button type="button" class="tpl-attach-toggle${tplState.useAttachment ? " is-on" : ""}" data-tpl-attach="1">
-              ${tplState.useAttachment ? "✓ 附带此句" : "+ 加入此句"}
+              ${tplState.useAttachment ? "✓ 已加附件句" : "+ 加附件句"}
             </button>
           </div>
         </div>
 
         <div class="tpl-pillar-tabs" role="tablist" aria-label="筛选三元模块">
-          <button type="button" class="tpl-pillar-tab${state.tplPillarTab === "all" ? " active" : ""}" data-tpl-pillar="all">全部三元</button>
+          <button type="button" class="tpl-pillar-tab${state.tplPillarTab === "all" ? " active" : ""}" data-tpl-pillar="all">全部 9 块</button>
           <button type="button" class="tpl-pillar-tab${state.tplPillarTab === "what" ? " active" : ""}" data-tpl-pillar="what">What 说明</button>
-          <button type="button" class="tpl-pillar-tab${state.tplPillarTab === "why" ? " active" : ""}" data-tpl-pillar="why">Why 利弊</button>
+          <button type="button" class="tpl-pillar-tab${state.tplPillarTab === "why" ? " active" : ""}" data-tpl-pillar="why">Why 正反</button>
           <button type="button" class="tpl-pillar-tab${state.tplPillarTab === "how" ? " active" : ""}" data-tpl-pillar="how">How 建议</button>
         </div>
 
         ${showWhat ? `
         <div class="tpl-pillar-block">
           <div class="tpl-pillar-head p-what">
-            <span>第一元 · What 是什么（说明介绍）</span>
-            <span style="font-size:11px; opacity:0.86;">活动 · 通知 · 邀请</span>
+            <span>第一元 · What 是什么（场景/服务/活动）</span>
+            <span style="font-size:11px; opacity:0.86;">仅活动/校园服务题使用</span>
           </div>
 
           <div class="tpl-point-card${isPicked("what1") ? " picked" : ""}">
@@ -8985,41 +9564,41 @@ html.dark .tpl-zh-line {
               <button type="button" class="tpl-variant-pill${v.what1Variant === "b" ? " active" : ""}" data-tpl-var="what1Variant" data-tpl-val="b">句式B：主楼集合出发</button>
             </div>
             <div class="tpl-opt-en">
-              <strong>A：</strong>${mkVarChips("what1Verb", ["it will be held", "it is located"])} ${mkVarChips("what1Prep", ["in", "behind"])} ${mkBlank("the Main Building (next Sunday)")}.
+              <strong>A：</strong>${mkVarChips("what1Verb", ["it will be held", "it is located", "it was held"])} ${mkVarChips("what1Prep", ["in", "behind"])} ${mkBlank("the Main Building (next Sunday)")}.
             </div>
-            <div class="tpl-zh-line">它将于下周日在主楼里举行 / 它位于主楼里（旁边）。</div>
+            <div class="tpl-zh-line">它将于下周日在主楼举行 / 位于主楼旁（回忆活动把 will be held 改 was held）。</div>
             <div class="tpl-opt-en" style="margin-top:3px;">
               <strong>B：</strong>we will ${mkBlank("gather in the Main Building next Sunday and set off to the spot")} (and please make sure you are available then).
             </div>
-            <div class="tpl-zh-line">我们下周日在主楼集合并前往目的地（请确保那时你有时间参加）。</div>
+            <div class="tpl-zh-line">我们下周日在主楼集合并前往目的地（适合出游/实践/社团活动建议）。</div>
           </div>
 
           <div class="tpl-point-card${isPicked("what2") ? " picked" : ""}">
             <div class="tpl-point-head">
-              <span class="tpl-point-tag">② 出席人物</span>
+              <span class="tpl-point-tag">② 服务引导（超百搭）</span>
               <div class="tpl-point-actions">
                 <button type="button" class="tpl-mini-btn" data-tpl-speak="what2">🔊</button>
                 <button type="button" class="tpl-mini-btn${isPicked("what2") ? " picked" : ""}" data-tpl-pick="what2">${pickIdxLabel("what2")}</button>
               </div>
             </div>
             <div class="tpl-opt-en">
-              our staff will be there to ${mkBlank("provide you (with) necessary")} ${mkVarChips("what2Noun", ["orientation", "guidance"])}.
+              ${mkVarChips("what2Subject", ["university staff", "our staff", "smart robots and staff", "volunteers"])} will be there to ${mkBlank("provide students with necessary")} ${mkVarChips("what2Noun", ["orientation and guidance", "orientation", "guidance"])}.
             </div>
-            <div class="tpl-zh-line">我们工作人员届时将为你提供必要的培训、介绍、引导。</div>
+            <div class="tpl-zh-line">工作人员/志愿者/机器人将在现场提供必要的培训、介绍与引导（校园服务、开放场地、机器人题直接套！）。</div>
           </div>
 
           <div class="tpl-point-card${isPicked("what3") ? " picked" : ""}">
             <div class="tpl-point-head">
-              <span class="tpl-point-tag">③ 着装要求</span>
+              <span class="tpl-point-tag">③ 场合规范/着装</span>
               <div class="tpl-point-actions">
                 <button type="button" class="tpl-mini-btn" data-tpl-speak="what3">🔊</button>
                 <button type="button" class="tpl-mini-btn${isPicked("what3") ? " picked" : ""}" data-tpl-pick="what3">${pickIdxLabel("what3")}</button>
               </div>
             </div>
             <div class="tpl-opt-en">
-              ${mkBlank("it is highly recommended to be")} ${mkVarChips("what3Adv", ["properly", "warmly", "plainly"])} ${mkBlank("dressed for the occasion")}.
+              ${mkBlank("it is highly recommended to be")} ${mkVarChips("what3Adv", ["properly", "warmly", "plainly", "formally"])} ${mkBlank("dressed for the occasion")}.
             </div>
-            <div class="tpl-zh-line">出席活动时，着装应该得体 / 暖和 / 朴素。</div>
+            <div class="tpl-zh-line">出席该场合时，建议着装得体 / 暖和 / 朴素 / 正式（无活动场景勿硬塞）。</div>
           </div>
         </div>
         ` : ""}
@@ -9027,50 +9606,74 @@ html.dark .tpl-zh-line {
         ${showWhy ? `
         <div class="tpl-pillar-block">
           <div class="tpl-pillar-head p-why">
-            <span>第二元 · Why 为什么（分析利弊）</span>
-            <span style="font-size:11px; opacity:0.86;">推荐 · 介绍 · 观点</span>
+            <span>第二元 · Why 为什么（支持正反一键翻转）</span>
+            <span style="font-size:11px; opacity:0.86;">四级议论文核心主力</span>
           </div>
 
-          <div class="tpl-point-card${isPicked("why1") ? " picked" : ""}">
+          <div class="tpl-point-card${isPicked("why1") ? " picked" : ""}${isNeg("why1") ? " is-neg" : ""}">
             <div class="tpl-point-head">
-              <span class="tpl-point-tag">① 权威认可</span>
+              <span class="tpl-point-tag">① ${isNeg("why1") ? "缺乏规范（反用）" : "权威认可（正用）"}</span>
               <div class="tpl-point-actions">
+                <button type="button" class="tpl-polarity-btn${isNeg("why1") ? " is-neg" : ""}" data-tpl-flip="why1">${isNeg("why1") ? "⇄ 反用·写缺陷" : "⇄ 正用·夸权威"}</button>
                 <button type="button" class="tpl-mini-btn" data-tpl-speak="why1">🔊</button>
                 <button type="button" class="tpl-mini-btn${isPicked("why1") ? " picked" : ""}" data-tpl-pick="why1">${pickIdxLabel("why1")}</button>
               </div>
             </div>
-            <div class="tpl-opt-en">
-              ${mkVarChips("why1Verb", [{ val: "it has", label: "has (it)" }, { val: "they have", label: "have (they)" }])} an ${mkBlank("official")} ${mkVarChips("why1Noun", ["award", "qualification", "recognition"])} ${mkBlank("from the authority")}.
-            </div>
-            <div class="tpl-zh-line">ta 获得了权威机构官方奖项、资质、认可...</div>
+            ${isNeg("why1") ? `
+              <div class="tpl-opt-en">
+                ${mkVarChips("why1NegVerb", [{ val: "it lacks", label: "lacks (it)" }, { val: "they lack", label: "lack (they)" }])} ${mkVarChips("why1NegNoun", ["official regulation", "proper supervision", "clear standards"])} ${mkBlank("from the authority")}.
+              </div>
+              <div class="tpl-zh-line">【反用翻转】它目前缺乏来自权威部门的官方规范 / 有效监管 / 明确标准。</div>
+            ` : `
+              <div class="tpl-opt-en">
+                ${mkVarChips("why1Verb", [{ val: "it has", label: "has (it)" }, { val: "they have", label: "have (they)" }])} an ${mkBlank("official")} ${mkVarChips("why1Noun", ["award", "qualification", "recognition"])} ${mkBlank("from the authority")}.
+              </div>
+              <div class="tpl-zh-line">【正用】它获得了来自权威机构的官方奖项 / 资质 / 认可。</div>
+            `}
           </div>
 
-          <div class="tpl-point-card${isPicked("why2") ? " picked" : ""}">
+          <div class="tpl-point-card${isPicked("why2") ? " picked" : ""}${isNeg("why2") ? " is-neg" : ""}">
             <div class="tpl-point-head">
-              <span class="tpl-point-tag">② 群众基础</span>
+              <span class="tpl-point-tag">② ${isNeg("why2") ? "引发担忧（反用）" : "群众口碑（正用）"}</span>
               <div class="tpl-point-actions">
+                <button type="button" class="tpl-polarity-btn${isNeg("why2") ? " is-neg" : ""}" data-tpl-flip="why2">${isNeg("why2") ? "⇄ 反用·写担忧" : "⇄ 正用·夸人气"}</button>
                 <button type="button" class="tpl-mini-btn" data-tpl-speak="why2">🔊</button>
                 <button type="button" class="tpl-mini-btn${isPicked("why2") ? " picked" : ""}" data-tpl-pick="why2">${pickIdxLabel("why2")}</button>
               </div>
             </div>
-            <div class="tpl-opt-en">
-              ${mkVarChips("why2Verb", [{ val: "it enjoys", label: "enjoys (it)" }, { val: "they enjoy", label: "enjoy (they)" }])} a ${mkBlank("widespread")} ${mkVarChips("why2Noun", ["popularity", "reputation", "concern"])} ${mkVarChips("why2Scope", [{ val: "among people", label: "among 人民群众(具体分析)" }, { val: "on multiple social platforms", label: "on multiple social platforms" }])}.
-            </div>
-            <div class="tpl-zh-line">人民群众 / 很多社交媒体平台对 ta 很欢迎 / 评价很高 / 很关注担心。</div>
+            ${isNeg("why2") ? `
+              <div class="tpl-opt-en">
+                ${mkVarChips("why2NegVerb", [{ val: "it arouses", label: "arouses (it)" }, { val: "they arouse", label: "arouse (they)" }])} ${mkBlank("widespread")} ${mkVarChips("why2NegNoun", ["concern", "complaints", "controversy"])} ${mkVarChips("why2Scope", [{ val: "among students and on multiple social platforms", label: "学生+社媒" }, { val: "among students", label: "among students" }, { val: "on multiple social platforms", label: "on social platforms" }])}.
+              </div>
+              <div class="tpl-zh-line">【反用翻转】它在学生和多个社交平台上引发了广泛担忧 / 投诉 / 争议（强制题、利弊题必杀技！）。</div>
+            ` : `
+              <div class="tpl-opt-en">
+                ${mkVarChips("why2Verb", [{ val: "it enjoys", label: "enjoys (it)" }, { val: "they enjoy", label: "enjoy (they)" }])} a ${mkBlank("widespread")} ${mkVarChips("why2Noun", ["popularity", "reputation"])} ${mkVarChips("why2Scope", [{ val: "among students and on multiple social platforms", label: "学生+社媒" }, { val: "among students", label: "among students" }, { val: "on multiple social platforms", label: "on social platforms" }])}.
+              </div>
+              <div class="tpl-zh-line">【正用】它在学生群体和多个社交平台上广受欢迎 / 口碑极佳。</div>
+            `}
           </div>
 
-          <div class="tpl-point-card${isPicked("why3") ? " picked" : ""}">
+          <div class="tpl-point-card${isPicked("why3") ? " picked" : ""}${isNeg("why3") ? " is-neg" : ""}">
             <div class="tpl-point-head">
-              <span class="tpl-point-tag">③ 个人喜欢</span>
+              <span class="tpl-point-tag">③ ${isNeg("why3") ? "个人否定（反用）" : "个人肯定（正用）"}</span>
               <div class="tpl-point-actions">
+                <button type="button" class="tpl-polarity-btn${isNeg("why3") ? " is-neg" : ""}" data-tpl-flip="why3">${isNeg("why3") ? "⇄ 反用·表反对" : "⇄ 正用·表支持"}</button>
                 <button type="button" class="tpl-mini-btn" data-tpl-speak="why3">🔊</button>
                 <button type="button" class="tpl-mini-btn${isPicked("why3") ? " picked" : ""}" data-tpl-pick="why3">${pickIdxLabel("why3")}</button>
               </div>
             </div>
-            <div class="tpl-opt-en">
-              ${mkBlank("I personally find it")} ${mkVarChips("why3Adj", ["attractive", "interesting", "beneficial", "necessary"])} to do sth.
-            </div>
-            <div class="tpl-zh-line">我个人觉得 XX 很有吸引力、有趣、有益 / 必要。</div>
+            ${isNeg("why3") ? `
+              <div class="tpl-opt-en">
+                ${mkBlank("I personally find it")} ${mkVarChips("why3NegAdj", ["impractical", "unnecessary", "unwise", "burdensome"])} to do sth.
+              </div>
+              <div class="tpl-zh-line">【反用翻转】我个人觉得强制这样做不现实 / 没必要 / 不明智 / 负担过重。</div>
+            ` : `
+              <div class="tpl-opt-en">
+                ${mkBlank("I personally find it")} ${mkVarChips("why3Adj", ["beneficial", "necessary", "attractive", "interesting"])} to do sth.
+              </div>
+              <div class="tpl-zh-line">【正用】我个人觉得这样做很有益 / 很有必要 / 有吸引力 / 有趣。</div>
+            `}
           </div>
         </div>
         ` : ""}
@@ -9078,8 +9681,8 @@ html.dark .tpl-zh-line {
         ${showHow ? `
         <div class="tpl-pillar-block">
           <div class="tpl-pillar-head p-how">
-            <span>第三元 · How 怎么办（建议意见）</span>
-            <span style="font-size:11px; opacity:0.86;">建议 · 提案 · 对策</span>
+            <span>第三元 · How 怎么办（建议/对策/行动）</span>
+            <span style="font-size:11px; opacity:0.86;">四级建议提案题直接三连</span>
           </div>
 
           <div class="tpl-point-card${isPicked("how1") ? " picked" : ""}">
@@ -9091,114 +9694,151 @@ html.dark .tpl-zh-line {
               </div>
             </div>
             <div class="tpl-opt-en">
-              it's advisable to ${mkBlank("put things into perspective and establish correct values")} about sth primarily.
+              it's advisable to ${mkBlank("put things into perspective and establish correct values")} about this issue primarily.
             </div>
-            <div class="tpl-zh-line">端正认识并建立起关于 XX 的正确价值观是首要任务。</div>
+            <div class="tpl-zh-line">首要的是理性看待这件事，并树立正确的观念与态度（AI / 文化 / 环保 / 社交全通杀）。</div>
           </div>
 
           <div class="tpl-point-card${isPicked("how2") ? " picked" : ""}">
             <div class="tpl-point-head">
-              <span class="tpl-point-tag">② 实践经验</span>
+              <span class="tpl-point-tag">② 借鉴经验</span>
               <div class="tpl-point-actions">
                 <button type="button" class="tpl-mini-btn" data-tpl-speak="how2">🔊</button>
                 <button type="button" class="tpl-mini-btn${isPicked("how2") ? " picked" : ""}" data-tpl-pick="how2">${pickIdxLabel("how2")}</button>
               </div>
             </div>
             <div class="tpl-opt-en">
-              you could ${mkBlank("look for")} ${mkVarChips("how2Adj", ["relevant", "advanced", "international", "historical"])} ${mkBlank("experience in this aspect on Zhihu Community")}.
+              we could ${mkBlank("look for")} ${mkVarChips("how2Adj", ["relevant and advanced", "relevant", "advanced", "international", "historical"])} ${mkBlank("experience in this aspect")} ${mkVarChips("how2Platform", [{ val: "on online platforms like Zhihu Community", label: "社媒/知乎(自然)" }, { val: "from leading universities and online platforms", label: "高校+线上平台" }, { val: "on Zhihu Community", label: "on Zhihu(原版)" }])}.
             </div>
-            <div class="tpl-zh-line">你可以在知乎上寻找该领域的有关 / 先进 / 国际 / 历史经验。</div>
+            <div class="tpl-zh-line">我们可以从线上平台（如知乎）或先进高校借鉴相关经验（四级议论文用“online platforms like...”更防反模板）。</div>
           </div>
 
           <div class="tpl-point-card${isPicked("how3") ? " picked" : ""}">
             <div class="tpl-point-head">
-              <span class="tpl-point-tag">③ 知行合一</span>
+              <span class="tpl-point-tag">③ 落实计划（万金油）</span>
               <div class="tpl-point-actions">
                 <button type="button" class="tpl-mini-btn" data-tpl-speak="how3">🔊</button>
                 <button type="button" class="tpl-mini-btn${isPicked("how3") ? " picked" : ""}" data-tpl-pick="how3">${pickIdxLabel("how3")}</button>
               </div>
             </div>
             <div class="tpl-opt-en">
-              a ${mkBlank("practical and reasonable plan")} should be ${mkBlank("promptly carried out and remain high on your agenda")}.
+              a ${mkBlank("practical and reasonable plan")} should be ${mkBlank("promptly carried out and remain high on the agenda")}.
             </div>
-            <div class="tpl-zh-line">应当及时制定合理可行的计划并优先执行。</div>
+            <div class="tpl-zh-line">应当及时落实合理可行的计划并提上优先日程（任何题目最后一条都能接具体方案！）。</div>
           </div>
         </div>
         ` : ""}
+
+        <div class="tpl-flex-box tpl-zh-only">
+          <div style="font-size:12.5px; font-weight:900; color:var(--olive-text);">🧩 考场防卡壳 · 四招灵活变形心法</div>
+          <div class="tpl-flex-item"><strong>1. 正反翻转（最实用）</strong>：遇“强制/争议/投诉/利弊题”，把 Why 三句反过来写（缺规范 <code>lacks</code>、引担忧 <code>arouses concern</code>、不现实 <code>impractical</code>）。</div>
+          <div class="tpl-flex-item"><strong>2. 顺手换主语</strong>：<code>our staff</code> 可换成 <code>smart robots</code> / <code>volunteers</code> / <code>teachers</code>；<code>you</code> 在议论文里换成 <code>the university</code> / <code>students</code> / <code>we</code>。</div>
+          <div class="tpl-flex-item"><strong>3. 回顾改过去时</strong>：写“印象最深的活动/课程”时，把 <code>will be held</code> 改 <code>was held</code>，<code>enjoys</code> 改 <code>enjoyed</code> 即可。</div>
+          <div class="tpl-flex-item"><strong>4. 问询变疑问</strong>：小众问询信直接把 What 三句前加 <code>I wonder whether ...</code>（问时间地点/有无引导/是否穿正装）。</div>
+        </div>
       </section>
 
       <!-- 三、尾段 & 落款 -->
       <section id="tpl-sec-3" class="tpl-card">
         <div class="tpl-card-head">
-          <div class="tpl-sec-title"><span class="tpl-sec-num cocoa">三</span><span>尾段与落款 · 对读信人期望</span></div>
-          <span class="tpl-sub-hint">按是否回信二选一</span>
+          <div class="tpl-sec-title"><span class="tpl-sec-num cocoa">三</span><span>${isCet4 ? "尾段 · 四级万能收尾（仅背 2 句）" : "尾段与落款 · 对读信人期望"}</span></div>
+          <span class="tpl-sub-hint">${isCet4 ? "一字不改通杀 30 套" : "按是否回信二选一"}</span>
         </div>
 
-        <div class="tpl-goal-note tpl-zh-only">
-          对读信人期望：按是否需要对方回信分为以下两种（部分题目回不回信都可以）。
-        </div>
-
-        <div class="tpl-ending-card${tplState.endingType === "no" ? " selected" : ""}">
-          <div class="tpl-ending-head">
-            <span class="tpl-ending-badge">否 · 无需回信</span>
-            <div class="tpl-point-actions">
-              <span class="tpl-ending-scene tpl-zh-only">公益、招募、回复询问 · 创造需求</span>
-              <button type="button" class="tpl-mini-btn" data-tpl-speak-end="no">🔊</button>
-              <button type="button" class="tpl-mini-btn${tplState.endingType === "no" ? " picked" : ""}" data-tpl-end="no">${tplState.endingType === "no" ? "✓ 已选" : "选用此尾段"}</button>
+        ${isCet4 ? `
+          <div class="tpl-ending-card${tplState.cet4End === "standard" ? " selected" : ""}">
+            <div class="tpl-ending-head">
+              <span class="tpl-ending-badge">🌟 万能标准版（最推荐）</span>
+              <div class="tpl-point-actions">
+                <button type="button" class="tpl-mini-btn" data-tpl-speak-cet4end="standard">🔊</button>
+                <button type="button" class="tpl-mini-btn${tplState.cet4End === "standard" ? " picked" : ""}" data-tpl-cet4end="standard">${tplState.cet4End === "standard" ? "✓ 已选" : "选用此尾段"}</button>
+              </div>
             </div>
-          </div>
-          <div class="tpl-opt-en">
-            ${mkBlank("I would be glad if you")} ${mkVarChips("endNoVerb", ["found", "find"])} the ${mkVarChips("endNoNoun", ["information", "suggestions"])} ${mkBlank("mentioned above helpful")}. ${mkBlank("Should you have any further questions, please feel free to contact me.")}
-          </div>
-          <div class="tpl-zh-line">希望以上信息/建议对你有用。如果有其他问题请随时与我联系。</div>
-          <div class="tpl-tip-note tpl-zh-only">💡 语法提示：<strong>found</strong> 为虚拟语气，用 <strong>find</strong> 也可。</div>
-        </div>
-
-        <div class="tpl-ending-card${tplState.endingType === "yes" ? " selected" : ""}">
-          <div class="tpl-ending-head">
-            <span class="tpl-ending-badge">是 · 期待回复</span>
-            <div class="tpl-point-actions">
-              <span class="tpl-ending-scene tpl-zh-only">建议、推荐、感谢、道歉、邀请、投诉、辞职</span>
-              <button type="button" class="tpl-mini-btn" data-tpl-speak-end="yes">🔊</button>
-              <button type="button" class="tpl-mini-btn${tplState.endingType === "yes" ? " picked" : ""}" data-tpl-end="yes">${tplState.endingType === "yes" ? "✓ 已选" : "选用此尾段"}</button>
+            <div class="tpl-opt-en">
+              ${mkBlank("In conclusion, taking all the points mentioned above into account, we should view this matter in a rational and positive way.")}
+              ${mkBlank("I firmly believe that with our joint efforts and practical actions, we can make our campus and daily life much better.")}
             </div>
+            <div class="tpl-zh-line">总之，综合考虑以上几点，我们应该理性、积极地看待这件事。我坚信，通过共同努力和实际行动，我们能让校园和日常生活变得更加美好。</div>
           </div>
-          <div class="tpl-opt-en">
-            ${mkBlank("I would appreciate it if you could take my")}
-            ${mkVarChips("endYesNoun", [
-              { val: "complaint", label: "complaint(投诉)" },
-              { val: "application", label: "application(申请)" },
-              { val: "resignation", label: "resignation(辞职)" },
-              { val: "recommendation", label: "recommendation(建议)" },
-              { val: "invitation", label: "invitation(邀请)" },
-              { val: "questions", label: "questions(问题)" }
-            ])}
-            ${mkBlank("into consideration")}. And ${mkBlank("I would be much obliged to you for an early and positive reply.")}
-          </div>
-          <div class="tpl-zh-line">希望你能认真重视或认真考虑我的... 如能早日得到你的积极回复，我将不胜感激。</div>
-        </div>
 
-        <div class="tpl-signoff-box">
-          <div>Yours truly,</div>
-          <div>Li Ming</div>
-        </div>
+          <div class="tpl-ending-card${tplState.cet4End === "action" ? " selected" : ""}">
+            <div class="tpl-ending-head">
+              <span class="tpl-ending-badge">🚀 建议/行动加强版</span>
+              <div class="tpl-point-actions">
+                <button type="button" class="tpl-mini-btn" data-tpl-speak-cet4end="action">🔊</button>
+                <button type="button" class="tpl-mini-btn${tplState.cet4End === "action" ? " picked" : ""}" data-tpl-cet4end="action">${tplState.cet4End === "action" ? "✓ 已选" : "选用此尾段"}</button>
+              </div>
+            </div>
+            <div class="tpl-opt-en">
+              ${mkBlank("In conclusion, taking all the suggestions mentioned above into account, we should take practical steps without delay.")}
+              ${mkBlank("I firmly believe that with the joint efforts of both the university and students, our campus life will become much better.")}
+            </div>
+            <div class="tpl-zh-line">总之，综合以上建议，我们应毫不拖延地采取切实措施。我坚信在学校与学生共同努力下，校园生活必将更美好。</div>
+          </div>
+
+          <div class="tpl-tip-note tpl-zh-only">
+            💡 考场若遇到要求写信（<code>write a letter</code>），直接切到页面顶部「✉️ 书信/通知原版」，即自动切换为 <code>Dear Xx,</code> 称呼与 <code>Yours truly, / Li Ming</code> 落款。
+          </div>
+        ` : `
+          <div class="tpl-goal-note tpl-zh-only">
+            对读信人期望：按是否需要对方回信分为以下两种（部分题目回不回信都可以）。
+          </div>
+
+          <div class="tpl-ending-card${tplState.endingType === "no" ? " selected" : ""}">
+            <div class="tpl-ending-head">
+              <span class="tpl-ending-badge">否 · 无需回信</span>
+              <div class="tpl-point-actions">
+                <span class="tpl-ending-scene tpl-zh-only">公益、招募、回复询问 · 创造需求</span>
+                <button type="button" class="tpl-mini-btn" data-tpl-speak-end="no">🔊</button>
+                <button type="button" class="tpl-mini-btn${tplState.endingType === "no" ? " picked" : ""}" data-tpl-end="no">${tplState.endingType === "no" ? "✓ 已选" : "选用此尾段"}</button>
+              </div>
+            </div>
+            <div class="tpl-opt-en">
+              ${mkBlank("I would be glad if you")} ${mkVarChips("endNoVerb", ["found", "find"])} the ${mkVarChips("endNoNoun", ["information", "suggestions"])} ${mkBlank("mentioned above helpful")}. ${mkBlank("Should you have any further questions, please feel free to contact me.")}
+            </div>
+            <div class="tpl-zh-line">希望以上信息/建议对你有用。如果有其他问题请随时与我联系。</div>
+            <div class="tpl-tip-note tpl-zh-only">💡 语法提示：<strong>found</strong> 为虚拟语气，用 <strong>find</strong> 也可。</div>
+          </div>
+
+          <div class="tpl-ending-card${tplState.endingType === "yes" ? " selected" : ""}">
+            <div class="tpl-ending-head">
+              <span class="tpl-ending-badge">是 · 期待回复</span>
+              <div class="tpl-point-actions">
+                <span class="tpl-ending-scene tpl-zh-only">建议、推荐、感谢、道歉、邀请、投诉、辞职</span>
+                <button type="button" class="tpl-mini-btn" data-tpl-speak-end="yes">🔊</button>
+                <button type="button" class="tpl-mini-btn${tplState.endingType === "yes" ? " picked" : ""}" data-tpl-end="yes">${tplState.endingType === "yes" ? "✓ 已选" : "选用此尾段"}</button>
+              </div>
+            </div>
+            <div class="tpl-opt-en">
+              ${mkBlank("I would appreciate it if you could take my")}
+              ${mkVarChips("endYesNoun", [
+                { val: "complaint", label: "complaint(投诉)" },
+                { val: "application", label: "application(申请)" },
+                { val: "resignation", label: "resignation(辞职)" },
+                { val: "recommendation", label: "recommendation(建议)" },
+                { val: "invitation", label: "invitation(邀请)" },
+                { val: "questions", label: "questions(问题)" }
+              ])}
+              ${mkBlank("into consideration")}. And ${mkBlank("I would be much obliged to you for an early and positive reply.")}
+            </div>
+            <div class="tpl-zh-line">希望你能认真重视或认真考虑我的... 如能早日得到你的积极回复，我将不胜感激。</div>
+          </div>
+
+          <div class="tpl-signoff-box">
+            <div>Yours truly,</div>
+            <div>Li Ming</div>
+          </div>
+        `}
       </section>
 
       <!-- ✨ 实时拼装答题卡预览 -->
       <section id="tpl-sec-preview" class="tpl-paper-card">
         <div class="tpl-paper-head">
           <div class="tpl-sec-title" style="font-size:14.5px;"><span>✨ 实时拼装成文预览</span></div>
-          <span class="round-badge num">约 ${essay.wordCount} 词</span>
+          <span id="tpl-paper-wc" class="round-badge num">约 ${essay.wordCount} 词${essay.isCet4 && essay.wordCount >= 120 && essay.wordCount <= 185 ? " · 黄金区间" : ""}</span>
         </div>
-        <div class="tpl-paper-body">
-          <p class="tpl-paper-para no-indent"><strong>${escapeHtml(essay.salutation)}</strong></p>
-          <p class="tpl-paper-para">${escapeHtml(essay.para1)}</p>
-          <p class="tpl-paper-para">${escapeHtml(essay.para2)}</p>
-          <p class="tpl-paper-para">${escapeHtml(essay.para3)}</p>
-          <div class="tpl-paper-sign">
-            <div>Yours truly,</div>
-            <div>Li Ming</div>
-          </div>
+        <div id="tpl-paper-body-wrap" class="tpl-paper-body">
+          ${renderTplPaperHtml(essay)}
         </div>
         <div class="tpl-paper-actions">
           <button type="button" class="btn-primary-olive" style="min-height:40px; font-size:13.5px;" data-tpl-action="copy">📋 一键复制全文</button>
@@ -9214,8 +9854,436 @@ html.dark .tpl-zh-line {
   }
 
   /* =========================================================================
-     十二-C、📝 近五年四级作文真题库（2022–2026，共 10 场 30 套真题）
+     十二-C、📝 真题手把手套用教程（近四年 2023–2026 共 21 套逐篇拆解 + 2022 题库）
      ========================================================================= */
+  const CET4_UNIVERSAL_CLOSER = "In conclusion, taking all the points mentioned above into account, we should view this matter in a rational and positive way. I firmly believe that with our joint efforts and practical actions, we can make our campus and daily life much better.";
+
+  const CET4_ESSAY_GUIDES = {
+    "202606-1": {
+      pattern: "应用介绍 · 干活+人气+计划",
+      plainAsk: "机器人以后在大学校园里能用来干啥？",
+      legos: [
+        { label: "What② 干活引路", flip: false },
+        { label: "Why② 已经很火", flip: false },
+        { label: "How③ 计划推广", flip: false }
+      ],
+      mantra: "👉 秒记：机器人干活指路(What②) + 已经广受欢迎(Why②) + 计划引入实验室(How③)",
+      copyRule: "找题干里的 on，把后面的英文原封不动抄进万能开头：",
+      copyChunk: "future applications of robots on campus",
+      openerWord: "thoughts",
+      steps: [
+        { badge: "第1句 · What②", flip: false, text: "把原句「员工提供引导」改成机器人配合员工，在图书馆和教学楼给新生指路。" },
+        { badge: "第2句 · Why②", flip: false, text: "把主语换成送货/清洁机器人，直接套「在学生和多个社媒平台广受欢迎」。" },
+        { badge: "第3句 · How③", flip: false, text: "照抄「把合理计划提上日程」，尾巴补一句把实验辅助机器人安全引入实验室。" }
+      ],
+      p2: "[[Regarding this matter, there are several points I would like to mention. First of all,]] smart robots can work with [[university staff to provide students with necessary orientation and guidance]] in libraries and teaching buildings. [[What's more,]] delivery and cleaning robots already [[enjoy a widespread popularity among students and on multiple social platforms]] for saving time. [[In addition, a practical and reasonable plan should be promptly carried out and remain high on the agenda]] to bring assistant robots into campus labs."
+    },
+    "202606-2": {
+      pattern: "正反折中 · 有益+担忧+改自愿",
+      plainAsk: "逼每个大学生都至少做一项科研，有没有必要？行不行得通？",
+      legos: [
+        { label: "Why③正 很有益", flip: false },
+        { label: "Why②反 引发担忧", flip: true },
+        { label: "Why③反+How③ 改自愿", flip: true }
+      ],
+      mantra: "👉 秒记：我觉有益(Why③正) + 强制引担忧(Why②反) + 全员强制不现实，改自愿计划(Why③反+How③)",
+      copyRule: "看到 proposed that，先写 the proposal that，再把后面整句原样抄进去：",
+      copyChunk: "the proposal that university students should be required to participate in at least one research project",
+      openerWord: "thoughts",
+      steps: [
+        { badge: "第1句 · Why③正（答必要性）", flip: false, text: "套「我个人觉得这样做很有益（beneficial）」，补上锻炼批判思维与实践能力。" },
+        { badge: "第2句 · Why②反（写弊端）", flip: true, text: "把「受欢迎」反转为「引发广泛担忧（arouses widespread concern）」，说明大家职业规划不同。" },
+        { badge: "第3句 · Why③反+How③（答可行性）", flip: true, text: "把 beneficial 翻成 impractical（不现实），接 How③ 给出折中方案：用选修学分鼓励自愿参加。" }
+      ],
+      p2: "[[Regarding this matter, there are several points I would like to mention. First of all, I personally find it beneficial]] for undergraduates to join research, as it improves thinking and practical skills. [[What's more,]] a mandatory rule [[arouses widespread concern among students and on multiple social platforms]], since students have different career plans. [[In addition,]] due to limited lab resources, [[I personally find it impractical]] to force everyone; instead, [[a practical and reasonable plan should be promptly carried out]] to encourage voluntary participation."
+    },
+    "202606-3": {
+      pattern: "建议提案 · 引导+经验+计划",
+      plainAsk: "学校向你征集建议：怎么改能让同学们的校园生活更方便？",
+      legos: [
+        { label: "What② 派人引导", flip: false },
+        { label: "How② 借鉴经验", flip: false },
+        { label: "How③ 延长开放", flip: false }
+      ],
+      mantra: "👉 秒记：建服务点派人引导(What②) + 借鉴先进经验做App(How②) + 延长开放计划(How③)",
+      copyRule: "找题干里的 on，直接抄 how to ...；这是建议题，结尾把 thoughts 换成 suggestions：",
+      copyChunk: "how to make students' campus life easier",
+      openerWord: "suggestions",
+      steps: [
+        { badge: "第1句 · What②", flip: false, text: "建一站式服务中心，直接套「工作人员将在现场为学生提供必要引导」，处理选课、报修等杂事。" },
+        { badge: "第2句 · How②", flip: false, text: "套「在线上平台借鉴相关先进经验」，比如整合出一个统一的校园便民 App。" },
+        { badge: "第3句 · How③", flip: false, text: "原句照抄「把合理计划提上日程」，尾巴加一个最实在的例子：延长图书馆和食堂开放时间。" }
+      ],
+      p2: "[[Regarding this matter, there are several points I would like to mention. First of all,]] the university can build a service center where [[staff will be there to provide students with necessary orientation and guidance]] on daily issues. [[What's more,]] the school [[could look for relevant and advanced experience in this aspect on online platforms like Zhihu Community]] to build a unified campus app. [[In addition, a practical and reasonable plan should be promptly carried out and remain high on the agenda]] to extend library and canteen hours."
+    },
+    "202512-1": {
+      pattern: "活动提案 · 地点+引导+计划",
+      plainAsk: "学生会明年怎么改进工作，把大家的课余生活搞丰富点？",
+      legos: [
+        { label: "What① 主楼出发", flip: false },
+        { label: "What② 干事引导", flip: false },
+        { label: "How③ 优先落实", flip: false }
+      ],
+      mantra: "👉 秒记：主楼集合出游(What①) + 干事提供社团引导(What②) + 讲座音乐节提上日程(How③)",
+      copyRule: "找 suggesting 后面的 how 句，顺手把代词 it 还原成 the student union 直接抄：",
+      copyChunk: "how the student union can better enrich student life",
+      openerWord: "suggestions",
+      steps: [
+        { badge: "第1句 · What①", flip: false, text: "直接套「下周日在主楼集合出发去目的地」，建议多办周末户外解压活动。" },
+        { badge: "第2句 · What②", flip: false, text: "套「训练有素的干事在现场提供必要引导」，帮新生更快融入社团和竞赛。" },
+        { badge: "第3句 · How③", flip: false, text: "原句照抄「把合理计划提上日程」，尾巴接定期举办求职分享和校园音乐夜。" }
+      ],
+      p2: "[[Regarding this matter, there are several points I would like to mention. First of all,]] the union could organize outdoor trips where students [[gather in the Main Building next Sunday and set off to the spot]] to relieve study stress. [[What's more,]] trained [[staff will be there to provide students with necessary orientation and guidance]] on club activities and contests. [[In addition, a practical and reasonable plan should be promptly carried out and remain high on the agenda]] to host regular career talks and music nights."
+    },
+    "202512-2": {
+      pattern: "正反折中 · 有益+担忧+分层",
+      plainAsk: "该不该强制要求所有大学生都学习学术写作？你怎么看？",
+      legos: [
+        { label: "Why③正 很有益", flip: false },
+        { label: "Why②反 引发担忧", flip: true },
+        { label: "How③ 分层计划", flip: false }
+      ],
+      mantra: "👉 秒记：我觉有益写论文(Why③正) + 一刀切引担忧(Why②反) + 按专业分级计划(How③)",
+      copyRule: "看到 proposed that，先写 the proposal that，再原样抄后面的整句话：",
+      copyChunk: "the proposal that all university students should be required to learn academic writing",
+      openerWord: "thoughts",
+      steps: [
+        { badge: "第1句 · Why③正", flip: false, text: "先夸好处：套「我个人觉得学学术写作很有益（beneficial）」，锻炼清晰逻辑、帮写毕业论文。" },
+        { badge: "第2句 · Why②反", flip: true, text: "再反用写顾虑：套「在学生和社媒引发广泛担忧（arouses widespread concern）」，怕增加课业压力。" },
+        { badge: "第3句 · How③", flip: false, text: "给折中方案：套「把合理计划提上日程」，基础写作通识课+进阶写作选修课分层开。" }
+      ],
+      p2: "[[Regarding this matter, there are several points I would like to mention. First of all, I personally find it beneficial]] for college students to learn academic writing, as it builds clear logic and helps with graduation papers. [[What's more,]] forcing every major to take the same strict course [[arouses widespread concern among students and on multiple social platforms]] about extra study pressure. [[In addition, a practical and reasonable plan should be promptly carried out and remain high on the agenda]] to offer basic workshops for all and advanced classes as electives."
+    },
+    "202512-3": {
+      pattern: "行动建议 · How三连通杀",
+      plainAsk: "大学生怎么充分利用图书馆、老师、讲座等校内资源促进学业发展？",
+      legos: [
+        { label: "How① 端正认识", flip: false },
+        { label: "How② 借鉴经验", flip: false },
+        { label: "How③ 落实计划", flip: false }
+      ],
+      mantra: "👉 秒记：纯 How 三连！主动学习观(How①) + 线上查用库攻略(How②) + 固定听讲座答疑计划(How③)",
+      copyRule: "找题干里的 on，把后面整段 how students can ... 一字不改抄进开头：",
+      copyChunk: "how students can make the best use of on-campus resources for academic development",
+      openerWord: "thoughts",
+      steps: [
+        { badge: "第1句 · How①", flip: false, text: "直接套「端正认识、树立正确观念」，变被动等待为主动找资源学习。" },
+        { badge: "第2句 · How②", flip: false, text: "套「在知乎等线上平台借鉴相关先进经验」，学习怎么高效用图书馆数据库。" },
+        { badge: "第3句 · How③", flip: false, text: "套「把合理计划提上日程」，比如每周固定去听讲座、趁答疑时间找教授请教。" }
+      ],
+      p2: "[[Regarding this matter, there are several points I would like to mention. First of all, it's advisable to put things into perspective and establish correct values]] about active learning instead of waiting passively. [[What's more,]] students [[could look for relevant and advanced experience in this aspect on online platforms like Zhihu Community]] to learn how to use library databases well. [[In addition, a practical and reasonable plan should be promptly carried out and remain high on the agenda]], such as attending lectures and visiting professors' office hours weekly."
+    },
+    "202506-1": {
+      pattern: "观点支持 · Why三连全夸",
+      plainAsk: "学校问你，把《大学语文》设为必修课有没有必要？",
+      legos: [
+        { label: "Why① 官方认可", flip: false },
+        { label: "Why② 广受欢迎", flip: false },
+        { label: "Why③正 很有必要", flip: false }
+      ],
+      mantra: "👉 秒记：纯 Why 三连！官方认可文化传承(Why①) + 课程广受欢迎(Why②) + 个人觉得母语写作很必要(Why③)",
+      copyRule: "找题干里的 on，把 the necessity of ... 原封不动抄进万能开头：",
+      copyChunk: "the necessity of making College Chinese a compulsory course",
+      openerWord: "thoughts",
+      steps: [
+        { badge: "第1句 · Why①", flip: false, text: "套「获得权威官方认可（has an official recognition）」，说明母语和传统文化教育获高度重视。" },
+        { badge: "第2句 · Why②", flip: false, text: "套「在学生和社媒上广受欢迎（enjoy a widespread popularity）」，生动的人文课能开阔视野。" },
+        { badge: "第3句 · Why③正", flip: false, text: "把形容词选成 necessary（必要的），写扎实中文写作能力对论文和职场沟通都至关重要。" }
+      ],
+      p2: "[[Regarding this matter, there are several points I would like to mention. First of all,]] strengthening Chinese language education [[has an official recognition from the authority]], as it passes down fine traditional culture. [[What's more,]] lively literature classes [[enjoy a widespread popularity among students and on multiple social platforms]] for broadening horizons. [[In addition, I personally find it necessary]] for every college student to master clear mother-tongue writing, which directly improves both academic reports and future workplace communication."
+    },
+    "202506-2": {
+      pattern: "行动建议 · How三连通杀",
+      plainAsk: "大学生怎么合理用 AI 辅助学习（既用好工具又不偷懒作弊）？",
+      legos: [
+        { label: "How① 端正认识", flip: false },
+        { label: "How② 借鉴经验", flip: false },
+        { label: "How③ 制定规范", flip: false }
+      ],
+      mantra: "👉 秒记：纯 How 三连！当助手不偷懒(How①) + 网上学高效用法(How②) + 制定防作弊规则(How③)",
+      copyRule: "找题干里的 on，原封不动抄 the appropriate use of AI technology in assisting learning：",
+      copyChunk: "the appropriate use of AI technology in assisting learning",
+      openerWord: "thoughts",
+      steps: [
+        { badge: "第1句 · How①", flip: false, text: "套「端正认识、树立正确价值观」，把 AI 当成学习助手，而不是走捷径的工具。" },
+        { badge: "第2句 · How②", flip: false, text: "套「在知乎等线上平台借鉴相关先进经验」，学习怎么用 AI 练英语、改语法。" },
+        { badge: "第3句 · How③", flip: false, text: "套「把合理计划提上日程」，明确校内使用边界，杜绝抄袭作弊。" }
+      ],
+      p2: "[[Regarding this matter, there are several points I would like to mention. First of all, it's advisable to put things into perspective and establish correct values]] about AI, treating it as a helper rather than a shortcut. [[What's more,]] students [[could look for relevant and advanced experience in this aspect on online platforms like Zhihu Community]] to learn smart ways to practice English and check grammar. [[In addition, a practical and reasonable plan should be promptly carried out and remain high on the agenda]] to set clear rules against cheating."
+    },
+    "202506-3": {
+      pattern: "意义+对策 · 有益+经验+计划",
+      plainAsk: "谈谈培养大学生跨文化交际能力的意义，以及该怎么培养？",
+      legos: [
+        { label: "Why③正 很有益", flip: false },
+        { label: "How② 国际经验", flip: false },
+        { label: "How③ 交流计划", flip: false }
+      ],
+      mantra: "👉 秒记：我觉有益走向世界(Why③正) + 线上学国际经验(How②) + 办交流会/英语角计划(How③)",
+      copyRule: "找题干里的 on，直接原样抄 the development of students' cross-cultural communication abilities：",
+      copyChunk: "the development of students' cross-cultural communication abilities",
+      openerWord: "thoughts",
+      steps: [
+        { badge: "第1句 · Why③正", flip: false, text: "先讲意义：套「我个人觉得很有益（beneficial）」，全球化时代需要自信地与世界沟通。" },
+        { badge: "第2句 · How②", flip: false, text: "把形容词选成 international（国际的），套「在线上平台学习国际交流经验和礼仪」。" },
+        { badge: "第3句 · How③", flip: false, text: "套「把合理计划提上日程」，学校多办国际文化交流节和英语角。" }
+      ],
+      p2: "[[Regarding this matter, there are several points I would like to mention. First of all, I personally find it beneficial]] for college students to build cross-cultural skills, as globalization requires us to communicate confidently worldwide. [[What's more,]] students [[could look for international and advanced experience in this aspect on online platforms like Zhihu Community]] by reading global stories and learning etiquette. [[In addition, a practical and reasonable plan should be promptly carried out and remain high on the agenda]] to host cultural exchange fairs and English corners."
+    },
+    "202412-1": {
+      pattern: "利弊+对策 · 人气+担忧+绿色",
+      plainAsk: "谈谈中国快递业最近的发展，以及它给人们生活带来的好坏影响。",
+      legos: [
+        { label: "Why②正 广受欢迎", flip: false },
+        { label: "Why②反 包装担忧", flip: true },
+        { label: "How③ 绿色物流", flip: false }
+      ],
+      mantra: "👉 秒记：便捷实惠广受欢迎(Why②正) + 过度包装引担忧(Why②反) + 绿色回收计划(How③)",
+      copyRule: "找题干里的 on，直接抄 the express delivery service industry in China：",
+      copyChunk: "the express delivery service industry in China",
+      openerWord: "thoughts",
+      steps: [
+        { badge: "第1句 · Why②正（写发展+好影响）", flip: false, text: "套「在民众和社媒上广受欢迎（enjoy a widespread popularity）」，说明快递又快又省钱、极大方便网购。" },
+        { badge: "第2句 · Why②反（写问题）", flip: true, text: "反用「引发广泛担忧（arouses widespread concern）」，指出过度包装浪费和配送安全隐患。" },
+        { badge: "第3句 · How③（给改进）", flip: false, text: "套「把合理计划提上日程」，推广可回收快递箱和更环保的绿色物流。" }
+      ],
+      p2: "[[Regarding this matter, there are several points I would like to mention. First of all,]] fast and affordable delivery services [[enjoy a widespread popularity among people and on multiple social platforms]], making daily shopping far more convenient. [[What's more,]] however, rapid growth also [[arouses widespread concern]] over excessive packaging waste and delivery safety. [[In addition, a practical and reasonable plan should be promptly carried out and remain high on the agenda]] to promote recyclable boxes and greener logistics across the industry."
+    },
+    "202412-2": {
+      pattern: "行动建议 · How三连通杀",
+      plainAsk: "校报征稿：怎么丰富大学生关于中国传统文化的知识？",
+      legos: [
+        { label: "How① 文化观念", flip: false },
+        { label: "How② 历史经验", flip: false },
+        { label: "How③ 体验计划", flip: false }
+      ],
+      mantra: "👉 秒记：纯 How 三连！树文化自信(How①) + 线上看历史纪录片(How②) + 校内书法节庆计划(How③)",
+      copyRule: "找题干里的 on，原封不动抄 how to enrich students' knowledge of traditional Chinese culture：",
+      copyChunk: "how to enrich students' knowledge of traditional Chinese culture",
+      openerWord: "suggestions",
+      steps: [
+        { badge: "第1句 · How①", flip: false, text: "套「端正认识、树立正确观念」，让学生真正欣赏传统文化的持久魅力。" },
+        { badge: "第2句 · How②", flip: false, text: "把形容词选成 historical（历史的），套「在线上平台通过纪录片和数字博物馆学习历史文化」。" },
+        { badge: "第3句 · How③", flip: false, text: "套「把合理计划提上日程」，在校园举办书法工坊和传统节日市集。" }
+      ],
+      p2: "[[Regarding this matter, there are several points I would like to mention. First of all, it's advisable to put things into perspective and establish correct values]] about traditional culture so students appreciate its lasting charm. [[What's more,]] students [[could look for historical and relevant experience in this aspect on online platforms like Zhihu Community]] through documentaries and digital museums. [[In addition, a practical and reasonable plan should be promptly carried out and remain high on the agenda]] to hold calligraphy workshops and traditional festival fairs on campus."
+    },
+    "202412-3": {
+      pattern: "行动建议 · How三连通杀",
+      plainAsk: "校报征稿：学生们能做些什么，为建设绿色校园出一份力？",
+      legos: [
+        { label: "How① 环保观念", flip: false },
+        { label: "How② 环保经验", flip: false },
+        { label: "How③ 节水电计划", flip: false }
+      ],
+      mantra: "👉 秒记：纯 How 三连！树环保观念(How①) + 学垃圾分类经验(How②) + 节水关灯骑车计划(How③)",
+      copyRule: "找题干里的 on，直接抄 how students can contribute to a green campus（省掉多余的 the 更自然）：",
+      copyChunk: "how students can contribute to a green campus",
+      openerWord: "suggestions",
+      steps: [
+        { badge: "第1句 · How①", flip: false, text: "套「端正认识、树立正确环保观念」，明白建设绿色校园要从每天的小习惯开始。" },
+        { badge: "第2句 · How②", flip: false, text: "套「在线上平台借鉴相关先进经验」，学习垃圾分类和低碳生活妙招。" },
+        { badge: "第3句 · How③", flip: false, text: "套「把合理计划提上日程」，比如节水、随手关灯、骑共享单车出行。" }
+      ],
+      p2: "[[Regarding this matter, there are several points I would like to mention. First of all, it's advisable to put things into perspective and establish correct values]] about environmental protection, starting from small daily habits. [[What's more,]] students [[could look for relevant and advanced experience in this aspect on online platforms like Zhihu Community]] on waste sorting and low-carbon living. [[In addition, a practical and reasonable plan should be promptly carried out and remain high on the agenda]], such as saving water, turning off lights, and riding shared bikes."
+    },
+    "202406-1": {
+      pattern: "正反折中 · 有益+担忧+预约",
+      plainAsk: "大学图书馆该不该向社会公众开放？",
+      legos: [
+        { label: "Why③正 共享有益", flip: false },
+        { label: "Why②反 座位担忧", flip: true },
+        { label: "How③ 预约计划", flip: false }
+      ],
+      mantra: "👉 秒记：共享图书有益(Why③正) + 怕抢座太吵引担忧(Why②反) + 假期线上预约计划(How③)",
+      copyRule: "找题干里的 on，把 whether university libraries should be open to the public 原样抄进开头：",
+      copyChunk: "whether university libraries should be open to the public",
+      openerWord: "thoughts",
+      steps: [
+        { badge: "第1句 · Why③正", flip: false, text: "先夸好处：套「我个人觉得共享图书资源很有益（beneficial）」，推动全民阅读、不浪费公共资源。" },
+        { badge: "第2句 · Why②反", flip: true, text: "再反用写顾虑：套「引发学生广泛担忧（arouses widespread concern）」，怕考试周缺座位又太吵。" },
+        { badge: "第3句 · How③", flip: false, text: "给完美折中：套「把合理计划提上日程」，实行线上预约并主要在寒暑假开放。" }
+      ],
+      p2: "[[Regarding this matter, there are several points I would like to mention. First of all, I personally find it beneficial]] to share library books with local citizens, as it promotes lifelong reading and makes full use of public resources. [[What's more,]] unrestricted access [[arouses widespread concern among students and on multiple social platforms]] about seat shortages and noise during exam weeks. [[In addition, a practical and reasonable plan should be promptly carried out and remain high on the agenda]] to require online booking and open mainly during vacations."
+    },
+    "202406-2": {
+      pattern: "正反折中 · 人气+担忧+错峰",
+      plainAsk: "大学食堂该不该向校外公众开放？",
+      legos: [
+        { label: "Why②正 口碑极高", flip: false },
+        { label: "Why②反 排队担忧", flip: true },
+        { label: "How③ 错峰计划", flip: false }
+      ],
+      mantra: "👉 秒记：实惠卫生广受欢迎(Why②正) + 午高峰排队补贴引担忧(Why②反) + 错峰明码标价计划(How③)",
+      copyRule: "找题干里的 on，原样抄 whether university canteens should be open to the public：",
+      copyChunk: "whether university canteens should be open to the public",
+      openerWord: "thoughts",
+      steps: [
+        { badge: "第1句 · Why②正", flip: false, text: "套「在市民和社媒上广受欢迎（enjoy a widespread popularity）」，干净实惠还能拉近高校与社区关系。" },
+        { badge: "第2句 · Why②反", flip: true, text: "反用「引发学生广泛担忧（arouses widespread concern）」，点出排长队、食安与学生补贴公平问题。" },
+        { badge: "第3句 · How③", flip: false, text: "套「把合理计划提上日程」，仅在非高峰时段接待访客并明确访客定价。" }
+      ],
+      p2: "[[Regarding this matter, there are several points I would like to mention. First of all,]] clean and affordable campus canteens [[enjoy a widespread popularity among citizens and on multiple social platforms]], strengthening ties with nearby communities. [[What's more,]] opening freely at noon [[arouses widespread concern among students]] over long queues, food safety, and fair use of student subsidies. [[In addition, a practical and reasonable plan should be promptly carried out and remain high on the agenda]] to welcome visitors only during off-peak hours with clear pricing."
+    },
+    "202406-3": {
+      pattern: "开放管理 · 人气+引导+预约",
+      plainAsk: "大学操场、体育馆等体育设施该不该向公众开放？",
+      legos: [
+        { label: "Why②正 广受欢迎", flip: false },
+        { label: "What② 人员引导", flip: false },
+        { label: "How③ 周末预约", flip: false }
+      ],
+      mantra: "👉 秒记：场地广受欢迎(Why②正) + 员工志愿者现场引导(What②) + 周末预约开放计划(How③)",
+      copyRule: "找题干里的 on，原样抄 whether university sports facilities should be open to the public：",
+      copyChunk: "whether university sports facilities should be open to the public",
+      openerWord: "thoughts",
+      steps: [
+        { badge: "第1句 · Why②正", flip: false, text: "套「在市民和社媒上广受欢迎（enjoy a widespread popularity）」，避免闲置球场跑道被浪费。" },
+        { badge: "第2句 · What②", flip: false, text: "妙用「工作人员和志愿者在现场提供必要引导」，解决安全隐患和器械规范使用问题。" },
+        { badge: "第3句 · How③", flip: false, text: "套「把合理计划提上日程」，通过线上预约在周末面向公众开放。" }
+      ],
+      p2: "[[Regarding this matter, there are several points I would like to mention. First of all,]] well-equipped tracks and gyms [[enjoy a widespread popularity among citizens and on multiple social platforms]], preventing idle venues from going to waste. [[What's more,]] to ensure safety, [[campus staff and volunteers can be there to provide visitors with necessary orientation and guidance]] on equipment use. [[In addition, a practical and reasonable plan should be promptly carried out and remain high on the agenda]] to open venues on weekends through online booking."
+    },
+    "202312-1": {
+      pattern: "活动回忆 · 过去时灵活变通",
+      plainAsk: "校报征稿：介绍一次最令你印象深刻的校园活动（动词改过去时！）。",
+      legos: [
+        { label: "What① 改过去时", flip: false },
+        { label: "What② 现场引导", flip: false },
+        { label: "Why②+③ 口碑+有益", flip: false }
+      ],
+      mantra: "👉 秒记：主楼举办(What①改was held) + 志愿者引导(What②改were) + 广受欢迎且我觉有益(Why②+③)",
+      copyRule: "找题干里的 on，把 them 改成 me，抄 a campus event that has impressed me most：",
+      copyChunk: "a campus event that has impressed me most",
+      openerWord: "thoughts",
+      steps: [
+        { badge: "第1句 · What①（改过去时）", flip: false, text: "把 will be held 改成 was held！写去年秋天的英语文化节在主楼举办，有演讲和话剧。" },
+        { badge: "第2句 · What②（改过去时）", flip: false, text: "把 will be 改成 were！写学生工作人员在现场热情提供必要引导，让新生倍感温暖。" },
+        { badge: "第3句 · Why②+Why③", flip: false, text: "动词改过去时 enjoyed / found：活动广受欢迎，且我个人觉得非常有益，帮我提升了自信还交了朋友。" }
+      ],
+      p2: "[[Regarding this matter, there are several points I would like to mention. First of all,]] the annual English Cultural Festival [[was held in the Main Building]] last autumn, featuring speeches, songs, and drama shows. [[What's more,]] friendly [[student staff were there to provide participants with necessary orientation and guidance]], making every newcomer feel welcome. [[In addition,]] the festival [[enjoyed a widespread popularity among students and on multiple social platforms]], and [[I personally found it beneficial]] for boosting my confidence and making lifelong friends."
+    },
+    "202312-2": {
+      pattern: "发展介绍 · 认可+人气+计划",
+      plainAsk: "校报征稿：介绍一下你家乡近期的发展与变化。",
+      legos: [
+        { label: "Why① 官方认可", flip: false },
+        { label: "Why② 广受欢迎", flip: false },
+        { label: "How③ 发展计划", flip: false }
+      ],
+      mantra: "👉 秒记：生态获官方认可(Why①) + 地铁智慧服务广受欢迎(Why②) + 推进教育绿色产业计划(How③)",
+      copyRule: "找题干里的 on，把 their 改成 my，抄 the recent developments in my hometown：",
+      copyChunk: "the recent developments in my hometown",
+      openerWord: "thoughts",
+      steps: [
+        { badge: "第1句 · Why①", flip: false, text: "套「获得权威官方认可（has won official recognition）」，写水清园绿让家乡评上宜居生态城。" },
+        { badge: "第2句 · Why②", flip: false, text: "套「在市民和社媒上广受欢迎（enjoy a widespread popularity）」，夸新修地铁和智慧便民服务。" },
+        { badge: "第3句 · How③", flip: false, text: "把 should be 改成 has been（已经落实），写当地持续把教育与绿色产业计划放在优先日程。" }
+      ],
+      p2: "[[Regarding this matter, there are several points I would like to mention. First of all,]] thanks to cleaner rivers and greener parks, my hometown [[has won official recognition from the authority]] as a livable eco-city. [[What's more,]] newly built subway lines and smart public services [[enjoy a widespread popularity among local people and on multiple social platforms]], greatly improving daily convenience. [[In addition, a practical and reasonable plan has been promptly carried out and remains high on the local agenda]] to further boost education and green industries."
+    },
+    "202312-3": {
+      pattern: "课程推荐 · Why三连全夸",
+      plainAsk: "介绍大学里令你印象最深刻的一门课程，并说明原因。",
+      legos: [
+        { label: "Why① 获官方奖", flip: false },
+        { label: "Why② 口碑极高", flip: false },
+        { label: "Why③正 有趣有益", flip: false }
+      ],
+      mantra: "👉 秒记：纯 Why 三连！拿学校教学奖(Why①) + 学生口碑极高(Why②) + 我觉既有趣又有益(Why③)",
+      copyRule: "找题干里的 about，把 you 改成 me，抄 a course that has impressed me most in college：",
+      copyChunk: "a course that has impressed me most in college",
+      openerWord: "thoughts",
+      steps: [
+        { badge: "第1句 · Why①", flip: false, text: "套「获得官方奖项（has an official award）」，写《公共演讲》课因创新教学拿过校级奖项。" },
+        { badge: "第2句 · Why②", flip: false, text: "套「在学生和社媒上口碑极高（enjoys a widespread reputation）」，老师用小组互动代替枯燥念稿。" },
+        { badge: "第3句 · Why③正", flip: false, text: "套「我个人觉得既有趣又有益（interesting and beneficial）」，帮我克服怯场、清晰表达。" }
+      ],
+      p2: "[[Regarding this matter, there are several points I would like to mention. First of all,]] the Public Speaking course [[has an official award from the university authority]] for its creative teaching style. [[What's more,]] it [[enjoys a widespread reputation among students and on multiple social platforms]] because the professor encourages lively group discussions rather than dull lectures. [[In addition, I personally find it both interesting and beneficial]] to attend this class, as it helped me overcome stage fright and express ideas clearly."
+    },
+    "202306-1": {
+      pattern: "双任务 · 益处(Why)+方法(How)",
+      plainAsk: "写两个任务：1. 和同学保持友好关系的好处；2. 怎么维系这种关系？",
+      legos: [
+        { label: "Why③正 益处有益", flip: false },
+        { label: "How① 尊重观念", flip: false },
+        { label: "How③ 互助计划", flip: false }
+      ],
+      mantra: "👉 秒记：友好关系有益减压(Why③正) + 树尊重沟通观(How①) + 组学习小组共爱好计划(How③)",
+      copyRule: "找题干第二个 on，把 your 改成 our 并简化尾巴，抄入万能开头：",
+      copyChunk: "ways to maintain a warm and friendly relationship with our classmates and its benefits",
+      openerWord: "thoughts",
+      steps: [
+        { badge: "第1句 · Why③正（答益处）", flip: false, text: "套「我个人觉得建友好同学关系很有益（beneficial）」，能缓解学业压力、互相督促进步。" },
+        { badge: "第2句 · How①（答方法1）", flip: false, text: "套「端正认识、树立正确价值观」，强调互相尊重与真诚沟通。" },
+        { badge: "第3句 · How③（答方法2）", flip: false, text: "套「把合理计划提上日程」，比如组学习小组、定期一起运动或分享兴趣爱好。" }
+      ],
+      p2: "[[Regarding this matter, there are several points I would like to mention. First of all, I personally find it beneficial]] to build warm ties with classmates, as true friendship eases study stress and inspires academic progress. [[What's more,]] to keep relationships strong, [[it's advisable to put things into perspective and establish correct values]] of mutual respect and honest communication. [[In addition, a practical and reasonable plan should be promptly carried out]], such as forming study groups and sharing hobbies regularly."
+    },
+    "202306-2": {
+      pattern: "双任务 · 益处(Why)+服务(What)",
+      plainAsk: "写两个任务：1. 大学生做社区服务的益处；2. 你能为社区提供哪些服务？",
+      legos: [
+        { label: "Why③正 益处显著", flip: false },
+        { label: "What② 提供指导", flip: false },
+        { label: "How③ 环保计划", flip: false }
+      ],
+      mantra: "👉 秒记：做志愿有益成长(Why③正) + 给老人小孩提供指导(What②) + 周末环保活动计划(How③)",
+      copyRule: "找题干里的 on，直接抄 college students doing community service：",
+      copyChunk: "college students doing community service",
+      openerWord: "thoughts",
+      steps: [
+        { badge: "第1句 · Why③正（答益处）", flip: false, text: "套「我个人觉得参加社区服务很有益（beneficial）」，培养社会责任感与实践能力。" },
+        { badge: "第2句 · What②（答具体服务）", flip: false, text: "把主语换成学生志愿者，套「为社区居民提供必要引导」，比如辅导孩子作业、教老人用智能手机。" },
+        { badge: "第3句 · How③（答持续行动）", flip: false, text: "套「把合理计划提上日程」，周末组织社区环保宣传活动。" }
+      ],
+      p2: "[[Regarding this matter, there are several points I would like to mention. First of all, I personally find it beneficial]] for college students to join community service, as it builds social responsibility and practical skills. [[What's more,]] as student volunteers, [[we can be there to provide local residents with necessary orientation and guidance]], such as tutoring kids and teaching elders to use smartphones. [[In addition, a practical and reasonable plan should be promptly carried out and remain high on our agenda]] to promote weekend green campaigns."
+    },
+    "202306-3": {
+      pattern: "三任务 · 利+弊+改进全包",
+      plainAsk: "调查回应写三点：网课的优点、缺点，以及还能怎么改进？",
+      legos: [
+        { label: "Why②正 优点受欢迎", flip: false },
+        { label: "Why②反 缺点引担忧", flip: true },
+        { label: "How③ 改进计划", flip: false }
+      ],
+      mantra: "👉 秒记：一题三段齐！灵活广受欢迎(Why②正) + 缺互动走神引担忧(Why②反) + 加小测答疑计划(How③)",
+      copyRule: "找题干里的 collect 后面，直接抄 students' opinions of online classes：",
+      copyChunk: "students' opinions of online classes",
+      openerWord: "thoughts",
+      steps: [
+        { badge: "第1句 · Why②正（答优点）", flip: false, text: "套「在学生和社媒上广受欢迎（enjoy a widespread popularity）」，省通勤时间还能灵活看回放。" },
+        { badge: "第2句 · Why②反（答缺点）", flip: true, text: "反用「引发广泛担忧（arouse widespread concern）」，指出缺乏面对面互动、学生容易走神。" },
+        { badge: "第3句 · How③（答改进）", flip: false, text: "套「把合理计划提上日程」，增加实时小测验、小组讨论和定期线上答疑。" }
+      ],
+      p2: "[[Regarding this matter, there are several points I would like to mention. First of all,]] online classes [[enjoy a widespread popularity among students and on multiple social platforms]] because they save commuting time and allow flexible replays. [[What's more,]] they also [[arouse widespread concern]], as limited face-to-face interaction makes students easily distracted. [[In addition, a practical and reasonable plan should be promptly carried out and remain high on the agenda]] to add live quizzes, group discussions, and regular online Q&A sessions."
+    }
+  };
+
+  function buildGuideEssayParts(guide) {
+    const p1Plain = `Nowadays, there is a growing discussion on ${guide.copyChunk}. From my perspective, this matter deserves our serious attention, and I would like to share my ${guide.openerWord || "thoughts"} on it.`;
+    const p1Html = `<span class="tpl-hl">Nowadays, there is a growing discussion on</span> <span class="topic-hl">${escapeHtml(guide.copyChunk)}</span>. <span class="tpl-hl">From my perspective, this matter deserves our serious attention, and I would like to share my ${escapeHtml(guide.openerWord || "thoughts")} on it.</span>`;
+    const p2Plain = guide.p2.replace(/\[\[|\]\]/g, "");
+    const p2Html = escapeHtml(guide.p2).replace(/\[\[([\s\S]*?)\]\]/g, '<span class="tpl-hl">$1</span>');
+    const p3Plain = CET4_UNIVERSAL_CLOSER;
+    const p3Html = `<span class="tpl-hl">${escapeHtml(p3Plain)}</span>`;
+    const plainText = `    ${p1Plain}\n\n    ${p2Plain}\n\n    ${p3Plain}`;
+    const wordCount = plainText.trim().split(/\s+/).filter(Boolean).length;
+    return { p1Plain, p1Html, p2Plain, p2Html, p3Plain, p3Html, plainText, wordCount };
+  }
+
+  function isEssayGuideVisible(id) {
+    if (!CET4_ESSAY_GUIDES[id]) return false;
+    return state.essaysGuideAll ? !state.essaysGuideIds.has(id) : state.essaysGuideIds.has(id);
+  }
+
+  function updateEssaysGuideAllBtnUI() {
+    const btn = document.getElementById("essays-guide-all");
+    if (!btn) return;
+    btn.classList.toggle("active", !!state.essaysGuideAll);
+    btn.textContent = state.essaysGuideAll ? "📖全收" : "📖全开";
+  }
+
   const CET4_RECENT_ESSAYS = [
     // 2026年6月（3套）
     {
@@ -9466,14 +10534,20 @@ html.dark .tpl-zh-line {
 
   function renderEssaysView() {
     updateEssaysTransSwitchUI();
+    updateEssaysGuideAllBtnUI();
 
-    const years = ["all", "2026", "2025", "2024", "2023", "2022"];
+    const recent4Years = new Set(["2026", "2025", "2024", "2023"]);
+    const tabDefs = [
+      { key: "recent4", label: `近四年教程 (${CET4_RECENT_ESSAYS.filter(e => recent4Years.has(e.year)).length})` },
+      { key: "2026", label: `2026年 (${CET4_RECENT_ESSAYS.filter(e => e.year === "2026").length})` },
+      { key: "2025", label: `2025年 (${CET4_RECENT_ESSAYS.filter(e => e.year === "2025").length})` },
+      { key: "2024", label: `2024年 (${CET4_RECENT_ESSAYS.filter(e => e.year === "2024").length})` },
+      { key: "2023", label: `2023年 (${CET4_RECENT_ESSAYS.filter(e => e.year === "2023").length})` },
+      { key: "2022", label: `2022年 (${CET4_RECENT_ESSAYS.filter(e => e.year === "2022").length})` },
+      { key: "all", label: `全部 (${CET4_RECENT_ESSAYS.length})` }
+    ];
     const tabsEl = document.getElementById("essays-year-tabs");
-    tabsEl.innerHTML = years.map(y => {
-      const cnt = y === "all" ? CET4_RECENT_ESSAYS.length : CET4_RECENT_ESSAYS.filter(e => e.year === y).length;
-      const lbl = y === "all" ? `全部 (${cnt})` : `${y}年 (${cnt})`;
-      return `<button type="button" class="writing-pill${state.essaysYear === y ? " active" : ""}" data-eyear="${y}">${lbl}</button>`;
-    }).join("");
+    tabsEl.innerHTML = tabDefs.map(t => `<button type="button" class="writing-pill${state.essaysYear === t.key ? " active" : ""}" data-eyear="${t.key}">${t.label}</button>`).join("");
 
     const searchInput = document.getElementById("essays-search-input");
     if (searchInput && searchInput.value !== state.essaysSearch) {
@@ -9482,8 +10556,10 @@ html.dark .tpl-zh-line {
 
     const q = (state.essaysSearch || "").trim().toLowerCase();
     const filtered = CET4_RECENT_ESSAYS.filter(item => {
-      if (state.essaysYear !== "all" && item.year !== state.essaysYear) return false;
+      if (state.essaysYear === "recent4" && !recent4Years.has(item.year)) return false;
+      else if (state.essaysYear !== "recent4" && state.essaysYear !== "all" && item.year !== state.essaysYear) return false;
       if (!q) return true;
+      const g = CET4_ESSAY_GUIDES[item.id];
       return (
         item.year.includes(q)
         || item.session.toLowerCase().includes(q)
@@ -9491,6 +10567,7 @@ html.dark .tpl-zh-line {
         || item.topicZh.toLowerCase().includes(q)
         || item.en.toLowerCase().includes(q)
         || item.zh.toLowerCase().includes(q)
+        || (g && (g.pattern.toLowerCase().includes(q) || g.plainAsk.toLowerCase().includes(q) || g.mantra.toLowerCase().includes(q)))
       );
     });
 
@@ -9523,16 +10600,21 @@ html.dark .tpl-zh-line {
         </div>
         ${g.items.map(item => {
           const showZh = isEssayZhVisible(item.id);
+          const guide = CET4_ESSAY_GUIDES[item.id];
+          const showGuide = isEssayGuideVisible(item.id);
+          const parts = guide ? buildGuideEssayParts(guide) : null;
           return `
-            <article class="essay-card${showZh ? " show-zh" : ""}" data-essay-card="${item.id}">
+            <article class="essay-card${showZh ? " show-zh" : ""}${showGuide ? " show-guide" : ""}" data-essay-card="${item.id}">
               <div class="essay-card-head">
                 <div class="essay-card-badges">
                   <span class="essay-set-tag">${escapeHtml(item.session)} · ${escapeHtml(item.setLabel)}</span>
                   <span class="essay-type-tag">${escapeHtml(item.type)}</span>
+                  ${guide ? `<span class="essay-pattern-tag">${escapeHtml(guide.pattern)}</span>` : ""}
                 </div>
                 <div class="essay-card-tools">
                   <button type="button" class="essay-card-btn" data-essay-speak="${item.id}" title="朗读英文题目">🔊</button>
                   <button type="button" class="essay-card-btn${showZh ? " is-on" : ""}" data-essay-peek="${item.id}">${showZh ? "隐译" : "译文"}</button>
+                  ${guide ? `<button type="button" class="essay-card-btn guide-btn${showGuide ? " is-on" : ""}" data-essay-guide="${item.id}">${showGuide ? "收起教程" : "📖教程"}</button>` : ""}
                 </div>
               </div>
               <div class="essay-en-box">
@@ -9547,6 +10629,60 @@ html.dark .tpl-zh-line {
                   </div>
                 </div>
               </div>
+              ${guide ? `
+              <div class="essay-guide-expander">
+                <div class="essay-guide-inner">
+                  <div class="essay-guide-box">
+                    <div class="guide-step">
+                      <div class="guide-step-title">
+                        <span>① 3 秒审题 & 挑 3 块积木</span>
+                        <span class="num" style="font-size:11px; color:var(--text-muted);">共约 ${parts.wordCount} 词</span>
+                      </div>
+                      <div class="guide-plain-ask">大白话：${escapeHtml(guide.plainAsk)}</div>
+                      <div class="guide-lego-row">
+                        ${guide.legos.map(lg => `<span class="guide-lego-pill${lg.flip ? " is-flip" : ""}">${lg.flip ? "⇄ " : ""}${escapeHtml(lg.label)}</span>`).join("")}
+                      </div>
+                      <div class="guide-mantra">${escapeHtml(guide.mantra)}</div>
+                    </div>
+
+                    <div class="guide-step">
+                      <div class="guide-step-title"><span>② 开头抄题干（零语法错）</span></div>
+                      <div style="font-size:12px; color:var(--text-secondary); line-height:1.45;">${escapeHtml(guide.copyRule)}</div>
+                      <div class="guide-copy-chunk">
+                        Nowadays, there is a growing discussion on <span class="guide-copy-hl">${escapeHtml(guide.copyChunk)}</span>. From my perspective, this matter deserves our serious attention, and I would like to share my <strong>${escapeHtml(guide.openerWord || "thoughts")}</strong> on it.
+                      </div>
+                    </div>
+
+                    <div class="guide-step">
+                      <div class="guide-step-title"><span>③ 中段三句手把手拆解</span></div>
+                      <div class="guide-body-steps">
+                        ${guide.steps.map(st => `
+                          <div class="guide-body-item">
+                            <span class="guide-body-badge${st.flip ? " is-flip" : ""}">${escapeHtml(st.badge)}</span>${escapeHtml(st.text)}
+                          </div>
+                        `).join("")}
+                      </div>
+                    </div>
+
+                    <div class="guide-step">
+                      <div class="guide-step-title">
+                        <span>④ 完整范文（直接背/套）</span>
+                        <span style="font-size:10.5px; color:var(--text-muted); white-space:nowrap;">绿=模板 · 杏=抄题</span>
+                      </div>
+                      <div class="guide-sample-paper">
+                        <p>${parts.p1Html}</p>
+                        <p>${parts.p2Html}</p>
+                        <p>${parts.p3Html}</p>
+                      </div>
+                      <div class="guide-sample-actions">
+                        <button type="button" class="btn-primary-olive" style="min-height:36px; font-size:12.5px;" data-guide-copy="${item.id}">📋 复制本篇范文</button>
+                        <button type="button" class="btn-soft" style="min-height:36px; font-size:12.5px;" data-guide-speak="${item.id}">🔊 朗读范文</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              ` : ""}
             </article>
           `;
         }).join("")}
@@ -10135,6 +11271,12 @@ html.dark .tpl-zh-line {
       const sec = document.getElementById(btn.dataset.tplJump);
       if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
     });
+    document.getElementById("tpl-main").addEventListener("input", (e) => {
+      if (e.target && e.target.id === "tpl-topic-input") {
+        tplState.cet4Topic = e.target.value;
+        updateTplPreviewInPlace();
+      }
+    });
     document.getElementById("tpl-main").addEventListener("click", (e) => {
       if (state.tplRecite) {
         const blank = e.target.closest("[data-tpl-blank]");
@@ -10143,6 +11285,77 @@ html.dark .tpl-zh-line {
           blank.classList.toggle("revealed");
           return;
         }
+      }
+
+      const modeBtn = e.target.closest("[data-tpl-mode]");
+      if (modeBtn) {
+        const m = modeBtn.dataset.tplMode;
+        if (tplState.mode !== m) {
+          tplState.mode = m;
+          tplState.useAttachment = (m === "letter");
+          renderTemplateView(true);
+          showInfoToast(m === "cet4" ? "🎯 已切换：四级万能首尾模式" : "✉️ 已切换：Monkey 书信/通知原版", "ok", 1500);
+        }
+        return;
+      }
+
+      const presetBtn = e.target.closest("[data-tpl-preset]");
+      if (presetBtn) {
+        const pk = presetBtn.dataset.tplPreset;
+        applyTplPreset(pk);
+        renderTemplateView(true);
+        showInfoToast(`⚡ 已套用「${TPL_PRESETS[pk].label}」积木组合`, "ok", 1500);
+        return;
+      }
+
+      const sampleBtn = e.target.closest("[data-tpl-sample]");
+      if (sampleBtn) {
+        const s = TPL_TOPIC_SAMPLES[Number(sampleBtn.dataset.tplSample)];
+        if (s) {
+          tplState.cet4Topic = s.topic;
+          if (s.preset) applyTplPreset(s.preset);
+          tplState.cet4Word = s.word;
+          renderTemplateView(true);
+          showInfoToast(`📝 已载入真题话题「${s.label}」`, "ok", 1400);
+        }
+        return;
+      }
+
+      const cet4WordBtn = e.target.closest("[data-tpl-cet4word]");
+      if (cet4WordBtn) {
+        tplState.cet4Word = cet4WordBtn.dataset.tplCet4word;
+        renderTemplateView(true);
+        return;
+      }
+
+      const regBtn = e.target.closest("[data-tpl-reg]");
+      if (regBtn) {
+        tplState.regardingTarget = regBtn.dataset.tplReg;
+        renderTemplateView(true);
+        return;
+      }
+
+      const flipBtn = e.target.closest("[data-tpl-flip]");
+      if (flipBtn) {
+        const fk = flipBtn.dataset.tplFlip;
+        tplState.neg[fk] = !tplState.neg[fk];
+        tplState.activePreset = "";
+        renderTemplateView(true);
+        showInfoToast(tplState.neg[fk] ? "⇄ 已翻转为反用（写弊端/担忧/否定）" : "⇄ 已翻转为正用（夸好处/口碑/肯定）", "ok", 1400);
+        return;
+      }
+
+      const cet4EndBtn = e.target.closest("[data-tpl-cet4end]");
+      if (cet4EndBtn) {
+        tplState.cet4End = cet4EndBtn.dataset.tplCet4end;
+        renderTemplateView(true);
+        return;
+      }
+
+      const speakCet4EndBtn = e.target.closest("[data-tpl-speak-cet4end]");
+      if (speakCet4EndBtn) {
+        speakWord(getCet4EndingText(speakCet4EndBtn.dataset.tplSpeakCet4end));
+        return;
       }
 
       const offerNounBtn = e.target.closest("[data-tpl-offernoun]");
@@ -10216,13 +11429,14 @@ html.dark .tpl-zh-line {
         const idx = tplState.pickedPoints.indexOf(key);
         if (idx !== -1) {
           if (tplState.pickedPoints.length <= 1) {
-            showInfoToast("主体段至少保留 1 个论点哦", "warn", 1400);
+            showInfoToast("主体段至少保留 1 块积木哦", "warn", 1400);
             return;
           }
           tplState.pickedPoints.splice(idx, 1);
         } else {
           tplState.pickedPoints.push(key);
         }
+        tplState.activePreset = "";
         renderTemplateView(true);
         return;
       }
@@ -10271,20 +11485,39 @@ html.dark .tpl-zh-line {
           speakWord(buildAssembledEssay().plainText.replace(/\n+/g, " "));
           showInfoToast("🔊 正在朗读拼装全文...", "ok", 1600);
         } else if (act === "reset") {
+          const prevMode = tplState.mode;
           tplState = createDefaultTplState();
+          tplState.mode = prevMode;
+          tplState.useAttachment = (prevMode === "letter");
           state.tplPillarTab = "all";
           renderTemplateView(true);
-          showInfoToast("↺ 已恢复三分归元法默认搭配", "ok", 1500);
+          showInfoToast("↺ 已恢复当前模式默认搭配", "ok", 1500);
         }
       }
     });
 
-    // --- 近五年四级作文真题事件 ---
+    // --- 真题手把手套用教程事件 ---
     document.getElementById("essays-btn-home").addEventListener("click", () => navigateTo("home"));
     document.getElementById("essays-btn-theme").addEventListener("click", () => {
       state.dark = !state.dark;
       saveState(false);
       applyTheme();
+    });
+    document.getElementById("essays-guide-all").addEventListener("click", () => {
+      state.essaysGuideAll = !state.essaysGuideAll;
+      state.essaysGuideIds.clear();
+      updateEssaysGuideAllBtnUI();
+      document.querySelectorAll("#essays-list .essay-card").forEach(card => {
+        const id = card.dataset.essayCard;
+        if (!CET4_ESSAY_GUIDES[id]) return;
+        card.classList.toggle("show-guide", state.essaysGuideAll);
+        const btn = card.querySelector("[data-essay-guide]");
+        if (btn) {
+          btn.classList.toggle("is-on", state.essaysGuideAll);
+          btn.textContent = state.essaysGuideAll ? "收起教程" : "📖教程";
+        }
+      });
+      showInfoToast(state.essaysGuideAll ? "📖 已一键展开全部手把手教程" : "📖 已收起全部教程", "ok", 1500);
     });
     document.getElementById("essays-trans-switch").addEventListener("click", () => {
       state.essaysShowZh = !state.essaysShowZh;
@@ -10329,6 +11562,44 @@ html.dark .tpl-zh-line {
         if (card) card.classList.toggle("show-zh", show);
         peekBtn.classList.toggle("is-on", show);
         peekBtn.textContent = show ? "隐译" : "译文";
+        return;
+      }
+      const guideBtn = e.target.closest("[data-essay-guide]");
+      if (guideBtn) {
+        const id = guideBtn.dataset.essayGuide;
+        if (state.essaysGuideIds.has(id)) state.essaysGuideIds.delete(id);
+        else state.essaysGuideIds.add(id);
+        const show = isEssayGuideVisible(id);
+        const card = guideBtn.closest(".essay-card");
+        if (card) card.classList.toggle("show-guide", show);
+        guideBtn.classList.toggle("is-on", show);
+        guideBtn.textContent = show ? "收起教程" : "📖教程";
+        return;
+      }
+      const copyGuideBtn = e.target.closest("[data-guide-copy]");
+      if (copyGuideBtn) {
+        const g = CET4_ESSAY_GUIDES[copyGuideBtn.dataset.guideCopy];
+        if (!g) return;
+        const txt = buildGuideEssayParts(g).plainText;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt)
+            .then(() => showInfoToast("📋 已复制本篇手把手套用范文！", "ok", 1800))
+            .catch(() => {
+              const ok = copyTextReliably(txt);
+              showInfoToast(ok ? "📋 已复制本篇范文！" : "复制失败，请手动选中复制", ok ? "ok" : "warn", 1800);
+            });
+        } else {
+          const ok = copyTextReliably(txt);
+          showInfoToast(ok ? "📋 已复制本篇范文！" : "复制失败，请手动选中复制", ok ? "ok" : "warn", 1800);
+        }
+        return;
+      }
+      const speakGuideBtn = e.target.closest("[data-guide-speak]");
+      if (speakGuideBtn) {
+        const g = CET4_ESSAY_GUIDES[speakGuideBtn.dataset.guideSpeak];
+        if (!g) return;
+        speakWord(buildGuideEssayParts(g).plainText.replace(/\n+/g, " "));
+        showInfoToast("🔊 正在朗读本篇套用范文...", "ok", 1600);
       }
     });
 
