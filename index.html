@@ -9038,11 +9038,12 @@ html.dark .tpl-zh-line {
      十二-B、✍️ 三分归元法作文模板（四级万能首尾 + 书信原版双模式，#view-template）
      ========================================================================= */
   const TPL_TOPIC_SAMPLES = [
-    { label: "强制做科研", topic: "the proposal that university students should be required to participate in at least one research project", word: "thoughts", preset: "debate" },
-    { label: "校园机器人", topic: "future applications of robots on campus", word: "thoughts", preset: "future" },
-    { label: "便利校园生活", topic: "how to make students' campus life easier", word: "suggestions", preset: "action" },
-    { label: "AI辅助学习", topic: "the appropriate use of AI technology in assisting learning", word: "thoughts", preset: "action" },
-    { label: "图书馆开放", topic: "whether university libraries should be open to the public", word: "thoughts", preset: "debate" }
+    { label: "强制做科研", topic: "the proposal that university students should be required to participate in at least one research project", word: "thoughts", preset: "debate", openerStyle: "universal", role: "our life and growth" },
+    { label: "校园机器人", topic: "future applications of robots on campus", word: "thoughts", preset: "future", openerStyle: "universal", role: "shaping modern campus life" },
+    { label: "便利校园生活", topic: "how to make students' campus life easier", word: "suggestions", preset: "action", openerStyle: "universal", role: "shaping modern campus life" },
+    { label: "AI辅助学习", topic: "the appropriate use of AI technology in assisting learning", word: "thoughts", preset: "action", openerStyle: "universal", role: "helping students achieve their ambitions" },
+    { label: "图书馆开放", topic: "whether university libraries should be open to the public", word: "thoughts", preset: "debate", openerStyle: "universal", role: "our life and growth" },
+    { label: "社会责任(倒装)", topic: "a sense of social responsibility", word: "thoughts", preset: "action", openerStyle: "inverted", role: "helping young people integrate into society" }
   ];
 
   const TPL_PRESETS = {
@@ -9052,7 +9053,7 @@ html.dark .tpl-zh-line {
       points: ["how1", "how2", "how3"],
       neg: { why1: false, why2: false, why3: false },
       cet4Word: "suggestions",
-      cet4End: "action",
+      cet4End: "only",
       vars: {
         how2Platform: "on online platforms like Zhihu Community"
       }
@@ -9063,7 +9064,7 @@ html.dark .tpl-zh-line {
       points: ["why3", "why2", "how3"],
       neg: { why1: false, why2: true, why3: false },
       cet4Word: "thoughts",
-      cet4End: "standard",
+      cet4End: "only",
       vars: {
         why3Adj: "beneficial",
         why2NegVerb: "it arouses",
@@ -9077,7 +9078,7 @@ html.dark .tpl-zh-line {
       points: ["what2", "why2", "how3"],
       neg: { why1: false, why2: false, why3: false },
       cet4Word: "thoughts",
-      cet4End: "standard",
+      cet4End: "only",
       vars: {
         what2Subject: "university staff",
         what2Noun: "orientation and guidance",
@@ -9092,9 +9093,13 @@ html.dark .tpl-zh-line {
     return {
       mode: "cet4",                 // "cet4"（四级万能首尾）| "letter"（Monkey书信原版）
       activePreset: "debate",       // "action" | "debate" | "future" | ""
+      cet4OpenerStyle: "universal", // "universal"（零错抄题干）| "inverted"（Were it not for 虚拟倒装）
       cet4Topic: "the proposal that university students should be required to participate in at least one research project",
+      cet4Role: "our life and growth",
+      cet4InvertEnd: "grow mature and succeed",
       cet4Word: "thoughts",         // "thoughts" | "suggestions"
-      cet4End: "standard",          // "standard" | "action"
+      cet4EndActor: "none",         // "none" | "school" | "gov" | "parent"
+      cet4End: "only",              // "only"（Only in this way 倒装）| "seize"（By doing so 赋能）
       regardingTarget: "this matter", // "this matter" | "sth"
       opener: "letter",             // "letter" | "notice"
       secondary: "thank",           // "thank" | "congratulate" | "apologize" | "none"
@@ -9197,22 +9202,50 @@ html.dark .tpl-zh-line {
     }
   }
 
-  function getCet4EndingText(kind) {
-    return kind === "action"
-      ? "In conclusion, taking all the suggestions mentioned above into account, we should take practical steps without delay. I firmly believe that with the joint efforts of both the university and students, our campus life will become much better."
-      : "In conclusion, taking all the points mentioned above into account, we should view this matter in a rational and positive way. I firmly believe that with our joint efforts and practical actions, we can make our campus and daily life much better.";
+  const CET4_END_ACTORS = {
+    none: "",
+    school: "Therefore, universities should provide open courses and practical guidance.",
+    gov: "Therefore, governments should implement proper policies and launch mass media campaigns.",
+    parent: "Therefore, parents should set a good example and guide children in the right way."
+  };
+
+  function getCet4OpenerParts() {
+    const topicClean = (tplState.cet4Topic || "").trim() || "[copy topic from prompt]";
+    const role = tplState.cet4Role || "our life and growth";
+    if (tplState.cet4OpenerStyle === "inverted") {
+      const invEnd = tplState.cet4InvertEnd || "grow mature and succeed";
+      return {
+        plain: `It is widely accepted that ${topicClean} plays a key role in ${role}. Were it not for proper focus on this matter, it would be harder for students to ${invEnd}.`,
+        html: `It is widely accepted that <span class="topic-hl">${escapeHtml(topicClean)}</span> plays a key role in ${escapeHtml(role)}. Were it not for proper focus on this matter, it would be harder for students to ${escapeHtml(invEnd)}.`
+      };
+    }
+    return {
+      plain: `It is widely accepted that there is growing discussion on ${topicClean}. Since this matter plays a key role in ${role}, I would like to share my ${tplState.cet4Word} on it.`,
+      html: `It is widely accepted that there is growing discussion on <span class="topic-hl">${escapeHtml(topicClean)}</span>. Since this matter plays a key role in ${escapeHtml(role)}, I would like to share my ${escapeHtml(tplState.cet4Word)} on it.`
+    };
+  }
+
+  function getCet4EndingText(kind, actorKey) {
+    const k = kind || tplState.cet4End || "only";
+    const ak = actorKey !== undefined ? actorKey : (tplState.cet4EndActor || "none");
+    const lead = "In short, the importance of this matter cannot be overstated, and we should continue to strive for progress in this area.";
+    const mid = CET4_END_ACTORS[ak] || "";
+    const tail = k === "seize"
+      ? "By doing so, students can better equip themselves to seize opportunities in this competitive society."
+      : "Only in this way can we build a better campus and a harmonious society with a supportive atmosphere.";
+    return mid ? `${lead} ${mid} ${tail}` : `${lead} ${tail}`;
   }
 
   function buildAssembledEssay() {
     const isCet4 = tplState.mode === "cet4";
-    const topicClean = (tplState.cet4Topic || "").trim() || "[copy topic from prompt]";
 
     let salutation = "";
     let para1 = "";
     let para1Html = "";
     if (isCet4) {
-      para1 = `Nowadays, there is a growing discussion on ${topicClean}. From my perspective, this matter deserves our serious attention, and I would like to share my ${tplState.cet4Word} on it.`;
-      para1Html = `Nowadays, there is a growing discussion on <span class="topic-hl">${escapeHtml(topicClean)}</span>. From my perspective, this matter deserves our serious attention, and I would like to share my ${escapeHtml(tplState.cet4Word)} on it.`;
+      const op = getCet4OpenerParts();
+      para1 = op.plain;
+      para1Html = op.html;
     } else {
       salutation = "Dear Xx,";
       const openerStr = tplState.opener === "letter" ? "I am writing this letter to" : "This notice is to";
@@ -9353,23 +9386,58 @@ html.dark .tpl-zh-line {
       <!-- 一、首段 -->
       <section id="tpl-sec-1" class="tpl-card">
         <div class="tpl-card-head">
-          <div class="tpl-sec-title"><span class="tpl-sec-num">一</span><span>${isCet4 ? "首段 · 零基础抄题干（仅背 2 句）" : "首段 · 亮明写信/公告目的"}</span></div>
-          <span class="tpl-sub-hint">${isCet4 ? "实时填入下方成文" : "点选自动拼入成文"}</span>
+          <div class="tpl-sec-title"><span class="tpl-sec-num">一</span><span>${isCet4 ? "首段 · 丝滑高分开头（仅背 2 句）" : "首段 · 亮明写信/公告目的"}</span></div>
+          ${isCet4
+            ? `<button type="button" class="tpl-mini-btn" data-tpl-speak-cet4open="1" title="朗读当前首段">🔊 朗读</button>`
+            : `<span class="tpl-sub-hint">点选自动拼入成文</span>`}
         </div>
 
         ${isCet4 ? `
+          <div class="tpl-variant-switch">
+            <button type="button" class="tpl-variant-pill${tplState.cet4OpenerStyle === "universal" ? " active" : ""}" data-tpl-cet4open="universal">🌟 万能抄题干（0语法错）</button>
+            <button type="button" class="tpl-variant-pill${tplState.cet4OpenerStyle === "inverted" ? " active" : ""}" data-tpl-cet4open="inverted">🔥 虚拟倒装（冲高分）</button>
+          </div>
+
           <div class="tpl-copy-formula">
-            <div class="tpl-opt-en" style="font-size:13.8px;">
-              ${mkBlank("Nowadays, there is a growing discussion on")}
-              <span id="tpl-live-topic-echo" class="guide-copy-hl">${escapeHtml((tplState.cet4Topic || "").trim() || "[抄题干里的英文主题]")}</span>.
-              ${mkBlank("From my perspective, this matter deserves our serious attention, and I would like to share my")}
-              <span class="tpl-var-group">
-                <button type="button" class="tpl-var-chip${tplState.cet4Word === "thoughts" ? " active" : ""}" data-tpl-cet4word="thoughts">thoughts(看法·万能)</button>
-                <button type="button" class="tpl-var-chip${tplState.cet4Word === "suggestions" ? " active" : ""}" data-tpl-cet4word="suggestions">suggestions(建议题)</button>
-              </span>
-              ${mkBlank("on it.")}
-            </div>
-            <div class="tpl-zh-line">如今，关于 [抄题干主题] 的讨论越来越多。在我看来，这件事值得我们认真关注，我想分享一下我的想法/建议。</div>
+            ${tplState.cet4OpenerStyle === "inverted" ? `
+              <div class="tpl-opt-en" style="font-size:13.8px;">
+                ${mkBlank("It is widely accepted that")}
+                <span id="tpl-live-topic-echo" class="guide-copy-hl">${escapeHtml((tplState.cet4Topic || "").trim() || "[填入名词/动名词主题]")}</span>
+                ${mkBlank("plays a key role in")}
+                <span class="tpl-var-group">
+                  <button type="button" class="tpl-var-chip${tplState.cet4Role === "our life and growth" ? " active" : ""}" data-tpl-cet4role="our life and growth">生活成长(百搭)</button>
+                  <button type="button" class="tpl-var-chip${tplState.cet4Role === "helping students achieve their ambitions" ? " active" : ""}" data-tpl-cet4role="helping students achieve their ambitions">achieve ambitions</button>
+                  <button type="button" class="tpl-var-chip${tplState.cet4Role === "helping young people integrate into society" ? " active" : ""}" data-tpl-cet4role="helping young people integrate into society">integrate into society</button>
+                  <button type="button" class="tpl-var-chip${tplState.cet4Role === "shaping modern campus life" ? " active" : ""}" data-tpl-cet4role="shaping modern campus life">校园生活</button>
+                </span>.
+                ${mkBlank("Were it not for proper focus on this matter, it would be harder for students to")}
+                <span class="tpl-var-group">
+                  <button type="button" class="tpl-var-chip${tplState.cet4InvertEnd === "grow mature and succeed" ? " active" : ""}" data-tpl-cet4inv="grow mature and succeed">成熟成功(极简)</button>
+                  <button type="button" class="tpl-var-chip${tplState.cet4InvertEnd === "become mature after they graduate from university" ? " active" : ""}" data-tpl-cet4inv="become mature after they graduate from university">毕业后成熟</button>
+                  <button type="button" class="tpl-var-chip${tplState.cet4InvertEnd === "seize opportunities in this competitive society" ? " active" : ""}" data-tpl-cet4inv="seize opportunities in this competitive society">抓住竞争机遇</button>
+                </span>.
+              </div>
+              <div class="tpl-zh-line">普遍认为，[主题] 在帮助实现抱负 / 融入社会中起关键作用。若非对此足够重视，学生将更难成长成熟或抓住机遇（含虚拟语气倒装，冲高分利器）。</div>
+            ` : `
+              <div class="tpl-opt-en" style="font-size:13.8px;">
+                ${mkBlank("It is widely accepted that there is growing discussion on")}
+                <span id="tpl-live-topic-echo" class="guide-copy-hl">${escapeHtml((tplState.cet4Topic || "").trim() || "[抄题干里的英文主题]")}</span>.
+                ${mkBlank("Since this matter plays a key role in")}
+                <span class="tpl-var-group">
+                  <button type="button" class="tpl-var-chip${tplState.cet4Role === "our life and growth" ? " active" : ""}" data-tpl-cet4role="our life and growth">生活成长(百搭)</button>
+                  <button type="button" class="tpl-var-chip${tplState.cet4Role === "helping students achieve their ambitions" ? " active" : ""}" data-tpl-cet4role="helping students achieve their ambitions">achieve ambitions</button>
+                  <button type="button" class="tpl-var-chip${tplState.cet4Role === "helping young people integrate into society" ? " active" : ""}" data-tpl-cet4role="helping young people integrate into society">integrate into society</button>
+                  <button type="button" class="tpl-var-chip${tplState.cet4Role === "shaping modern campus life" ? " active" : ""}" data-tpl-cet4role="shaping modern campus life">校园生活</button>
+                </span>,
+                ${mkBlank("I would like to share my")}
+                <span class="tpl-var-group">
+                  <button type="button" class="tpl-var-chip${tplState.cet4Word === "thoughts" ? " active" : ""}" data-tpl-cet4word="thoughts">thoughts(看法·万能)</button>
+                  <button type="button" class="tpl-var-chip${tplState.cet4Word === "suggestions" ? " active" : ""}" data-tpl-cet4word="suggestions">suggestions(建议题)</button>
+                </span>
+                ${mkBlank("on it.")}
+              </div>
+              <div class="tpl-zh-line">普遍认为，关于 [抄题干] 的讨论越来越多。既然这件事在生活成长/实现抱负/融入社会中起关键作用，我想分享一下我的看法/建议。</div>
+            `}
             <input id="tpl-topic-input" type="text" class="tpl-topic-input" value="${escapeHtml(tplState.cet4Topic)}" placeholder="把试卷题干 on / about 后面的英文直接粘贴到这里试试..." autocomplete="off" />
             <div class="tpl-sample-chips">
               <span class="tpl-sub-hint" style="align-self:center;">真题快试：</span>
@@ -9378,9 +9446,9 @@ html.dark .tpl-zh-line {
           </div>
 
           <div class="tpl-tip-note tpl-zh-only">
-            💡 <strong>抄题干 2 条铁口诀（100% 不犯语法错）</strong>：<br/>
-            ① <strong>情况 A（90% 真题）</strong>：找到题干里的 <strong>on ...</strong> 或 <strong>about ...</strong>，把后面整段原样抄进方框（名词 / how to... / whether... 全对）。<br/>
-            ② <strong>情况 B（提案题）</strong>：看到 <strong>proposed that ...</strong>，先写 <strong>the proposal that</strong>，再照抄后面整句；题干里的 <strong>its / it / their / them</strong> 顺手换回指代名词或 <strong>students' / me</strong>。
+            💡 <strong>首段零踩坑口诀</strong>：<br/>
+            ① <strong>万能版（95% 题闭眼用）</strong>：找题干 <strong>on / about</strong> 后直接抄（见 <strong>proposed that</strong> 加 <strong>the proposal that</strong>），主语固定单数 <strong>this matter</strong>，永不犯单复数错。<br/>
+            ② <strong>虚拟倒装版（冲高分）</strong>：专打单数名词/品质题（如社会责任、AI 辅助、大学语文）；用 <strong>Were it not for proper focus on this matter</strong> 免去重复抄题，0 语法错拿倒装分！
           </div>
         ` : `
           <div class="tpl-goal-note tpl-zh-only">
@@ -9741,39 +9809,75 @@ html.dark .tpl-zh-line {
       <!-- 三、尾段 & 落款 -->
       <section id="tpl-sec-3" class="tpl-card">
         <div class="tpl-card-head">
-          <div class="tpl-sec-title"><span class="tpl-sec-num cocoa">三</span><span>${isCet4 ? "尾段 · 四级万能收尾（仅背 2 句）" : "尾段与落款 · 对读信人期望"}</span></div>
-          <span class="tpl-sub-hint">${isCet4 ? "一字不改通杀 30 套" : "按是否回信二选一"}</span>
+          <div class="tpl-sec-title"><span class="tpl-sec-num cocoa">三</span><span>${isCet4 ? "尾段 · 倒装高分收尾（仅背 2 句）" : "尾段与落款 · 对读信人期望"}</span></div>
+          ${isCet4
+            ? `<button type="button" class="tpl-mini-btn" data-tpl-speak-cet4end="${tplState.cet4End}" title="朗读当前尾段">🔊 朗读</button>`
+            : `<span class="tpl-sub-hint">按是否回信二选一</span>`}
         </div>
 
         ${isCet4 ? `
-          <div class="tpl-ending-card${tplState.cet4End === "standard" ? " selected" : ""}">
-            <div class="tpl-ending-head">
-              <span class="tpl-ending-badge">🌟 万能标准版（最推荐）</span>
-              <div class="tpl-point-actions">
-                <button type="button" class="tpl-mini-btn" data-tpl-speak-cet4end="standard">🔊</button>
-                <button type="button" class="tpl-mini-btn${tplState.cet4End === "standard" ? " picked" : ""}" data-tpl-cet4end="standard">${tplState.cet4End === "standard" ? "✓ 已选" : "选用此尾段"}</button>
-              </div>
+          <div class="tpl-copy-formula">
+            <div class="tpl-sub-label">
+              <span>1. 固定总结金句（一字不改）</span>
+              <span class="tpl-sub-hint">否定之否定加分</span>
             </div>
             <div class="tpl-opt-en">
-              ${mkBlank("In conclusion, taking all the points mentioned above into account, we should view this matter in a rational and positive way.")}
-              ${mkBlank("I firmly believe that with our joint efforts and practical actions, we can make our campus and daily life much better.")}
+              ${mkBlank("In short, the importance of this matter cannot be overstated, and we should continue to strive for progress in this area.")}
             </div>
-            <div class="tpl-zh-line">总之，综合考虑以上几点，我们应该理性、积极地看待这件事。我坚信，通过共同努力和实际行动，我们能让校园和日常生活变得更加美好。</div>
+            <div class="tpl-zh-line">简而言之，这件事的重要性怎么强调都不为过，我们应当继续在这一领域追求进步。</div>
+
+            <div class="tpl-sub-label" style="margin-top:4px;">
+              <span>2. 可选行动主体（字数不够时点选加 1 句）</span>
+              <span class="tpl-sub-hint">默认省略最简</span>
+            </div>
+            <div class="tpl-var-group">
+              <button type="button" class="tpl-var-chip${tplState.cet4EndActor === "none" ? " active" : ""}" data-tpl-endactor="none">省略(最简2句)</button>
+              <button type="button" class="tpl-var-chip${tplState.cet4EndActor === "school" ? " active" : ""}" data-tpl-endactor="school">🏫 高校(校园题)</button>
+              <button type="button" class="tpl-var-chip${tplState.cet4EndActor === "gov" ? " active" : ""}" data-tpl-endactor="gov">🏛️ 政府(社会题)</button>
+              <button type="button" class="tpl-var-chip${tplState.cet4EndActor === "parent" ? " active" : ""}" data-tpl-endactor="parent">👨‍👩‍👧 家长(成长题)</button>
+            </div>
+            ${tplState.cet4EndActor !== "none" ? `
+              <div class="tpl-opt-en" style="font-size:13px;">${mkBlank(CET4_END_ACTORS[tplState.cet4EndActor])}</div>
+              <div class="tpl-zh-line">${
+                tplState.cet4EndActor === "school"
+                  ? "因此，高校应当开设公开课并提供切实引导。"
+                  : (tplState.cet4EndActor === "gov"
+                    ? "因此，政府应当出台合理政策并开展媒体宣传。"
+                    : "因此，家长应当以身作则并正确引导孩子。")
+              }</div>
+            ` : ""}
           </div>
 
-          <div class="tpl-ending-card${tplState.cet4End === "action" ? " selected" : ""}">
+          <div class="tpl-sub-label">
+            <span>3. 升华收尾金句（二选一 · 均取自手写笔记精修）</span>
+          </div>
+
+          <div class="tpl-ending-card${tplState.cet4End === "only" ? " selected" : ""}">
             <div class="tpl-ending-head">
-              <span class="tpl-ending-badge">🚀 建议/行动加强版</span>
+              <span class="tpl-ending-badge">🌟 倒装万能版（最推荐）</span>
               <div class="tpl-point-actions">
-                <button type="button" class="tpl-mini-btn" data-tpl-speak-cet4end="action">🔊</button>
-                <button type="button" class="tpl-mini-btn${tplState.cet4End === "action" ? " picked" : ""}" data-tpl-cet4end="action">${tplState.cet4End === "action" ? "✓ 已选" : "选用此尾段"}</button>
+                <button type="button" class="tpl-mini-btn" data-tpl-speak-cet4end="only">🔊</button>
+                <button type="button" class="tpl-mini-btn${tplState.cet4End === "only" ? " picked" : ""}" data-tpl-cet4end="only">${tplState.cet4End === "only" ? "✓ 已选" : "选用"}</button>
               </div>
             </div>
             <div class="tpl-opt-en">
-              ${mkBlank("In conclusion, taking all the suggestions mentioned above into account, we should take practical steps without delay.")}
-              ${mkBlank("I firmly believe that with the joint efforts of both the university and students, our campus life will become much better.")}
+              ${mkBlank("Only in this way can we build a better campus and a harmonious society with a supportive atmosphere.")}
             </div>
-            <div class="tpl-zh-line">总之，综合以上建议，我们应毫不拖延地采取切实措施。我坚信在学校与学生共同努力下，校园生活必将更美好。</div>
+            <div class="tpl-zh-line">唯有如此，我们才能建设更美好的校园，以及一个充满支持氛围的和谐社会（部分倒装直接拉高档次）。</div>
+          </div>
+
+          <div class="tpl-ending-card${tplState.cet4End === "seize" ? " selected" : ""}">
+            <div class="tpl-ending-head">
+              <span class="tpl-ending-badge">🚀 竞争赋能版（学习/能力题）</span>
+              <div class="tpl-point-actions">
+                <button type="button" class="tpl-mini-btn" data-tpl-speak-cet4end="seize">🔊</button>
+                <button type="button" class="tpl-mini-btn${tplState.cet4End === "seize" ? " picked" : ""}" data-tpl-cet4end="seize">${tplState.cet4End === "seize" ? "✓ 已选" : "选用"}</button>
+              </div>
+            </div>
+            <div class="tpl-opt-en">
+              ${mkBlank("By doing so, students can better equip themselves to seize opportunities in this competitive society.")}
+            </div>
+            <div class="tpl-zh-line">这样做，学生能更好地武装自己，在这个竞争激烈的社会中抓住机遇。</div>
           </div>
 
           <div class="tpl-tip-note tpl-zh-only">
@@ -9856,7 +9960,7 @@ html.dark .tpl-zh-line {
   /* =========================================================================
      十二-C、📝 真题手把手套用教程（近四年 2023–2026 共 21 套逐篇拆解 + 2022 题库）
      ========================================================================= */
-  const CET4_UNIVERSAL_CLOSER = "In conclusion, taking all the points mentioned above into account, we should view this matter in a rational and positive way. I firmly believe that with our joint efforts and practical actions, we can make our campus and daily life much better.";
+  const CET4_UNIVERSAL_CLOSER = "In short, the importance of this matter cannot be overstated, and we should continue to strive for progress in this area. Only in this way can we build a better campus and a harmonious society with a supportive atmosphere.";
 
   const CET4_ESSAY_GUIDES = {
     "202606-1": {
@@ -10261,8 +10365,8 @@ html.dark .tpl-zh-line {
   };
 
   function buildGuideEssayParts(guide) {
-    const p1Plain = `Nowadays, there is a growing discussion on ${guide.copyChunk}. From my perspective, this matter deserves our serious attention, and I would like to share my ${guide.openerWord || "thoughts"} on it.`;
-    const p1Html = `<span class="tpl-hl">Nowadays, there is a growing discussion on</span> <span class="topic-hl">${escapeHtml(guide.copyChunk)}</span>. <span class="tpl-hl">From my perspective, this matter deserves our serious attention, and I would like to share my ${escapeHtml(guide.openerWord || "thoughts")} on it.</span>`;
+    const p1Plain = `It is widely accepted that there is growing discussion on ${guide.copyChunk}. Since this matter plays a key role in our life and growth, I would like to share my ${guide.openerWord || "thoughts"} on it.`;
+    const p1Html = `<span class="tpl-hl">It is widely accepted that there is growing discussion on</span> <span class="topic-hl">${escapeHtml(guide.copyChunk)}</span>. <span class="tpl-hl">Since this matter plays a key role in our life and growth, I would like to share my ${escapeHtml(guide.openerWord || "thoughts")} on it.</span>`;
     const p2Plain = guide.p2.replace(/\[\[|\]\]/g, "");
     const p2Html = escapeHtml(guide.p2).replace(/\[\[([\s\S]*?)\]\]/g, '<span class="tpl-hl">$1</span>');
     const p3Plain = CET4_UNIVERSAL_CLOSER;
@@ -10649,7 +10753,7 @@ html.dark .tpl-zh-line {
                       <div class="guide-step-title"><span>② 开头抄题干（零语法错）</span></div>
                       <div style="font-size:12px; color:var(--text-secondary); line-height:1.45;">${escapeHtml(guide.copyRule)}</div>
                       <div class="guide-copy-chunk">
-                        Nowadays, there is a growing discussion on <span class="guide-copy-hl">${escapeHtml(guide.copyChunk)}</span>. From my perspective, this matter deserves our serious attention, and I would like to share my <strong>${escapeHtml(guide.openerWord || "thoughts")}</strong> on it.
+                        It is widely accepted that there is growing discussion on <span class="guide-copy-hl">${escapeHtml(guide.copyChunk)}</span>. Since this matter plays a key role in our life and growth, I would like to share my <strong>${escapeHtml(guide.openerWord || "thoughts")}</strong> on it.
                       </div>
                     </div>
 
@@ -11315,15 +11419,52 @@ html.dark .tpl-zh-line {
           tplState.cet4Topic = s.topic;
           if (s.preset) applyTplPreset(s.preset);
           tplState.cet4Word = s.word;
+          if (s.openerStyle) tplState.cet4OpenerStyle = s.openerStyle;
+          if (s.role) tplState.cet4Role = s.role;
           renderTemplateView(true);
-          showInfoToast(`📝 已载入真题话题「${s.label}」`, "ok", 1400);
+          showInfoToast(`📝 已载入话题「${s.label}」`, "ok", 1400);
         }
+        return;
+      }
+
+      const cet4OpenBtn = e.target.closest("[data-tpl-cet4open]");
+      if (cet4OpenBtn) {
+        tplState.cet4OpenerStyle = cet4OpenBtn.dataset.tplCet4open;
+        renderTemplateView(true);
+        showInfoToast(tplState.cet4OpenerStyle === "inverted" ? "🔥 已切换：Were it not for 虚拟倒装开头" : "🌟 已切换：万能抄题干开头（0语法错）", "ok", 1500);
+        return;
+      }
+
+      const speakCet4OpenBtn = e.target.closest("[data-tpl-speak-cet4open]");
+      if (speakCet4OpenBtn) {
+        speakWord(getCet4OpenerParts().plain);
+        return;
+      }
+
+      const cet4RoleBtn = e.target.closest("[data-tpl-cet4role]");
+      if (cet4RoleBtn) {
+        tplState.cet4Role = cet4RoleBtn.dataset.tplCet4role;
+        renderTemplateView(true);
+        return;
+      }
+
+      const cet4InvBtn = e.target.closest("[data-tpl-cet4inv]");
+      if (cet4InvBtn) {
+        tplState.cet4InvertEnd = cet4InvBtn.dataset.tplCet4inv;
+        renderTemplateView(true);
         return;
       }
 
       const cet4WordBtn = e.target.closest("[data-tpl-cet4word]");
       if (cet4WordBtn) {
         tplState.cet4Word = cet4WordBtn.dataset.tplCet4word;
+        renderTemplateView(true);
+        return;
+      }
+
+      const endActorBtn = e.target.closest("[data-tpl-endactor]");
+      if (endActorBtn) {
+        tplState.cet4EndActor = endActorBtn.dataset.tplEndactor;
         renderTemplateView(true);
         return;
       }
@@ -11354,7 +11495,7 @@ html.dark .tpl-zh-line {
 
       const speakCet4EndBtn = e.target.closest("[data-tpl-speak-cet4end]");
       if (speakCet4EndBtn) {
-        speakWord(getCet4EndingText(speakCet4EndBtn.dataset.tplSpeakCet4end));
+        speakWord(getCet4EndingText(speakCet4EndBtn.dataset.tplSpeakCet4end, tplState.cet4EndActor));
         return;
       }
 
